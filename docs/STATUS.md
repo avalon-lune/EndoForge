@@ -2,6 +2,18 @@
 
 The 18 November 2026 gallbladder trainer provides FEM, XPBD and the load-conditioned HYBRID in the same UE scene. The registered native tests, paired window measurements and source identities are documented in the [Game04 technical report](PHASE11.zh-CN.md), [measured tables](verification/phase11) and [real-window gallery](images/phase11/README.md). Phase 10 introduced the two original controls. This snapshot preserves Game04's measured scope, including its single-tool sensitivity to refinement of the numerical reference.
 
+| What was measured | Game04 result |
+|---|---|
+| Dual-tool loading | Native P95 9.532 ms for HYBRID and 14.329 ms for XPBD. HYBRID reduced node error by 80.23% at the four-substep reference. |
+| Single-tool loading | Native P95 6.927 ms for HYBRID and 4.119 ms for XPBD. HYBRID reduced node error by 12.68% at the four-substep reference, below the 20% target. |
+| UE input to pixel readback | HYBRID P95 105.38 ms single-tool and 117.95 ms dual-tool in the archived pair. |
+| Delivery | The public source and assets identify the tested Win64 build. The compiled runtime was distributed separately. |
+
+The comparison concerns numerical agreement on the original model. Tissue material calibration and measured handle forces require external experiments. [Open the current build](START-HERE.md) · [Stages 1–11](MILESTONES.md)
+
+<details>
+<summary>Historical status reports for Phases 6–9</summary>
+
 # Preserved review candidate — Phase9
 
 Author and maintainer: **Avalon**. Engineering verification and fresh ZIP
@@ -103,3 +115,5 @@ The unaccepted ZIP is preserved and marked locally. Only r2 is the accepted Phas
 4. Measured tissue calibration if biological force accuracy becomes a required output.
 
 The earlier Phase6 source synchronization added documentation, evidence and a launcher around its accepted simulation. That historical publication did not rewrite the preserved r2 ZIP or establish another accepted runtime.
+
+</details>

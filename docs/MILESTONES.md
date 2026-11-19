@@ -16,6 +16,8 @@ Author and maintainer: **Avalon**. My development sequence moves from technical 
 | 7 | Smoothed physical/display liver, reference-informed original materials, corrected UV/attachment display, qualified parallel native execution, packaged and fresh-extracted acceptance | Synthetic appearance and idealized anatomy; clinical review, calibration and specialized outputs remain pending |
 | 8 | Common appearance/landmark refinement and fresh editor/package/extraction verification | Engineering-only; accepted Phase7 native35 inherited; four internal alignment frames; no specialized branch delivered |
 | 9 | Revised gallbladder physical/display surface, weighted liver-bed support, original appearance, node velocities and signed jaw reactions | Fresh native35, raw holds and independent geometry; package/extraction checks passed; human visual approval pending |
+| 10 | Selectable native FEM and XPBD on the same gallbladder, attachments, controls and cameras | Shipped as a two-mode trainer. Switching modes starts a new session. |
+| **11 · Game04** | **Added the XPBD predictor and FEM residual corrector, full-frame signed force for each instrument, and a three-method comparison** | Frozen Win64 build of 18 November 2026. Double-instrument gains and single-instrument reference sensitivity are reported separately. |
 
 ## Phase 4 and collision correction
 
@@ -67,6 +69,20 @@ Engineering verification and local packaging are complete. Human visual and
 interaction approval remain pending; clinical calibration, suturing, full organ
 dissection and the research projects' specialized branches are not delivered.
 
-## What follows
+### From Phase 9 review to the two-mode trainer
+
+The 2 November review build established the revised gallbladder. Subsequent local variants addressed different problems. The `stability-r3` trial retained a failed active progression check. `InteractionRecovery` addressed lost physics feedback and input recovery. The FEM revision targeted native solver and contact performance. `FreeMotion final03` supported retreat and regrasp following ordinary resistance and changed the material response under severe compression. Phase 10 used the FreeMotion baseline. The earlier review's tests apply to its own binary. [Original Phase 9 record](PHASE9.md)
+
+## Phase 10 · two controls on one anatomy
+
+On 11 November 2026 the Win64 trainer offered FEM and XPBD on the same anatomy, instrument geometry and controls. The user selected a solver at startup and returned to the menu after closing the session. These two implementations became the controls for Phase 11.
+
+## Phase 11 · Game04 hybrid
+
+On 18 November 2026 Game04 added a third option. XPBD predicts the node positions under tool contact. The solver evaluates a corotated FEM residual on that prediction, tries a correction and resolves contact before committing the accepted state. Each instrument's signed reaction is integrated across accepted substeps. [Game04 implementation and Chinese technical guide](PHASE11.zh-CN.md)
+
+On the frozen dual-tool trajectory, HYBRID measured 9.532 ms native loaded P95 and XPBD 14.329 ms. At the four-substep reference, HYBRID's dual-tool node error was 80.23% lower than XPBD's. For a single tool, XPBD was faster and HYBRID's node-error reduction changed from 69.53% at the primary reference to 12.68% at four substeps. The archived window runs measured the software input-to-pixel endpoint separately. [Native data](verification/phase11/native-comparison.csv) · [Reference refinement](verification/phase11/time-refinement.csv) · [UE data](verification/phase11/ue-window.csv) · [Original images](images/phase11/README.md)
+
+## Research directions
 
 Visual/anatomical refinement and supervisor review precede each project's distinct scene/output requirements. Basic force/state and image outputs exist; complete downstream datasets do not. Suturing is deferred. See [ROADMAP](ROADMAP.md).

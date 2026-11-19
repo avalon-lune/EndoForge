@@ -1,11 +1,16 @@
 # Open, run and inspect Phase 11 Game04
 
-The [Game04 guide](../Phase11/README.md) identifies its editable UE project, native build targets, shared gallbladder and local Win64 launcher. The [technical explanation](PHASE11.zh-CN.md) includes controls and measurements.
+**With the Game04 Win64 package.** Extract `EndoForge-Phase11-FEM-XPBD-HYBRID-Win64.zip` completely. Run `StartTrainer.cmd`, then select **F** for FEM, **X** for XPBD or **H** for HYBRID in the startup menu. The HUD shows the connected solver. Use **F10** to end the session before switching modes.
+
+**With a GitHub source checkout.** Hydrate the UE assets with Git LFS and use the [Game04 build instructions](../Phase11/README.md). Open [the Game04 UE project](../Phase11/UE/Prototype/LapTrainer/LapTrainer.uproject) for the editable scene. The shared anatomy is under `Assets/Phase9` and the Game04 programs are under `Phase11/`. [中文技术说明](PHASE11.zh-CN.md) · [Real UE images](images/phase11/README.md)
+
+<details>
+<summary>Historical launch instructions for Phases 8 and 9</summary>
 
 ## Preserved Phase 9 instructions
 
-Author and maintainer: **Avalon**. Current Phase9 is an engineering-verified
-review candidate; human visual approval remains pending. Read [the scope and
+Phase 9 was an engineering-verified review candidate at the time of its release.
+Human visual approval was pending. Read [the scope and
 limits](PHASE9.md) before evaluating it.
 
 The local review package is not hosted by this source synchronization. If you
@@ -14,7 +19,7 @@ double-click `StartTrainer.cmd`. Read its `TESTING.zh-CN.md` and open
 `Evidence/visual_gallery.html` for the focused review and unchanged UE captures.
 The package includes its native runtime; UE Editor/Blender/Python are not needed.
 
-The complete editable workspace project remains
+The editable project for that Phase 9 release is
 `Prototype/LapTrainer/LapTrainer.uproject`. From the workspace root, use two
 PowerShell terminals:
 
@@ -49,7 +54,7 @@ changes distance and `Home` restores it. `R` resets, `F5` records, `F6` replays,
 `F7` snapshots, `F10` quits. A liver-blocked jaw may require retraction before
 opening. Read the [focused visual checklist](../Scripts/TESTING-Phase9.zh-CN.md).
 
-The current runtime mechanics are in `Physics/Phase3Model.h`, with Phase9 FEM and
+The Phase 9 runtime mechanics are in `Physics/Phase3Model.h`, with Phase9 FEM and
 output auditing in `Phase9FEM.h` and `Phase9OutputAudit.h`. UE uses
 `Phase6Interaction.cpp`, the shared scene/bridge and `Phase9Rendering.cpp` for
 the current presentation. The [output contract](../Physics/README-Phase9-Output.md)
@@ -121,3 +126,5 @@ Recording begins from reset; replay locks live motion and checks model/configura
 - `Assets/Phase8/EndoForge_Anatomy.blend`, `Scripts/BlenderPhase8`: editable modeling and authoring.
 
 Read [STATUS](STATUS.md) before interpreting images, forces or sample exports as medical ground truth or a finished research deliverable.
+
+</details>

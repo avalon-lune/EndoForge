@@ -2,7 +2,7 @@
 
 The immediate research direction is controllable endoscopic image sequences with corresponding geometry and deformation state. Physical interaction supports that goal; a complete surgical training curriculum and clinically calibrated force prediction are separate longer-term objectives. The order below reflects that direction and is not a delivery-date commitment.
 
-Author and maintainer: **Avalon**. As of 2 November 2026, **Phase9 has completed local engineering verification and packaging and is ready for human visual/interaction review**. [Exact results](verification/phase9-summary.json) and [STATUS](STATUS.md) retain the scope and limitations. Phase9 has fresh native qualification for its changed mesh. Four internal alignment frames are regressions; specialized branch development remains separate. [MILESTONES](MILESTONES.md) preserves all nine stages.
+Author and maintainer **Avalon**. The public project has reached **Phase 11 Game04**. Phase 9 established the current gallbladder geometry, Phase 10 shipped two solver modes, and Phase 11 added a hybrid and a three-method numerical comparison. The [phase history](MILESTONES.md) covers stages 1–11. [Current engineering scope](STATUS.md) · [Game04 results](PHASE11.zh-CN.md)
 
 ## Phase 4 — deformation, curved specimens, replay and traceability
 
@@ -57,14 +57,22 @@ corners with a revised physical wall and bound display, regional appearance and
 support-weighted attachment. Actual node velocities and signed jaw contact
 reactions have explicit definitions. Fresh native, independent geometry,
 packaged and extracted-package checks passed. Grey near views still contain
-shallow curvature bands; human visual approval is the current stopping point.
+shallow curvature bands. Human visual approval was pending at that milestone.
 
 Review organ proportions, residual faceting, plastic appearance and deformation
 under single/bilateral traction. Record remaining defects by view and action,
 then rerun the affected engineering checks after changes. The common baseline
 has not become a calibrated biological model merely because these checks pass.
 
-## After shared-base review — specialized scenes and paired dataset workflows
+## Phase 10 · two solver modes
+
+The same local gallbladder and instruments became selectable FEM and XPBD modes. Game04 reuses those modes as its engineering controls.
+
+## Phase 11 · Game04
+
+Game04 extends the trainer with XPBD prediction and FEM correction. The public record includes measurements on the original gallbladder, full-frame instrument forces, reference refinement and UE captures. See the [three-method comparison](verification/phase11/native-comparison.csv) and the [technical report](PHASE11.zh-CN.md) for the build, measurement endpoints and limits.
+
+## Specialized scenes and paired dataset workflows
 
 [Current branch responsibilities](BRANCH-BOUNDARY.md) supersede the Phase8-era
 physical counts while retaining the separation between the two research aims.

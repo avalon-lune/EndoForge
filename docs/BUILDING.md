@@ -1,10 +1,15 @@
 # Building EndoForge
 
-For Phase 11 Game04, see the [verified source map and Windows build commands](../Phase11/README.md).
+## Phase 11 Game04
+
+Build the [HYBRID native target](../Phase11/Solver/Physics) and the [FEM/XPBD control target](../Phase11/Controls/Physics) as separate CMake projects. The [Game04 UE project](../Phase11/UE/Prototype/LapTrainer/LapTrainer.uproject) uses UE 5.7.4 and shares the original anatomy in `Assets/Phase9`. Follow the [Windows dependency and build commands](../Phase11/README.md). The [source and build identities](verification/phase11/identity.json) tie the published inputs to the historical tested binaries.
+
+<details>
+<summary>Historical build instructions for Phases 2–9</summary>
 
 ## Preserved Phase 9 workflow
 
-The current scene uses UE `-LapPhase9`, the compatible native `--phase6` solver,
+The Phase 9 scene uses UE `-LapPhase9`, the compatible native `--phase6` solver,
 explicit `Assets/Phase9` inputs and development port 47391. `LapTrainer` remains
 the internal UE project name. UE 5.7.4, the C++ toolchain and native dependencies
 are installed separately; the prerequisite inventory below records the pinned
@@ -47,7 +52,7 @@ describe the explicit importer and its independent preservation checks.
 
 ## Phase 9 validation and delivery scope
 
-The current [acceptance specification](../Scripts/Phase9/acceptance-spec.json)
+The Phase 9 [acceptance specification](../Scripts/Phase9/acceptance-spec.json)
 retains separate native, geometry, rendering, data, build and delivery gates.
 Examples after building, using fresh run names:
 
@@ -106,7 +111,7 @@ git lfs pull
 
 The `.uproject` associates with UE 5.7; use the tested 5.7.4 installation for this baseline. Each UE build/run script accepts `-EngineRoot`. The scripts' existing fallback path is a development-machine convenience, not an installation requirement.
 
-## Current Phase 6 build and development
+## Historical Phase 6 build and development
 
 ```powershell
 & .\Physics\download-dependencies.ps1
@@ -227,3 +232,5 @@ See [PHASE4.md](PHASE4.md) for physical scope, required evidence and test interp
 ## Earlier baseline
 
 The historical [Phase 2 build guide](BUILDING-PHASE2.md) applies to commit `8045a66` and its single-grasper UE source. The current native service retains `--phase2` for legacy diagnostics, and `--phase3`/UE `-LapPhase3` for the previous thin-specimen protocol. UE without an explicit phase flag uses protocol 4; the Phase 5 launcher supplies its explicit flag. Rebuilding Phase 2 as a complete application requires its matching historical source; mixing the current client with the old server is unsupported. Preserved packaged deliveries can be run independently.
+
+</details>
