@@ -29,3 +29,5 @@
 /Prototype/LapTrainer/Scripts/** -text !eol
 /Prototype/LapTrainer/LapTrainer.uproject -text !eol
 /Scripts/** -text !eol
+/Phase11/** -text !eol
+/docs/verification/phase11/*.csv -text !eol

@@ -4,7 +4,22 @@
 
 EndoForge is my research and development project, created and maintained by **Avalon ([avalon-lune](https://github.com/avalon-lune))**. I am building a shared simulation foundation for endoscopic training and image/geometry research. Unreal Engine 5 handles the scene, rendering and keyboard/mouse input; a separate native C++ SOFA process computes tissue mechanics. Third-party frameworks retain their own authorship and licenses.
 
-**Current milestone: Phase 9 is ready for human visual and interaction review, as of 2 November 2026.** Development, scoped engineering checks, packaging and a fresh ZIP extraction/run are complete. Human visual approval remains pending. The current scene is a local gallbladder/liver workspace; the two research projects' specialized implementations have not started.
+**Current public milestone · Phase 11 Game04, 18 November 2026.** Phase 10 delivered FEM and XPBD on the same original gallbladder. Game04 added a third mode that predicts tissue motion with XPBD and corrects the material and contact balance using a corotated FEM residual. The table uses the frozen Game04 measurements. [中文技术说明与完整对照](docs/PHASE11.zh-CN.md) · [Game04 source and build guide](Phase11/README.md) · [Version and source hashes](docs/verification/phase11/identity.json)
+
+| Native measurement | FEM | XPBD | HYBRID |
+|---|---:|---:|---:|
+| Single-tool loaded step P95 (ms) | 20.389 | **4.119** | 6.927 |
+| Single-tool node RMS (mm) | 0.143607 | 0.012295 | **0.003746** |
+| Dual-tool loaded step P95 (ms) | 22.705 | 14.329 | **9.532** |
+| Dual-tool node RMS (mm) | 0.192920 | 0.085813 | **0.007889** |
+
+These position errors use the registered R13 numerical reference on matching instrument trajectories. With a four-substep reference the single-tool shape improvement over XPBD falls from 69.53% to 12.68%. See the [per-instrument force and timing results](docs/verification/phase11/native-comparison.csv), [reference sensitivity](docs/verification/phase11/time-refinement.csv) and [measured window latency](docs/verification/phase11/ue-window.csv).
+
+![Game04 UE capture of the two graspers holding the gallbladder](docs/images/phase11/game04-dual-traction.png)
+
+[Game04 screenshots and provenance](docs/images/phase11/README.md)
+
+## Preserved Phase 9 milestone
 
 [Current status](docs/STATUS.md) · [Milestones 1–9](docs/MILESTONES.md) · [Open in UE / run](docs/START-HERE.md) · [Build](docs/BUILDING.md) · [Phase 9 scope](docs/PHASE9.md) · [Verification summary](docs/verification/phase9-summary.json) · [Research branches](docs/BRANCH-BOUNDARY.md)
 

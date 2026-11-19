@@ -1,0 +1,23 @@
+{
+  "build": "Game04",
+  "source": "Published Win64 archive; source member digests independently checked against its manifest.",
+  "archive_sha256": "9a8feb2f7f8435aee85988d6bdb8e80fe986655487b1619e9de57aaa13d9d01c",
+  "receipts": {
+    "Evidence/Teacher/Independent/score.json": "1552c13bfa0abb222161c18707edd5e61ddb2f9ec82fa4ce96936aef54d517a5",
+    "Evidence/Teacher/Independent/selection-seal.json": "feba5f12727e6e920fabc70996d353bc779d5200051a48c3ae07d10a0ca9bc5f",
+    "Evidence/Teacher/Independent/time-step-ranking.json": "3e1a595ea2becbf7db2f189fb07009d51fd7ab22c6ac1757782f4613910c4232",
+    "Evidence/Teacher/Independent/sensitivity.json": "1c4b60dfc88706fc20f6784d694478c901db37b6c07f80697c950535f151d8f1",
+    "Evidence/Teacher/UE/paired-window.json": "c9046caf1aeae078fd32c59eb84ba82136c255c33577eedad38ccebd8db9214f",
+    "Evidence/Teacher/UE/HYBRID-single/window.json": "b65fa478100e82074f2fbe57cdf366b1e93f96edd88aa7e44608b9782450aead",
+    "Evidence/Teacher/UE/XPBD-single/window.json": "c3c607dbb73ece16ed92e42f1be19f5db8591971d34a6d2595d0b0e71052e5f7",
+    "Evidence/Teacher/UE/HYBRID-dual/window.json": "7f4ce922a2b275ceacb2808ec7bee9c7b25bf393eaa9e647db1923236b1ade9d",
+    "Evidence/Teacher/UE/XPBD-dual/window.json": "e9df3c183354885c429938238c755e8e20852078357b70f65f25dc5ef279bd17"
+  },
+  "tables": {
+    "native-comparison.csv": "eb2cf688d22cdaa1dbf14831175e671144dd5b8a078b2a0e69924ba8537114b6",
+    "time-refinement.csv": "9a996e0f469a45abb1ca84e33fa7182368c2f21b6618352d1738b292fbefbbf4",
+    "ue-window.csv": "c3a0da640ba930ba640322ac57d219efc9e7499df45400ebdf5be70134ebee31"
+  },
+  "reference_scope": "i64-h1",
+  "automatic_grasp_release_runs": 18
+}

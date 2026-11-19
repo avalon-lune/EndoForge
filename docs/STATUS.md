@@ -1,4 +1,8 @@
-# Current review candidate — Phase9
+# Current public build · Phase 11 Game04
+
+The 18 November 2026 gallbladder trainer provides FEM, XPBD and the load-conditioned HYBRID in the same UE scene. The registered native tests, paired window measurements and source identities are documented in the [Game04 technical report](PHASE11.zh-CN.md), [measured tables](verification/phase11) and [real-window gallery](images/phase11/README.md). Phase 10 introduced the two original controls. This snapshot preserves Game04's measured scope, including its single-tool sensitivity to refinement of the numerical reference.
+
+# Preserved review candidate — Phase9
 
 Author and maintainer: **Avalon**. Engineering verification and fresh ZIP
 extraction/run completed on **2 November 2026**. Human visual approval remains

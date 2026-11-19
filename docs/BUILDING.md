@@ -1,4 +1,8 @@
-# Building EndoForge — current Phase 9
+# Building EndoForge
+
+For Phase 11 Game04, see the [verified source map and Windows build commands](../Phase11/README.md).
+
+## Preserved Phase 9 workflow
 
 The current scene uses UE `-LapPhase9`, the compatible native `--phase6` solver,
 explicit `Assets/Phase9` inputs and development port 47391. `LapTrainer` remains

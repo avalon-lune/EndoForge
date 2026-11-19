@@ -1,4 +1,6 @@
-# EndoForge milestones 1–9
+# EndoForge milestones 1–11
+
+Phase 10 delivered selectable FEM and XPBD with a shared gallbladder and two instruments. Phase 11 Game04 introduced the load-conditioned hybrid solver with full-frame instrument reactions, registered native comparisons and UE window measurements. [Game04 source and build](../Phase11/README.md) · [Chinese technical report](PHASE11.zh-CN.md)
 
 Author and maintainer: **Avalon**. My development sequence moves from technical manipulation to anatomy and a shared rendering/data foundation. Later features do not retroactively change earlier delivery acceptance.
 

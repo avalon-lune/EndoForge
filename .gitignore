@@ -5,6 +5,11 @@
 /tmp/
 /Physics/build/
 /Physics/runtime/
+/Phase11/Solver/Physics/build/
+/Phase11/Solver/Physics/runtime/
+/Phase11/Controls/Physics/build/
+/Phase11/Controls/Physics/runtime/
+/Phase11/UE/Builds/
 /Physics/diagnostics/
 /Prototype/Packages/
 

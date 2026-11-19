@@ -1,4 +1,8 @@
-# Open, run and inspect Phase 9
+# Open, run and inspect Phase 11 Game04
+
+The [Game04 guide](../Phase11/README.md) identifies its editable UE project, native build targets, shared gallbladder and local Win64 launcher. The [technical explanation](PHASE11.zh-CN.md) includes controls and measurements.
+
+## Preserved Phase 9 instructions
 
 Author and maintainer: **Avalon**. Current Phase9 is an engineering-verified
 review candidate; human visual approval remains pending. Read [the scope and

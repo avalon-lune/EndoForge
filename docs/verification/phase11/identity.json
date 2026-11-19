@@ -1,0 +1,978 @@
+{
+  "phase": 11,
+  "published_utc": "2026-11-18T10:20:46.734284+00:00",
+  "game_sha256": "beb1294805e82fc5073ac821f8b5f1781fee1f59135c4c1057675907d33b28bd",
+  "manifest_sha256": "28f7ec2ef369aa90651fd11b1ec41bb641530ac2af7ff7d66f3292289fb52d40",
+  "mesh_sha256": "bb78f5c1950d14c6656d476d199f6f5f03743ebe886c47d1030ca570ee8085ec",
+  "physics_sha256": {
+    "FEM": "09166f06a45597198218b7cb6ce520f1ce23064d4240ff24d24e8967938e37f8",
+    "XPBD": "09166f06a45597198218b7cb6ce520f1ce23064d4240ff24d24e8967938e37f8",
+    "HYBRID": "3bdd6ee30110fe8ff8574488848ae2da87f66e52fd8df1a7de746f62969b034d"
+  },
+  "registered_files": 778,
+  "primary_native": {
+    "candidate": "LoadConditionedV1-3-0",
+    "native_gates": true,
+    "candidate_automatic_gate": true,
+    "strict_dominance": {
+      "FEM": true,
+      "XPBD": false,
+      "R4": false,
+      "rest2": false
+    },
+    "reference_scope": "i64-h1"
+  },
+  "build": "Game04",
+  "archive_name": "EndoForge-Phase11-FEM-XPBD-HYBRID-Win64.zip",
+  "archive_sha256": "9a8feb2f7f8435aee85988d6bdb8e80fe986655487b1619e9de57aaa13d9d01c",
+  "source_and_assets": {
+    "Phase11/Runtime/Phase10ProcessPolicy.ps1": {
+      "sha256": "b5ffdbf5e7a6287343a58e8c2f083aa10e6e7d93813cae6f0fbec6698ce9d433",
+      "archive_member": "Phase10ProcessPolicy.ps1"
+    },
+    "Phase11/Controls/Physics/AnatomyAsset.h": {
+      "sha256": "d55451d2c96b6a37015cbdb72dc7984d260ad1dd80b0d8933fc98ccd27915a09",
+      "archive_member": "Source/Physics/AnatomyAsset.h"
+    },
+    "Phase11/Controls/Physics/CMakeLists.txt": {
+      "sha256": "a33b6778a84ece486b0700516d8a79ec9d289a8e5fc481d3af6df7a7d1453c26",
+      "archive_member": "Source/Physics/CMakeLists.txt"
+    },
+    "Phase11/Controls/Physics/Phase2Model.h": {
+      "sha256": "c77d67b185aa2c1c2a2b444c2488f803ec9251954c9bf7ff364721ddee174046",
+      "archive_member": "Source/Physics/Phase2Model.h"
+    },
+    "Phase11/Controls/Physics/Phase3Model.h": {
+      "sha256": "753dce72d16c9a8cc4f357c66759f4a8ad979563f7a85845787b88e0414ea0ff",
+      "archive_member": "Source/Physics/Phase3Model.h"
+    },
+    "Phase11/Controls/Physics/Phase4CollisionTests.h": {
+      "sha256": "d8c0573e1bf1b4c64f67bae9673d16f4301d7651adb66f3eb29b975b598f0e94",
+      "archive_member": "Source/Physics/Phase4CollisionTests.h"
+    },
+    "Phase11/Controls/Physics/Phase4Session.h": {
+      "sha256": "e33b1995971cb2abc1e3593af18e502af0d1029bfc269b7342dce20f0967b945",
+      "archive_member": "Source/Physics/Phase4Session.h"
+    },
+    "Phase11/Controls/Physics/Phase4Tests.h": {
+      "sha256": "1228165fdaab398e30bb13063f823758fc7c1daf6835f0a95019ec981c1c74a9",
+      "archive_member": "Source/Physics/Phase4Tests.h"
+    },
+    "Phase11/Controls/Physics/Phase5Intersection.h": {
+      "sha256": "0d3438de248c8c85df3bac22cf196ae0feb5d3bb2b0f5a57243b75818969499f",
+      "archive_member": "Source/Physics/Phase5Intersection.h"
+    },
+    "Phase11/Controls/Physics/Phase5Tests.h": {
+      "sha256": "d532239bb9a7ee4af1d5f10e168df9cb3d69bcf380b36b0fd637b232df9ecc3e",
+      "archive_member": "Source/Physics/Phase5Tests.h"
+    },
+    "Phase11/Controls/Physics/Phase6FEM.h": {
+      "sha256": "7db60e885d114c3c6f56cbbb2c2413619aaa69b6961fd673e923e6e1e7ad0655",
+      "archive_member": "Source/Physics/Phase6FEM.h"
+    },
+    "Phase11/Controls/Physics/Phase6ReadyRecipes.h": {
+      "sha256": "3e18d3439d4ae18712434ee3501bdef932603f0284629b68e6e7f07ab396ce27",
+      "archive_member": "Source/Physics/Phase6ReadyRecipes.h"
+    },
+    "Phase11/Controls/Physics/Phase6Tests.h": {
+      "sha256": "113c789c045e908b126d372feedddd08eb0ee37293e31cf998f52864dff60f86",
+      "archive_member": "Source/Physics/Phase6Tests.h"
+    },
+    "Phase11/Controls/Physics/Phase6ToolCollision.h": {
+      "sha256": "f9a9e220aef784ff91ab0f0d4a68d4e6ba927b6884d07d9366f33bec90e18eea",
+      "archive_member": "Source/Physics/Phase6ToolCollision.h"
+    },
+    "Phase11/Controls/Physics/Phase6ToolCollisionTests.cpp": {
+      "sha256": "e45de92ec39f8958e31ed7458d76e1d5ede8795fb1638ca588ec96e49d3be08d",
+      "archive_member": "Source/Physics/Phase6ToolCollisionTests.cpp"
+    },
+    "Phase11/Controls/Physics/Phase9Compliance.h": {
+      "sha256": "65d3c942d96a27c0b0b9d4c7bf28a39542e43240e815cc8c5316cc02f2f7fe99",
+      "archive_member": "Source/Physics/Phase9Compliance.h"
+    },
+    "Phase11/Controls/Physics/Phase9ContactSolver.h": {
+      "sha256": "239a5325c3cb2b4b041afd60085d446443dcf93a2f13ed1acc00d03a49232774",
+      "archive_member": "Source/Physics/Phase9ContactSolver.h"
+    },
+    "Phase11/Controls/Physics/Phase9FEM.h": {
+      "sha256": "ebdb9d5d86ea3a46e456e25b0109be47abed36437bfc899a09a3ae4e6d7dbf6a",
+      "archive_member": "Source/Physics/Phase9FEM.h"
+    },
+    "Phase11/Controls/Physics/Phase9OutputAudit.h": {
+      "sha256": "3a151c3336795605be9ef4f66ed9f6152bdcd2745e4a44dd275782d23a4ceb86",
+      "archive_member": "Source/Physics/Phase9OutputAudit.h"
+    },
+    "Phase11/Controls/Physics/Phase9StabilityTests.h": {
+      "sha256": "976a82b415954d3dacd42b0acb3830ae4c48a0da63ce31099b775ee7bfb094d1",
+      "archive_member": "Source/Physics/Phase9StabilityTests.h"
+    },
+    "Phase11/Controls/Physics/THIRD-PARTY-NOTICES.txt": {
+      "sha256": "f4f743cf55f0e42dc5fec576c32c84eac2abd06384beb1d8944fe9308d1eefee",
+      "archive_member": "Source/Physics/THIRD-PARTY-NOTICES.txt"
+    },
+    "Phase11/Controls/Physics/XPBDContact.h": {
+      "sha256": "199c2ba809ea1568ca47d16a9c359624ee70aad018d9d9d54cf0fa66c09b0d06",
+      "archive_member": "Source/Physics/XPBDContact.h"
+    },
+    "Phase11/Controls/Physics/XPBDDualNewton.h": {
+      "sha256": "efd54c778d5383df8de2fec061c8e23341efc7a43ec3ebf9597d54094b7163e9",
+      "archive_member": "Source/Physics/XPBDDualNewton.h"
+    },
+    "Phase11/Controls/Physics/XPBDElastic.cpp": {
+      "sha256": "321abed1d8a622f4dba226485cb6d74c064ea3a42d289a8621f904a38baaffc8",
+      "archive_member": "Source/Physics/XPBDElastic.cpp"
+    },
+    "Phase11/Controls/Physics/XPBDElastic.h": {
+      "sha256": "2cb4c41957a4a4d8164c3d0f59255bf841e38814426648da7cdf16da06ae1a05",
+      "archive_member": "Source/Physics/XPBDElastic.h"
+    },
+    "Phase11/Controls/Physics/XPBDLocalCoulomb.h": {
+      "sha256": "f1d84b72df26f50008ca6187f096d2ebdf12d581cd693c869d7d3fe5e60eb64f",
+      "archive_member": "Source/Physics/XPBDLocalCoulomb.h"
+    },
+    "Phase11/Controls/Physics/XPBDReducedDirection.h": {
+      "sha256": "07298ce3a086ffcae1898702882f04f03226ed96187932df51d122acf3a68c4f",
+      "archive_member": "Source/Physics/XPBDReducedDirection.h"
+    },
+    "Phase11/Controls/Physics/XPBDTissue.h": {
+      "sha256": "293d3e8ff1875007bfa498d08ac1f79b607377b980b9992487733b4c1e9f0bfb",
+      "archive_member": "Source/Physics/XPBDTissue.h"
+    },
+    "Phase11/Controls/Physics/dependencies.json": {
+      "sha256": "8d21b9e1f1cf7f6f7541913c6031bd6b4edabe65ae186526d035235d521a6ee9",
+      "archive_member": "Source/Physics/dependencies.json"
+    },
+    "Phase11/Controls/Physics/dependency-hashes.json": {
+      "sha256": "b69cff6681ccf752ad808150301c591b418b6f4057e7434f586e486d04f12ba2",
+      "archive_member": "Source/Physics/dependency-hashes.json"
+    },
+    "Phase11/Controls/Physics/main.cpp": {
+      "sha256": "63ebf081225ac4293f073e66caea4bed9a1be59fa2b474f5bd789ebbd45554a2",
+      "archive_member": "Source/Physics/main.cpp"
+    },
+    "Phase11/Solver/Physics/AnatomyAsset.h": {
+      "sha256": "d55451d2c96b6a37015cbdb72dc7984d260ad1dd80b0d8933fc98ccd27915a09",
+      "archive_member": "Source/Teacher/Solver/Physics/AnatomyAsset.h"
+    },
+    "Phase11/Solver/Physics/CMakeLists.txt": {
+      "sha256": "28e0910a87c478774a64a9130d7b02651c5b8ae5c35801d19bdf2e115be8dd19",
+      "archive_member": "Source/Teacher/Solver/Physics/CMakeLists.txt"
+    },
+    "Phase11/Solver/Physics/FrameForceAudit.h": {
+      "sha256": "25fbda47d69e655a566579713e033f51b108c524d9b3d42fadb4304898389106",
+      "archive_member": "Source/Teacher/Solver/Physics/FrameForceAudit.h"
+    },
+    "Phase11/Solver/Physics/HybridSettings.h": {
+      "sha256": "6268bd9364480fe7d0b1f7caa92b271228a654b53136f6cff1c328e7fabef85a",
+      "archive_member": "Source/Teacher/Solver/Physics/HybridSettings.h"
+    },
+    "Phase11/Solver/Physics/PackedMaterial.cpp": {
+      "sha256": "3e3f506680b1c998a91bdf60d0e526e7db5963899239cd22fb346b00a094eb50",
+      "archive_member": "Source/Teacher/Solver/Physics/PackedMaterial.cpp"
+    },
+    "Phase11/Solver/Physics/PackedMaterial.h": {
+      "sha256": "d775d8a6b618436d7f744f8993bb0041a65278d9a6c5ee3dc95bb0ae49d6364f",
+      "archive_member": "Source/Teacher/Solver/Physics/PackedMaterial.h"
+    },
+    "Phase11/Solver/Physics/Phase2Model.h": {
+      "sha256": "c77d67b185aa2c1c2a2b444c2488f803ec9251954c9bf7ff364721ddee174046",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase2Model.h"
+    },
+    "Phase11/Solver/Physics/Phase3Model.h": {
+      "sha256": "99b50df8242a3e41d691893b2e287d3652f4aed27424f108ecf0fc839b045ead",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase3Model.h"
+    },
+    "Phase11/Solver/Physics/Phase4CollisionTests.h": {
+      "sha256": "d8c0573e1bf1b4c64f67bae9673d16f4301d7651adb66f3eb29b975b598f0e94",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase4CollisionTests.h"
+    },
+    "Phase11/Solver/Physics/Phase4Session.h": {
+      "sha256": "38c5e616229e9d123409c5d9a6570a4c653181c5189cafddb9dc46ec271c3450",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase4Session.h"
+    },
+    "Phase11/Solver/Physics/Phase4Tests.h": {
+      "sha256": "1228165fdaab398e30bb13063f823758fc7c1daf6835f0a95019ec981c1c74a9",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase4Tests.h"
+    },
+    "Phase11/Solver/Physics/Phase5Intersection.h": {
+      "sha256": "0d3438de248c8c85df3bac22cf196ae0feb5d3bb2b0f5a57243b75818969499f",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase5Intersection.h"
+    },
+    "Phase11/Solver/Physics/Phase5Tests.h": {
+      "sha256": "d532239bb9a7ee4af1d5f10e168df9cb3d69bcf380b36b0fd637b232df9ecc3e",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase5Tests.h"
+    },
+    "Phase11/Solver/Physics/Phase6FEM.h": {
+      "sha256": "7db60e885d114c3c6f56cbbb2c2413619aaa69b6961fd673e923e6e1e7ad0655",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase6FEM.h"
+    },
+    "Phase11/Solver/Physics/Phase6ReadyRecipes.h": {
+      "sha256": "3e18d3439d4ae18712434ee3501bdef932603f0284629b68e6e7f07ab396ce27",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase6ReadyRecipes.h"
+    },
+    "Phase11/Solver/Physics/Phase6Tests.h": {
+      "sha256": "dc8f7c41fd7fcfd26226bcb62835a7680317e29f6feec98d227b1d7669fad9af",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase6Tests.h"
+    },
+    "Phase11/Solver/Physics/Phase6ToolCollision.h": {
+      "sha256": "f9a9e220aef784ff91ab0f0d4a68d4e6ba927b6884d07d9366f33bec90e18eea",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase6ToolCollision.h"
+    },
+    "Phase11/Solver/Physics/Phase6ToolCollisionTests.cpp": {
+      "sha256": "e45de92ec39f8958e31ed7458d76e1d5ede8795fb1638ca588ec96e49d3be08d",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase6ToolCollisionTests.cpp"
+    },
+    "Phase11/Solver/Physics/Phase9Compliance.h": {
+      "sha256": "65d3c942d96a27c0b0b9d4c7bf28a39542e43240e815cc8c5316cc02f2f7fe99",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase9Compliance.h"
+    },
+    "Phase11/Solver/Physics/Phase9ContactSolver.h": {
+      "sha256": "239a5325c3cb2b4b041afd60085d446443dcf93a2f13ed1acc00d03a49232774",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase9ContactSolver.h"
+    },
+    "Phase11/Solver/Physics/Phase9FEM.h": {
+      "sha256": "ebdb9d5d86ea3a46e456e25b0109be47abed36437bfc899a09a3ae4e6d7dbf6a",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase9FEM.h"
+    },
+    "Phase11/Solver/Physics/Phase9OutputAudit.h": {
+      "sha256": "3a151c3336795605be9ef4f66ed9f6152bdcd2745e4a44dd275782d23a4ceb86",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase9OutputAudit.h"
+    },
+    "Phase11/Solver/Physics/Phase9StabilityTests.h": {
+      "sha256": "976a82b415954d3dacd42b0acb3830ae4c48a0da63ce31099b775ee7bfb094d1",
+      "archive_member": "Source/Teacher/Solver/Physics/Phase9StabilityTests.h"
+    },
+    "Phase11/Solver/Physics/TeacherFrameForceAudit.h": {
+      "sha256": "39fa05f37e468220626be7311f9c536a641cd1a93ec654064d7cfcd0ead27b01",
+      "archive_member": "Source/Teacher/Solver/Physics/TeacherFrameForceAudit.h"
+    },
+    "Phase11/Solver/Physics/XPBDContact.h": {
+      "sha256": "e5a0a217dd743e9048d9a01226a079c0690f4460145c1ef117a9f1486e3cbf96",
+      "archive_member": "Source/Teacher/Solver/Physics/XPBDContact.h"
+    },
+    "Phase11/Solver/Physics/XPBDDualNewton.h": {
+      "sha256": "efd54c778d5383df8de2fec061c8e23341efc7a43ec3ebf9597d54094b7163e9",
+      "archive_member": "Source/Teacher/Solver/Physics/XPBDDualNewton.h"
+    },
+    "Phase11/Solver/Physics/XPBDElastic.cpp": {
+      "sha256": "b7539e9279a2c2ba03f8a7711bb839f42c23cb71446618748ebca58ccd6073c6",
+      "archive_member": "Source/Teacher/Solver/Physics/XPBDElastic.cpp"
+    },
+    "Phase11/Solver/Physics/XPBDElastic.h": {
+      "sha256": "3596ab4eb167b058549f000b956678816427e7b4b9e0f37bdfb4638229283b68",
+      "archive_member": "Source/Teacher/Solver/Physics/XPBDElastic.h"
+    },
+    "Phase11/Solver/Physics/XPBDLocalCoulomb.h": {
+      "sha256": "f1d84b72df26f50008ca6187f096d2ebdf12d581cd693c869d7d3fe5e60eb64f",
+      "archive_member": "Source/Teacher/Solver/Physics/XPBDLocalCoulomb.h"
+    },
+    "Phase11/Solver/Physics/XPBDReducedDirection.h": {
+      "sha256": "07298ce3a086ffcae1898702882f04f03226ed96187932df51d122acf3a68c4f",
+      "archive_member": "Source/Teacher/Solver/Physics/XPBDReducedDirection.h"
+    },
+    "Phase11/Solver/Physics/XPBDTissue.h": {
+      "sha256": "9cf15d7e39276cad58b8fffd978972046cc299feaf222d3aedf303eccfab2d8a",
+      "archive_member": "Source/Teacher/Solver/Physics/XPBDTissue.h"
+    },
+    "Phase11/Solver/Physics/main.cpp": {
+      "sha256": "60cef4feb35f9b62f514c604d84f5fdd575855939c52a84aeb796046c0d151ab",
+      "archive_member": "Source/Teacher/Solver/Physics/main.cpp"
+    },
+    "Phase11/Solver/Reference/CorotatedReference.cpp": {
+      "sha256": "d9dbdba90eb135df7281e0d544df787ad87f153be5568dcc6f80ed5394c7f084",
+      "archive_member": "Source/Teacher/Solver/Reference/CorotatedReference.cpp"
+    },
+    "Phase11/Solver/Reference/CorotatedReference.h": {
+      "sha256": "e27b7dedb4483a7f75e9b231c9759c1aa632dea736ed3c6c291038595b41dc60",
+      "archive_member": "Source/Teacher/Solver/Reference/CorotatedReference.h"
+    },
+    "Phase11/Solver/Reference/ReferenceTests.cpp": {
+      "sha256": "695d2253827d72cec1ad70a2d35a6a69ffa5d5c7df4f6e5dccd170ff847c7b01",
+      "archive_member": "Source/Teacher/Solver/Reference/ReferenceTests.cpp"
+    },
+    "Phase11/Solver/Scripts/BuildPhase11Physics.ps1": {
+      "sha256": "40d61f98ebb56003fe7dd8ce17620d2c2fc1b20a2a6cdb506bb2e4f1c3e9e4bb",
+      "archive_member": "Source/Teacher/Solver/Scripts/BuildPhase11Physics.ps1"
+    },
+    "Phase11/Solver/Tests/PackedMaterialEquivalence.cpp": {
+      "sha256": "5a27d3cc06c63aad8827c03b7dddf4147f4df1abe3be729a97335af6dd41a369",
+      "archive_member": "Source/Teacher/Solver/Tests/PackedMaterialEquivalence.cpp"
+    },
+    "Phase11/Solver/Tests/TractionRollbackTests.cpp": {
+      "sha256": "be4cd9f5f2bbb44a6425ab12c7e7e4ad423f74a4ab4f1112ba67d90f4d928d41",
+      "archive_member": "Source/Teacher/Solver/Tests/TractionRollbackTests.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Config/DefaultEngine.ini": {
+      "sha256": "7196d38c9cbd42c4c541e6c519fe2a35dee0b99e72706c3415b76391aecb18c9",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Config/DefaultEngine.ini"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Config/DefaultGame.ini": {
+      "sha256": "e4c7f56e15d6325181234b62da70378c054edfcce05be3aa7fe9352d821d3eef",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Config/DefaultGame.ini"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Config/DefaultGameUserSettings.ini": {
+      "sha256": "9d239e1827e54105f0ee3b557009be235abf44c873a6cf2e59c2ea200905aca7",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Config/DefaultGameUserSettings.ini"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Config/DefaultInput.ini": {
+      "sha256": "f8a085245621961eb18e196905dd894c61aff25df38ddfb0a3ccdd82006ff890",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Config/DefaultInput.ini"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Maps/TrainingMap.umap": {
+      "sha256": "ca60d9bc6dd9b17fa4703230fe3c94e2d28b44a7fc324535858c55690d1439cc",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Maps/TrainingMap.umap"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Materials/M_Accent.uasset": {
+      "sha256": "bfe8c63eb8aa12ffd24dde12bad388b3696de3dbf2bd1f26fd52d3f4c5935604",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Materials/M_Accent.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Materials/M_Anatomy.uasset": {
+      "sha256": "62e36e6601a0949831f4d2091225ae9175f5d96900bb60887a96b00a50312849",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Materials/M_Anatomy.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Materials/M_AnatomyPhase6.uasset": {
+      "sha256": "d7d84f22aa105d761042d6b0514ec4c15267eb51183bacf7fad6a9af80d4206a",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Materials/M_AnatomyPhase6.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Materials/M_Dark.uasset": {
+      "sha256": "2fe5d95869dd310acec44ff1f0b96378eefbd4857c18914d607ca82404f920e0",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Materials/M_Dark.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Materials/M_Instrument.uasset": {
+      "sha256": "1f8c5f6078045ae751d58e3f2373433a3f8f87a79ff1e6ac74bff4728f134e37",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Materials/M_Instrument.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Materials/M_Insulation.uasset": {
+      "sha256": "c97e3b18a79993c929e8ac6ad4286fe52649e3c7e5a9bb3dcefc84f082031da0",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Materials/M_Insulation.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Materials/M_Metal.uasset": {
+      "sha256": "44944526c2de96893b72a706a4d94a4aa68b1c78755c92eb262c245ebdf5e66d",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Materials/M_Metal.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Materials/M_PadBacking.uasset": {
+      "sha256": "ac55e583fc8c49938a2f50320d27ec98875db7ac9c80113eba24244325523779",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Materials/M_PadBacking.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Materials/M_Table.uasset": {
+      "sha256": "9a0d6c2f46bb706f86539d045203bce7b82af9cfd983e55218a7618efedfd699",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Materials/M_Table.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Materials/M_Tissue.uasset": {
+      "sha256": "2248110c373077f6901be4cd10c0249006424aae4bc25462f143e28cc4dc6e5f",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Materials/M_Tissue.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Materials/M_Tray.uasset": {
+      "sha256": "292fb03ccb5280f27c07b53fa3390ba6e37800a427f8f707309da2e59cf62710",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Materials/M_Tray.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase5/Textures/T_AnatomyDefaultNormal.uasset": {
+      "sha256": "f141b8b4341dbe58310f24180c4d9d44e3ec32b75f209edf9db697887e176586",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase5/Textures/T_AnatomyDefaultNormal.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase5/Textures/T_AnatomyDefaultRoughness.uasset": {
+      "sha256": "0a07baa1639101947e3b0de6c33667903a4c27f59eb65baf0d8003b94ef3fb8b",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase5/Textures/T_AnatomyDefaultRoughness.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase6/Meshes/SM_200.uasset": {
+      "sha256": "ce7b346fcda4634fda395d0800be844ff75a6218d5530739303c0d6067d9e4fc",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase6/Meshes/SM_200.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase6/Meshes/SM_300.uasset": {
+      "sha256": "2416bfff7fa5f8f9a34a2d8c1fda0dbefdf5998326dbb1bac63113e76e1bec09",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase6/Meshes/SM_300.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase6/Meshes/SM_301.uasset": {
+      "sha256": "09203060d0b703b8c28e74ad530e95d5de179fbd648f1a30d33c4eb04dd03f2b",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase6/Meshes/SM_301.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase6/Meshes/SM_310.uasset": {
+      "sha256": "919ea7a0bd3ab39ce9647018e7dc8efab69c6109c88d5e26f08b5fed863281bc",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase6/Meshes/SM_310.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase6/Meshes/SM_311.uasset": {
+      "sha256": "42b6eea9e40b2c268c974170cf06e83441f68801602e0ca38020792d372b1ffd",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase6/Meshes/SM_311.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase6/Meshes/SM_400.uasset": {
+      "sha256": "452420cfac686b58c530d166cf38613f6328dee38f5554e8451e6e08d6070e63",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase6/Meshes/SM_400.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase6/Meshes/SM_401.uasset": {
+      "sha256": "41c12e6813a665eac043266d4d455f65d93159f4ec784956b21137a632fc53b4",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase6/Meshes/SM_401.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase6/Textures/T_AnatomyDefaultNormal.uasset": {
+      "sha256": "ae27b6fedf3cf0e6281a5227105ab8c3c6b193f8093bdc5b725d84fc1f91d35b",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase6/Textures/T_AnatomyDefaultNormal.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase6/Textures/T_AnatomyDefaultRoughness.uasset": {
+      "sha256": "ceca2465c9efd00356c9878d32b50d39f51bb534e4cfa98c3b1b029f093a4033",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase6/Textures/T_AnatomyDefaultRoughness.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Materials/M_AnatomyPhase7.uasset": {
+      "sha256": "e1e886ef5201dd04e9b646b7892a3d5dde2f60dd8c1209327e3a4d1d218ea090",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Materials/M_AnatomyPhase7.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Materials/M_InsulationPhase7.uasset": {
+      "sha256": "d350aa48418163171c7ffa6cf959b480093c3cb0fa12a33c13d72ad377299afc",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Materials/M_InsulationPhase7.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Materials/M_MetalPhase7.uasset": {
+      "sha256": "163426aa66ef0a9bd8eb879c9f9ed18319bd6e1a290c7ce7efa05ec0fa6ac78d",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Materials/M_MetalPhase7.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Meshes/SM_200.uasset": {
+      "sha256": "8ada8d336005fb6bcacb82510f2c29a70fa255f561e0bdcc8654856e3490a141",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Meshes/SM_200.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Meshes/SM_300.uasset": {
+      "sha256": "7eaf228dec674467253ff5c10f19fac819303f6e621d0a2f5e0f6770ef1df0a7",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Meshes/SM_300.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Meshes/SM_301.uasset": {
+      "sha256": "4222c3d31f1b932bb353526342874efcf291e716203e525bb38485ca7087ca5f",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Meshes/SM_301.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Meshes/SM_310.uasset": {
+      "sha256": "3a06af16c14402fa7ba22b6b01b46d7eb0551cbb2a56793f975e185a8079ac53",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Meshes/SM_310.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Meshes/SM_311.uasset": {
+      "sha256": "872c7a48b9621677f4dcecaf58c2a19b8ed1dc03c0ae4586e8d6bcb6acd2c1c2",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Meshes/SM_311.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Meshes/SM_400.uasset": {
+      "sha256": "12bbe2bfefa2a32861a3d6ee3e275eb201e697542ffa932ae8ee643fd6b0a4ea",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Meshes/SM_400.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Meshes/SM_401.uasset": {
+      "sha256": "aee1cde7374a054d20e58cb5b4db5a5498dcb3037040b78aeba1fc586007817c",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Meshes/SM_401.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Textures/T_AnatomyDefaultNormal.uasset": {
+      "sha256": "333e9dd027a76314a82e6b3a9e154f6bbda3d7758c1e164ed8638c0aa28c8ef9",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Textures/T_AnatomyDefaultNormal.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase7/Textures/T_AnatomyDefaultRoughness.uasset": {
+      "sha256": "78484179f559ade4ab48c0c46fbc37f6c6a653d58d334353a8a24be08e4ed136",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase7/Textures/T_AnatomyDefaultRoughness.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Materials/M_AnatomyPhase8.uasset": {
+      "sha256": "e136ff1d5a96da4462cc8f62c86bc6127d2a04b9521ecd9304646b2e99c3e55f",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Materials/M_AnatomyPhase8.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Materials/M_InsulationPhase8.uasset": {
+      "sha256": "8b08bd0379f540f7c3a443be869ad9fb3cf8e687192452d549c95aecbcb4fbb0",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Materials/M_InsulationPhase8.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Materials/M_MetalPhase8.uasset": {
+      "sha256": "9a61ec165f8fefced4eba1badeb1322f1463298ff1b22d6d91bb0b0bb283d29d",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Materials/M_MetalPhase8.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Materials/SP_TissuePhase8.uasset": {
+      "sha256": "883f5c07f541fd3caa68f5e84b01b49af314a19d222888097abced17bfdc807b",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Materials/SP_TissuePhase8.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Meshes/SM_200.uasset": {
+      "sha256": "e407da28663d9b5d0995192eb9965d03e3e2ddca920f434c860acd18ab4acacd",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Meshes/SM_200.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Meshes/SM_300.uasset": {
+      "sha256": "d63f9b55fcad9d5d5ac64dda97f8c8b798ad86e2157d8eeff7f2d9cce62e560b",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Meshes/SM_300.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Meshes/SM_301.uasset": {
+      "sha256": "f84b2111bd1c6442df04c1dbbcd31d3209b5514b3b544bde80b6c36338e6e4b5",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Meshes/SM_301.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Meshes/SM_310.uasset": {
+      "sha256": "caaa2c2bd01687812aac4d233f7127d37a352302cc83fc0e71b672b9a8fd0c98",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Meshes/SM_310.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Meshes/SM_311.uasset": {
+      "sha256": "7099c6a4301855cdc1043b05792359f8d36cff70a84e852fbd2cdd4df541cb2d",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Meshes/SM_311.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Meshes/SM_400.uasset": {
+      "sha256": "5cafcde48622503e24ca3eab7ffd81d3342128afad02de85dfcf764b4483d300",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Meshes/SM_400.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Meshes/SM_401.uasset": {
+      "sha256": "9d8c8b3b75aa188bd081f27f7d3353d3e2e3c3d1d720ee1f75f1a73392a393a7",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Meshes/SM_401.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Textures/T_AnatomyDefaultNormal.uasset": {
+      "sha256": "1594c64905cd14c8a11078c21a7e50d8403e89a78ea94c5e0969368e04f411d3",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Textures/T_AnatomyDefaultNormal.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase8/Textures/T_AnatomyDefaultRoughness.uasset": {
+      "sha256": "a09b9d641b20573079f331fbd3f27904691c1aa3fa057b85fad51c4ae5c28222",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase8/Textures/T_AnatomyDefaultRoughness.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Materials/M_AnatomyPhase9.uasset": {
+      "sha256": "d3eb7e214665783d33a1ec8047fd102d1d627573e9b1a60c886c5bbba914d18c",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Materials/M_AnatomyPhase9.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Materials/M_InsulationPhase9.uasset": {
+      "sha256": "4e68721c9959dca8b2ea4720c0c60ba74a2e3c2f93cc89d1de53836848ec05ca",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Materials/M_InsulationPhase9.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Materials/M_MetalPhase9.uasset": {
+      "sha256": "7985a995fc4628e5aa45f95a97451abc759cee3f4f85ccc646673af2f04c8a2a",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Materials/M_MetalPhase9.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Materials/M_Phase9DiagnosticGrey.uasset": {
+      "sha256": "2a27de14789aa03deb0866f99a4da39470ba869c583977c50ff856a5956f6419",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Materials/M_Phase9DiagnosticGrey.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Materials/SP_TissuePhase9.uasset": {
+      "sha256": "0f3ba6c1bce11f06108d413f1ac2d87f9a1e00195d0b93effe3bd9481c0dda85",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Materials/SP_TissuePhase9.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Meshes/SM_200.uasset": {
+      "sha256": "51034e47d93764855c1bc68da1609555ec01332f1338a034374bab78c6e8ce86",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Meshes/SM_200.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Meshes/SM_300.uasset": {
+      "sha256": "680bf5a17c1d3d9e1ba84812d83321965ee3129868522347fd7b89cf8620aa5b",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Meshes/SM_300.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Meshes/SM_301.uasset": {
+      "sha256": "49c66487da78ecd41844fb1cb9bc8db3f6fd7ffc7dac47b0b2f21e6661e10e84",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Meshes/SM_301.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Meshes/SM_310.uasset": {
+      "sha256": "e8734624a17a206dc67acb3d27606c08b1e5bcb4a6d95bb6928f65c1d87bec39",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Meshes/SM_310.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Meshes/SM_311.uasset": {
+      "sha256": "5f90858e024096e0095cc30e107a457ab304dad783187d9f194110a2b052222c",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Meshes/SM_311.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Meshes/SM_400.uasset": {
+      "sha256": "bdc95ccfa5e3a88fc602ac21d362ffa1cb5176cf5b50871df57c814ed147b7b9",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Meshes/SM_400.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Meshes/SM_401.uasset": {
+      "sha256": "ff29540b047a8af5e5a1df41f963827244bdeb08c29c7effaa435f7b5c1cf1f2",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Meshes/SM_401.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Textures/T_AnatomyDefaultNormal.uasset": {
+      "sha256": "0825d8c54295f835d17b85e61922d54b19ffd31c6b00f42dee1c9a5656fb7933",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Textures/T_AnatomyDefaultNormal.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Content/Phase9/Textures/T_AnatomyDefaultRoughness.uasset": {
+      "sha256": "45b768a33ddd75c1cce0e55e8eaccb7fd1b4fc6592b46617debef0d22ee1f8b4",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Content/Phase9/Textures/T_AnatomyDefaultRoughness.uasset"
+    },
+    "Phase11/UE/Prototype/LapTrainer/LapTrainer.uproject": {
+      "sha256": "566349f2c6e2a9a413a7f66709681c86c2fae50770fd913a0ceb8a5a77050f1d",
+      "archive_member": "Source/Teacher/UE/LapTrainer/LapTrainer.uproject"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/Build.ps1": {
+      "sha256": "cbc10d6dc76db9279a33fc2c0bd02c703e48f1b9dfd7fd7eb156dffd8a84d548",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/Build.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/DiagnosePhase9Editor.ps1": {
+      "sha256": "3915a9ab816fffe39e17b3de6ce6d907b8464c8cc5dc66c29099a650e78274f1",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/DiagnosePhase9Editor.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/GenerateAssets.ps1": {
+      "sha256": "e71f57ca79637cda17a2567d7df455db02b30f87b93bfc8b88c02e629da39cea",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/GenerateAssets.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/GeneratePhase9Assets.py": {
+      "sha256": "d252d98b48e5eb4905ba8221b5e37032a447f0d563d8c4e3b7d853ee27554e7b",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/GeneratePhase9Assets.py"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/ImportPhase9Assets.ps1": {
+      "sha256": "123c37116a2a71664fa7a2cf6228b47b9fae2bfa059779e92d74b5d213abb9b0",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/ImportPhase9Assets.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/ImportPhase9Assets.py": {
+      "sha256": "767ead0497ebc1c7a3a00e720bb261bb8e975b15b3dfd3522fecb44b688093ba",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/ImportPhase9Assets.py"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/Package.ps1": {
+      "sha256": "82695b725f7a9a350f30926ace56083adb051c16d3bc30659d4835bdc0513bcc",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/Package.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/RunEditor.ps1": {
+      "sha256": "6a177b4abef495b1ec8fc8adbdab79e207b961f48ebacd0c6909029f12866c13",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/RunEditor.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/TestPhase5Editor.ps1": {
+      "sha256": "8ff6e8db63cfed3254fb71196f23288fd5bc2d9e9ca98e215525ea669170504b",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/TestPhase5Editor.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/TestPhase6Editor.ps1": {
+      "sha256": "dafe18a9943666e631fa58dab0c4ae6ddc5a509b2a5ccde8c6967db2b0275ed0",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/TestPhase6Editor.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/TestPhase7Editor.ps1": {
+      "sha256": "b7776ecf11ef6a8fbd14576b36a5bb7e399fc816ac3a151192a73eedb310edc4",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/TestPhase7Editor.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/TestPhase8Editor.ps1": {
+      "sha256": "4e19ced276fcf5c56aeb9a4f320fc82efa101dd65574451e9b3a72ff561873dc",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/TestPhase8Editor.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/TestPhase8Package.ps1": {
+      "sha256": "494aa46614b697739ef6981172edcf95215e69d199f0e7bf8dbd2e3f6f257cf7",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/TestPhase8Package.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/TestPhase9Editor.ps1": {
+      "sha256": "6fbb9f12b7fdb5a498dd5477ac93c1c6d59a7c63e3ee3b4795bead9f2a3ab157",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/TestPhase9Editor.ps1"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/VerifyPhase9StaticAssets.py": {
+      "sha256": "8f2372fa623581750660ba2b415a1cabac297184ff0e869c2ca47b6c1daef3b1",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/VerifyPhase9StaticAssets.py"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/generate_assets.py": {
+      "sha256": "17959d6b0c2bfb4785e068ff6a3573c75ee77fc02af5c93e52385988c5f7c38e",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/generate_assets.py"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/generate_phase7_assets.py": {
+      "sha256": "2c0bf9e9b368c8bbd5da9758610a4405fe7c048acc10799d62684d9a2d569d5c",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/generate_phase7_assets.py"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/generate_phase8_assets.py": {
+      "sha256": "309c2a9eff66472b9cfd4cd884328847a7c8551a08695c49fa0e0309b11cc67d",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/generate_phase8_assets.py"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/verify_phase6_static_assets.py": {
+      "sha256": "394ef1da422147ce419dabc416d1fc2c6f6d444c9b96d521986d43dfda789278",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/verify_phase6_static_assets.py"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/verify_phase7_static_assets.py": {
+      "sha256": "3a21c9573a30cf7bbaa14e0d5bdf76542b816cf0226a0a8fdc7e1859faaabbe1",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/verify_phase7_static_assets.py"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Scripts/verify_phase8_static_assets.py": {
+      "sha256": "8c17c52459fa7dffc96ce39f54bc2bb7d407f980d0c2ddf5a02ab30b503135fc",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Scripts/verify_phase8_static_assets.py"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer.Target.cs": {
+      "sha256": "ce1cc288eb8dc03636a73c26068177320da33d95b4a5df312b5c2d2f0cc7a605",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer.Target.cs"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/LapTrainer.Build.cs": {
+      "sha256": "180ddba0468a1a30ee79d787bfecfcd0ac0c8cad88d4648ab8adc44d1002ce26",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/LapTrainer.Build.cs"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/LapTrainer.cpp": {
+      "sha256": "8afb9c7335fb83aef745a125b5c7ae6a8fa51452580513aaab0ff652b517371b",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/LapTrainer.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/LapTrainer.h": {
+      "sha256": "30ff2ca2fd6458349734e9d3dcb5dbfd58f0b9a8bd3ad4e49b66bc62c6c4f80d",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/LapTrainer.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase10Latency.cpp": {
+      "sha256": "13ca08f391fdaa1fecb4fab5c833837fa0228277386d579ce187a29d79961582",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase10Latency.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase11Endurance.cpp": {
+      "sha256": "926342736bc4cb8ac74d51c1c7aadafaddadaaebdf018072c349b53c50cdb42f",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase11Endurance.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase3BridgeTests.cpp": {
+      "sha256": "c2f9435ca5124878db8213115a6903bf6cf66ce5a6974a9381d02b989825eb1f",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase3BridgeTests.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase4BridgeTests.cpp": {
+      "sha256": "bac91c07f24d53cd91f59a4616d06748788540f70df60212dd08207474d95bdf",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase4BridgeTests.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase4Scene.cpp": {
+      "sha256": "f21522d311054b3b058eb820623919fdddc4fc1b41ab80893a943db380f85f76",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase4Scene.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase5Scene.cpp": {
+      "sha256": "13068592b04006a18522e98167e00932e1ae643cc3ce6177d36c97cb7ca4169a",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase5Scene.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase6FoundationTest.cpp": {
+      "sha256": "2b4f0259a36f56d038e21b0d0aa7d865a0d3d17012c64768a27cfd8f76c70ebb",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase6FoundationTest.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase6InstrumentGeometry.cpp": {
+      "sha256": "01859808e6696335dcadc8a454ed8d42c077297bda2ec79d4cd08d5f9060b7e5",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase6InstrumentGeometry.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase6InstrumentGeometry.h": {
+      "sha256": "cfd4c31c2582d6d5368b4489abf29474756882c3fc081f8278687d1d646da0d1",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase6InstrumentGeometry.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase6Interaction.cpp": {
+      "sha256": "04ef4172e2b57294957f2dad37b6dfcebfaf45f6d65164de14e234e298afde58",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase6Interaction.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase6Interaction.h": {
+      "sha256": "6e64055acf05223352160f84be318f4237ff9047d8b250fc107a07282cceff39",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase6Interaction.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase6Rendering.cpp": {
+      "sha256": "422dee939dd832d6517a879f61090e3f504129beeaa64456f9cdd983855ce6f1",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase6Rendering.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase7AttachmentGeometry.cpp": {
+      "sha256": "82a543cb0a405115e4855b9e4c4454512cd44305158636e9a9e0dc30cdfcbbcd",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase7AttachmentGeometry.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase7AttachmentGeometry.h": {
+      "sha256": "353498478496d56ac4878d82124f623d973a6ef8a32e5a216148f8fefd4646b9",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase7AttachmentGeometry.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase7AttachmentTests.cpp": {
+      "sha256": "d4f7e826bec642a4a511b99a7d20ec1ad1b207957c57577cabc22905aecb711c",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase7AttachmentTests.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase7CommandBudget.h": {
+      "sha256": "ecdd611cb25928dc0c13c33d8cb427aa638a2529b4bc9f6f6705637fbb508599",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase7CommandBudget.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase7CommandBudgetTests.cpp": {
+      "sha256": "9d2808d64fb1f5685c74cb14ef4afb4f71dfc53d7508b4eeddddd7e691d9f44e",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase7CommandBudgetTests.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase7Progression.cpp": {
+      "sha256": "34ac552c38821e33889a01f6d62dc4c1e8310b52b4754360cc626fe48415c3b8",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase7Progression.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase7ProgressionClock.h": {
+      "sha256": "43705f64bb158e7de851152446ce935935b7eab777886f3e25eaaf74820569a2",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase7ProgressionClock.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase7ProgressionClockTests.cpp": {
+      "sha256": "9c525683adc7298232584faa1639afbd3938cf89f7e3085dace3f6d1999ebedf",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase7ProgressionClockTests.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase7Rendering.cpp": {
+      "sha256": "565174744125e84e6c89f2e3ad65a3674f1940df27c43faa253dcbb0eaffc278",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase7Rendering.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase7SurfaceUV.h": {
+      "sha256": "c63f85e94b180b8be83500eba056af5e4bb05aacf39f43d2b140aae7b758b4a7",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase7SurfaceUV.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase7SurfaceUVTests.cpp": {
+      "sha256": "f066ad4a04a2454b1e69537f35ff627722de3aa469429babb3e6bbe061e2ffc0",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase7SurfaceUVTests.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase9FEMBenchmark.cpp": {
+      "sha256": "494ebe0a69d5e5d4b0d6047338f5b94fdb4c35329806bf0c23f8394a37694c3e",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase9FEMBenchmark.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase9FreeMotionProbe.cpp": {
+      "sha256": "3254dc1aab8fad7cb7ff06d7b7e889fe261328060907731ed15f6ecc445f0912",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase9FreeMotionProbe.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase9RecoveryTest.cpp": {
+      "sha256": "ad65db160c6ede58dfe712a8337db393c43361d592103e93c1762f9f0f3c3266",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase9RecoveryTest.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/Phase9Rendering.cpp": {
+      "sha256": "7ed6ae3c116eae2ef37fedd7aad3e2156161b8b91ceeb0f55a6d36dfc831aa0e",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/Phase9Rendering.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/SimulationBridge.cpp": {
+      "sha256": "16025852d04640e28840c69b1a31c1a051e04af5dff789e56a5defcfeba4b445",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/SimulationBridge.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/SimulationBridge.h": {
+      "sha256": "ae6f00944c12c78b1136b9bac44e9d8ce468ee173625109751ee9619f36ee00e",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/SimulationBridge.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/TrainingGameMode.cpp": {
+      "sha256": "063cb53496b00b9599568ea1bb0a07b2c4486ab11986d4573c031ee3b65bd7e1",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/TrainingGameMode.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/TrainingGameMode.h": {
+      "sha256": "255431228361b4de5c1c2fd0c468ef32d856d1aab4e81e1a6bc857fd7035a2a2",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/TrainingGameMode.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/TrainingGeometry.cpp": {
+      "sha256": "45d2be1a8e92fe47c88fd9c590f1cbbba0d030d75aab24117e6e1c1d617f6d54",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/TrainingGeometry.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/TrainingGeometry.h": {
+      "sha256": "c505755647512e80280af1453ac774b1555b79c26ac8984e2960165673e7bbb9",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/TrainingGeometry.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/TrainingHUD.cpp": {
+      "sha256": "6cf1cda9e926dff394d2d82d1065a3ffa1926bd32702705c8df65c45d6d5be1f",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/TrainingHUD.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/TrainingHUD.h": {
+      "sha256": "fe782ff7ec7fa77cb7d65598b4ae95118dca886285dcdda4cc509bafb2a482ca",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/TrainingHUD.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/TrainingScene.cpp": {
+      "sha256": "f5a741268fe6e30410723acdaf73e76ba850b86bbf31c489761eafcc0a131c9d",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/TrainingScene.cpp"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainer/TrainingScene.h": {
+      "sha256": "7dfcfc31ddb580e61860372164bf6e0529fe50a231cc4e212822c41335ef1303",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainer/TrainingScene.h"
+    },
+    "Phase11/UE/Prototype/LapTrainer/Source/LapTrainerEditor.Target.cs": {
+      "sha256": "d8efb4a130333a7eac6024bfc4f52a57b83118c5b523c83db9909560e7e57d9f",
+      "archive_member": "Source/Teacher/UE/LapTrainer/Source/LapTrainerEditor.Target.cs"
+    },
+    "Phase11/UE/build_game.py": {
+      "sha256": "1338d138ec20b07e0f06ae30471e7188d38ccdd67e296fc66efb322237766a0c",
+      "archive_member": "Source/Teacher/UE/build_game.py"
+    },
+    "Phase11/Controls/Tests/Material/ContactSystemProbe.cpp": {
+      "sha256": "8ff7174dd108db9cc74582c0b2d31a81d08434b8895df21e86d114ce5d5a5579",
+      "archive_member": "Source/Tests/Material/ContactSystemProbe.cpp"
+    },
+    "Phase11/Controls/Tests/Material/DualProjectionTests.cpp": {
+      "sha256": "cc41366fc59aae2dd318a04fa6da376678f44c67baf0aa1af58568a5135c87ff",
+      "archive_member": "Source/Tests/Material/DualProjectionTests.cpp"
+    },
+    "Phase11/Controls/Tests/Material/ElasticMaterialTests.cpp": {
+      "sha256": "a48e2f3720871b5a97135ed47e5bb6c0ef14cb62be968b5ae6a07a99ef1a5d5b",
+      "archive_member": "Source/Tests/Material/ElasticMaterialTests.cpp"
+    },
+    "Phase11/Runtime/StartTrainer.cmd": {
+      "sha256": "bede8dcbb831fa046dc48e9df0384fd3bd55cff71df947877bb7945f689c76af",
+      "archive_member": "StartTrainer.cmd"
+    },
+    "Phase11/Runtime/StartTrainer.ps1": {
+      "sha256": "56928c438a78a705a501ca8c6a309ddc375678d565e40bb5d8d72ddb92a464d0",
+      "archive_member": "StartTrainer.ps1"
+    },
+    "Assets/Phase9/EndoForge_Anatomy.blend": {
+      "sha256": "27a7015dbdbb570024ce140e3f2df788552594710258259755b699b2a9832f9d",
+      "archive_member": "Assets/Phase9/EndoForge_Anatomy.blend"
+    },
+    "Assets/Phase9/meshes/SM_200.fbx": {
+      "sha256": "4600bb860ff64f2847f925c6d4b4bb9ea0f2ed0905068463f64938d91e29d0c0",
+      "archive_member": "Assets/Phase9/meshes/SM_200.fbx"
+    },
+    "Assets/Phase9/meshes/SM_300.fbx": {
+      "sha256": "cef90121421baaa06c6b06711eff6047161e77f32d81e6503ddbad03bf25980e",
+      "archive_member": "Assets/Phase9/meshes/SM_300.fbx"
+    },
+    "Assets/Phase9/meshes/SM_301.fbx": {
+      "sha256": "880fcb0d2d8a816d473e330bd49f0280c5c65f1ffc6a8731cf6121d1e19807a4",
+      "archive_member": "Assets/Phase9/meshes/SM_301.fbx"
+    },
+    "Assets/Phase9/meshes/SM_310.fbx": {
+      "sha256": "af94391ccfd370a06e079544993a30d29bec76c112fe905775c853a99394de29",
+      "archive_member": "Assets/Phase9/meshes/SM_310.fbx"
+    },
+    "Assets/Phase9/meshes/SM_311.fbx": {
+      "sha256": "381e58d76a273377c7c2ea9708425c1183fe7ad2f46143a2425c94cef2d8bbd9",
+      "archive_member": "Assets/Phase9/meshes/SM_311.fbx"
+    },
+    "Assets/Phase9/meshes/SM_400.fbx": {
+      "sha256": "5882aca92e79cb93d86d421e5e977c6344d5b08e7bd0e0f6abec8df41a67406b",
+      "archive_member": "Assets/Phase9/meshes/SM_400.fbx"
+    },
+    "Assets/Phase9/meshes/SM_401.fbx": {
+      "sha256": "9bf2c2ae37903352bd5c746df0a1371a44111ad5e6a65f9a826fde99eae94097",
+      "archive_member": "Assets/Phase9/meshes/SM_401.fbx"
+    },
+    "Assets/Phase9/physics-mesh.json": {
+      "sha256": "bb78f5c1950d14c6656d476d199f6f5f03743ebe886c47d1030ca570ee8085ec",
+      "archive_member": "Assets/Phase9/physics-mesh.json"
+    },
+    "Assets/Phase9/provenance.json": {
+      "sha256": "85c252e1e515a98787abdce177d49c51ec8b7978a62055d76d891b0dc2235ed1",
+      "archive_member": "Assets/Phase9/provenance.json"
+    },
+    "Assets/Phase9/scene.json": {
+      "sha256": "41c144dd80825776f75d45375c7e148f34ff76765a1e9dc85206c5dce741b21a",
+      "archive_member": "Assets/Phase9/scene.json"
+    },
+    "Assets/Phase9/textures/ArterialLandmark_base.png": {
+      "sha256": "5d4350e9cc799606e1b71e242a12b93253335e5509ca84f50732af96ae806534",
+      "archive_member": "Assets/Phase9/textures/ArterialLandmark_base.png"
+    },
+    "Assets/Phase9/textures/ArterialLandmark_normal.png": {
+      "sha256": "878b8feb6ec75ea32b835522720fac186ca6b07ab976d1801da2fb87253e2863",
+      "archive_member": "Assets/Phase9/textures/ArterialLandmark_normal.png"
+    },
+    "Assets/Phase9/textures/ArterialLandmark_roughness.png": {
+      "sha256": "38ff802c8b6a6f73f9df0b0f49180a36a7254cf9108d66dafe4f49b91f1cb9c2",
+      "archive_member": "Assets/Phase9/textures/ArterialLandmark_roughness.png"
+    },
+    "Assets/Phase9/textures/BiliaryDuct_base.png": {
+      "sha256": "fe2a7ba4cb7439f02dc19d99db2f2495f43a43da56a1d61c60de46a829bf1055",
+      "archive_member": "Assets/Phase9/textures/BiliaryDuct_base.png"
+    },
+    "Assets/Phase9/textures/BiliaryDuct_normal.png": {
+      "sha256": "71b9c0501c83040575c978c6e43bdde77564e74d6c5de7f6409fe46143589471",
+      "archive_member": "Assets/Phase9/textures/BiliaryDuct_normal.png"
+    },
+    "Assets/Phase9/textures/BiliaryDuct_roughness.png": {
+      "sha256": "217fe8912aeca4a6112d4f392c94a2651899b55da2242818efad2e9e7abdc7e4",
+      "archive_member": "Assets/Phase9/textures/BiliaryDuct_roughness.png"
+    },
+    "Assets/Phase9/textures/GallbladderSerosa_base.png": {
+      "sha256": "f4da6697a3222ae33227ea13508f5568602487ffa5d89e1e76da0eca25400e79",
+      "archive_member": "Assets/Phase9/textures/GallbladderSerosa_base.png"
+    },
+    "Assets/Phase9/textures/GallbladderSerosa_normal.png": {
+      "sha256": "007219dca3397e8eb1630b541a624854883708f47c6005ad4fb92b1f5fee698b",
+      "archive_member": "Assets/Phase9/textures/GallbladderSerosa_normal.png"
+    },
+    "Assets/Phase9/textures/GallbladderSerosa_roughness.png": {
+      "sha256": "e87a3bec726d4988604cece4ad6bce428fa89e4e0aaa7a5d3185af1dddb325dc",
+      "archive_member": "Assets/Phase9/textures/GallbladderSerosa_roughness.png"
+    },
+    "Assets/Phase9/textures/HepaticBedConnective_base.png": {
+      "sha256": "0826ce2fce36fe4252e23971907a95e453abc0bb4e942e97fb6e843584940a96",
+      "archive_member": "Assets/Phase9/textures/HepaticBedConnective_base.png"
+    },
+    "Assets/Phase9/textures/HepaticBedConnective_normal.png": {
+      "sha256": "71188754579eb499cd29912b0c52f443ee0da610ba0dd08d9ad1b0d2e9a0bc68",
+      "archive_member": "Assets/Phase9/textures/HepaticBedConnective_normal.png"
+    },
+    "Assets/Phase9/textures/HepaticBedConnective_roughness.png": {
+      "sha256": "952a6be8856ecf42e3b796c93b0ccb72af5fe87ab1c53ed1622e2ef808ff1c9c",
+      "archive_member": "Assets/Phase9/textures/HepaticBedConnective_roughness.png"
+    },
+    "Assets/Phase9/textures/HepaticCapsule_base.png": {
+      "sha256": "f8435b255b4302bb8a1e9b930e18a937bac3ea64329a31e2b2051edfddf14889",
+      "archive_member": "Assets/Phase9/textures/HepaticCapsule_base.png"
+    },
+    "Assets/Phase9/textures/HepaticCapsule_normal.png": {
+      "sha256": "be56e7cf3d02cc10a752ebd346a1f237f3d57bd57eeb63b47bdef8639775ba7a",
+      "archive_member": "Assets/Phase9/textures/HepaticCapsule_normal.png"
+    },
+    "Assets/Phase9/textures/HepaticCapsule_roughness.png": {
+      "sha256": "70a0c83c6a0cbdb858fba661ab2ea34ff2feec05f40d9c936ac9eceb1fb1a0de",
+      "archive_member": "Assets/Phase9/textures/HepaticCapsule_roughness.png"
+    },
+    "Assets/Phase9/textures/OmentalFat_base.png": {
+      "sha256": "cb371d045fcf76d3383d73a1ef215759262e5abd85f199ca90b6c6c98e9eaf1b",
+      "archive_member": "Assets/Phase9/textures/OmentalFat_base.png"
+    },
+    "Assets/Phase9/textures/OmentalFat_normal.png": {
+      "sha256": "d08caf82126e4fcc341461d0974c4300dfd3e6be436567ca644bafdaa6f837da",
+      "archive_member": "Assets/Phase9/textures/OmentalFat_normal.png"
+    },
+    "Assets/Phase9/textures/OmentalFat_roughness.png": {
+      "sha256": "985bdd3118d19ad1b46d080836f2f2e98269e68caa6a4860874d8ec1cb5b7821",
+      "archive_member": "Assets/Phase9/textures/OmentalFat_roughness.png"
+    },
+    "Assets/Phase9/textures/PeritonealLining_base.png": {
+      "sha256": "ed98a5f228e49d05f9546f582cc04a72d0e6ba2e0e5215a7fa38ca2c0eb8ff69",
+      "archive_member": "Assets/Phase9/textures/PeritonealLining_base.png"
+    },
+    "Assets/Phase9/textures/PeritonealLining_normal.png": {
+      "sha256": "89c9ec37262ee06cc9ab3d0d90a783ce6ef8ac961699720ad0f38145a3864ed6",
+      "archive_member": "Assets/Phase9/textures/PeritonealLining_normal.png"
+    },
+    "Assets/Phase9/textures/PeritonealLining_roughness.png": {
+      "sha256": "ce40c8e5aa51ad74272cc64ec45b69a2c97f0aeb570115272bc0b23252e31172",
+      "archive_member": "Assets/Phase9/textures/PeritonealLining_roughness.png"
+    }
+  }
+}
