@@ -1,12 +1,23 @@
-# 第十一阶段 Game04 实际运行画面
+# EndoForge Phase 11 — Unreal capture gallery
 
-四张 PNG 均来自已发布 Game04 在原胆囊模型上的同一次 HYBRID 双钳实窗核验。构建摘要、原图文件名、采集方式和状态对应关系见[来源记录](provenance.json)。
+Six original 1920 × 1080 images show the existing gallbladder under one or two graspers. Each F7 main-viewport capture froze the scene and saved the accepted native state. Select an image for the original resolution. The contact flags below come from those same states. [Image and state digests](provenance.json) · [Build identity](../../verification/phase11/identity.json)
 
-| 图像 | 可从原记录核实的内容 |
-| --- | --- |
-| [场景全景](game04-workspace.png) | 本次录制开始后、左钳开始接近抓持点前，胆囊、肝床和两把工具已显示。 |
-| [左钳接触近景](game04-single-jaw.png) | 左钳完成实际抓持后，UE 切换到钳瓣附近的取景位置。画面显示接触位置，受力大小由逐步记录给出。 |
-| [双钳牵拉](game04-dual-traction.png) | 左右钳同时保持抓持。该段操作由右钳、左钳先后沿世界坐标 +Z 各移动约 2 mm。原记录支持同向牵拉。 |
-| [回放末帧开钳](game04-replay-release.png) | 两钳均已解除抓持。原生状态 5240 对应录制第 2178 步。左钳开度约 99.2%，仍有 1 个接触点，右钳完全张开且无接触。 |
+## Single instrument
 
-前三张由真实 UE 运行中的场景截图组件导出，能定位到测试阶段。第四张由主视口 F7 冻结截图导出，与原生状态文件精确配对。产品在这些画面中隐藏 HUD。文件按原始 PNG 字节复制，保留原始尺寸。
+| Traction · state 465 | Open · state 708 | Withdrawn · state 1022 |
+|:---:|:---:|:---:|
+| [![Left grasper under load](single-pull.png)](single-pull.png) | [![Left jaw opened after pulling the wall](single-open.png)](single-open.png) | [![The tool withdrawn from the relaxed wall](single-withdrawn.png)](single-withdrawn.png) |
+
+During traction the left tool held the wall and the right tool was clear. Both grasp flags were false in the two later snapshots.
+
+## Two instruments
+
+| Opposed traction · state 570 | Open · state 904 | Withdrawn · state 1215 |
+|:---:|:---:|:---:|
+| [![Two tools loading opposite regions of the wall](dual-pull.png)](dual-pull.png) | [![The two graspers open](dual-open.png)](dual-open.png) | [![Both instruments withdrawn](dual-withdrawn.png)](dual-withdrawn.png) |
+
+At state 570 both graspers held the tissue. Both grasp flags were false in the two later snapshots. In a separately timed run the distance between the tool tips increased by 3.19 mm during traction. That run used asynchronous GPU readback and ordinary control inputs. Its step IDs and durations belong to that run alone. [Timed window records](../../verification/phase11/window-observations.json)
+
+## Figures and source data
+
+The [wall mesh figure](wall-mesh.png) projects the [original mechanical surface](../../../Assets/Phase9/physics-mesh.json) and marks the fixed neck and authored liver-bed attachments. The [shape comparison](shape-comparison.png) plots the measured h4 three-region error for all three methods from the [regional table](../../verification/phase11/regional-comparison.csv). The [development roadmap](roadmap.svg) follows the [phase history](../../MILESTONES.md).

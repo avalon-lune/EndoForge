@@ -26,6 +26,7 @@ public:
     ~ElasticBlock();
     const double* mobility(double h);
     void prepareMetric(double h);
+    void prepareNominalContactColumns(double h);
     const double* contactColumns(int node);
     void enableRotationReuse();
     void enablePackedMaterial();

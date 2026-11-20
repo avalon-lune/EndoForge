@@ -1,23 +1,39 @@
 {
-  "build": "Game04",
-  "source": "Published Win64 archive; source member digests independently checked against its manifest.",
-  "archive_sha256": "9a8feb2f7f8435aee85988d6bdb8e80fe986655487b1619e9de57aaa13d9d01c",
-  "receipts": {
-    "Evidence/Teacher/Independent/score.json": "1552c13bfa0abb222161c18707edd5e61ddb2f9ec82fa4ce96936aef54d517a5",
-    "Evidence/Teacher/Independent/selection-seal.json": "feba5f12727e6e920fabc70996d353bc779d5200051a48c3ae07d10a0ca9bc5f",
-    "Evidence/Teacher/Independent/time-step-ranking.json": "3e1a595ea2becbf7db2f189fb07009d51fd7ab22c6ac1757782f4613910c4232",
-    "Evidence/Teacher/Independent/sensitivity.json": "1c4b60dfc88706fc20f6784d694478c901db37b6c07f80697c950535f151d8f1",
-    "Evidence/Teacher/UE/paired-window.json": "c9046caf1aeae078fd32c59eb84ba82136c255c33577eedad38ccebd8db9214f",
-    "Evidence/Teacher/UE/HYBRID-single/window.json": "b65fa478100e82074f2fbe57cdf366b1e93f96edd88aa7e44608b9782450aead",
-    "Evidence/Teacher/UE/XPBD-single/window.json": "c3c607dbb73ece16ed92e42f1be19f5db8591971d34a6d2595d0b0e71052e5f7",
-    "Evidence/Teacher/UE/HYBRID-dual/window.json": "7f4ce922a2b275ceacb2808ec7bee9c7b25bf393eaa9e647db1923236b1ade9d",
-    "Evidence/Teacher/UE/XPBD-dual/window.json": "e9df3c183354885c429938238c755e8e20852078357b70f65f25dc5ef279bd17"
+  "release": "EndoForge Phase 11",
+  "numerical_scope": "Logged prescribed-motion replay on the original gallbladder; a publicly known trajectory is a regression case for the new solver.",
+  "control_scope": "Historical FEM/XPBD timing comes from the original three-repeat runs; XPBD full-frame vector forces were verified with the measuring build. Current HYBRID has signed per-jaw auditing on and was timed in a separate batch with the original trainer open.",
+  "published_tables_sha256": {
+    "native-comparison.csv": "a010a58ecd35f0d498584c9e8db08b8c73519d602ce4b553f77f3a3e50de8fa3",
+    "regional-comparison.csv": "90b3488290bff47c99697ab65d3764cb8ccf6aab3469e7f84a83c8f8412e3402",
+    "contact-and-timing.json": "c06dce208b5654ed807bb5bfa9c06e0c0aee531eb56303fb8a3de8df0ce1f137",
+    "window-observations.json": "565a2bf9206c5de4eaf401cf691b0c94b73e54a33801699c1eff5301f1cd84f3"
   },
-  "tables": {
-    "native-comparison.csv": "eb2cf688d22cdaa1dbf14831175e671144dd5b8a078b2a0e69924ba8537114b6",
-    "time-refinement.csv": "9a996e0f469a45abb1ca84e33fa7182368c2f21b6618352d1738b292fbefbbf4",
-    "ue-window.csv": "c3a0da640ba930ba640322ac57d219efc9e7499df45400ebdf5be70134ebee31"
-  },
-  "reference_scope": "i64-h1",
-  "automatic_grasp_release_runs": 18
+  "historical_controls_csv_sha256": "eb2cf688d22cdaa1dbf14831175e671144dd5b8a078b2a0e69924ba8537114b6",
+  "source_receipts_sha256": {
+    "accuracy/decision-capturetravel/historical-regions.json": "b87d8a15da5b8356ed119794b5b9bd9d8887630f62148d9d2c4dcdb53ba52708",
+    "accuracy/capturetravel-known-teacher01/regional-comparison.json": "4b80daf09fef7300a4f25f3e8cbc82d0e11cfbc48033847a2e1511b1f33758ef",
+    "accuracy/decision-capturetravel/matched-three-rounds.json": "4c4dea5eec3593fc2c95fcb81b2c5dc0209ecefb3c4090740d9d5f1a76a4c0d8",
+    "metrics/regional-results/single-metrics.json": "2d72260483455b7e06589b2810e0d8d8e4e33fd6f5aa17bf757392eb3a881a77",
+    "accuracy/capturetravel-public01/public-comparison-single.json": "d52b3d8e82082dc0e432c9ea528a06b1b4635f5179034786cb72ad3cd1ad0b5c",
+    "metrics/regional-results/dual-metrics.json": "9e15c11d4f13f9257183649a70da287688fb688e446d38f33b512c659ef2d538",
+    "accuracy/capturetravel-public01/public-comparison-dual.json": "47917dea61b295d707193f0bbee25aa6afdde8f42f5dbc332e9b0453d992d62a",
+    "accuracy/decision-capturetravel/physical-replay-verification.json": "ff9d78573ea0ed662b61636bd133fac5a566a22ef2958a36e93f0745f61ee5ec",
+    "accuracy/diversity-candidate-runs/L3-h1-capturetravel01.json": "5f5780641a4ec503d4a8fb906f7a93f3fd6c8d189fbf91de506e4af2ef2149fd",
+    "accuracy/diversity-candidate-runs/L3-h4-capturetravel01.json": "af37ec433dd786454929b67e3c38f055b95feead726066b13faaa3f9d00b678a",
+    "accuracy/diversity-candidate-runs/R1-h1-capturetravel01.json": "90d1866cd03a765a6d7dc02231a4bca3967d100994ca45ae30422d4a40c626dd",
+    "accuracy/diversity-candidate-runs/R1-h4-capturetravel01.json": "9fceaf963b0aa4e88853a67be1dc91c7aeb3c8329f6aee5cb7f9f680c27085fa",
+    "accuracy/recoilstudy/L3-travel-capture-response01.json": "5db3c03818aa6c641688220f98980313d0357ba6150b34acb8418223b4cd3657",
+    "windows/demo-capturetravel/single/same-window-physical-observations.json": "afb920d8aadf9dd8c4149ee2fbe00aea3692789e021416585850c4f76c649546",
+    "windows/demo-capturetravel/single/result.json": "a0d927ea71e9743dcf29660c61b9ad81cb8caa3b801b1d87d58d45fa5927527d",
+    "windows/demo-capturetravel/single/capture/phase6-runtime.json": "6132f46bd342f4a64ecc209bec3bb5729d67052f43ec04a05fc8c492ae496e71",
+    "windows/demo-capturetravel/single/gestures.jsonl": "2b5eaa3d5d5829e657e6397bb3ccd5731293e2fc967595a011df1057df17ab2e",
+    "windows/demo-capturetravel/single/capture/latency/backbuffer-frames.jsonl": "1bead54872b5d37bc4e289341ac56e98084f7fee0a6e49a60583f0500abd1f77",
+    "windows/demo-capturetravel/single/capture/latency/capture-summary.json": "e08c589386ef17fa0958110407af9257b2c5f7bf7a301b4af60f70d4c507e5c6",
+    "windows/demo-capturetravel/dual/same-window-physical-observations.json": "bf72ef38d08bc1ff2f45ba6b2d8fc2450716baf35e8165d9adaf73c1350e2a64",
+    "windows/demo-capturetravel/dual/result.json": "cc2ee5b75f34b68535e26053b342e4589b7d9e92abbba4b835494e97e49a1b20",
+    "windows/demo-capturetravel/dual/capture/phase6-runtime.json": "fd4200c8d09ec1631982cccf58337387dc57aabf92015ce77fe79264c95f71f5",
+    "windows/demo-capturetravel/dual/gestures.jsonl": "4f0675186a455e71808a5e5fa23577abbe6a254b6bb951d8f84d4056f949ea58",
+    "windows/demo-capturetravel/dual/capture/latency/backbuffer-frames.jsonl": "e85eb59bbbe8b12b3489bb371e91e7637d56d00a0598b348fe0a7c8c1c73dbb7",
+    "windows/demo-capturetravel/dual/capture/latency/capture-summary.json": "07c964be2e8dc0ae591af0f4e3b3bc9a7ba80637dd4694a52858848afcb4d42d"
+  }
 }

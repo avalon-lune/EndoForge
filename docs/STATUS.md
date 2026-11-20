@@ -1,15 +1,16 @@
-# Current public build · Phase 11 Game04
+# EndoForge Phase 11 — Engineering status
 
-The 18 November 2026 gallbladder trainer provides FEM, XPBD and the load-conditioned HYBRID in the same UE scene. The registered native tests, paired window measurements and source identities are documented in the [Game04 technical report](PHASE11.zh-CN.md), [measured tables](verification/phase11) and [real-window gallery](images/phase11/README.md). Phase 10 introduced the two original controls. This snapshot preserves Game04's measured scope, including its single-tool sensitivity to refinement of the numerical reference.
+The public source identifies the HYBRID solver, both native controls, the UE front end and the original gallbladder used in the 19 November 2026 demonstration. The operating modes are FEM, XPBD and HYBRID. [Technical guide](PHASE11.md) · [Source identities](verification/phase11/identity.json)
 
-| What was measured | Game04 result |
+| Question | Recorded outcome |
 |---|---|
-| Dual-tool loading | Native P95 9.532 ms for HYBRID and 14.329 ms for XPBD. HYBRID reduced node error by 80.23% at the four-substep reference. |
-| Single-tool loading | Native P95 6.927 ms for HYBRID and 4.119 ms for XPBD. HYBRID reduced node error by 12.68% at the four-substep reference, below the 20% target. |
-| UE input to pixel readback | HYBRID P95 105.38 ms single-tool and 117.95 ms dual-tool in the archived pair. |
-| Delivery | The public source and assets identify the tested Win64 build. The compiled runtime was distributed separately. |
+| Does the hybrid support manipulation? | Two short real UE windows covered grasp, traction, opening, recoil and withdrawal. Each tool cleared contact and ended with zero resultant force. |
+| How accurate is the shape? | On the known single-tool teacher path, h4 equal-region loaded / release RMS was 15.97 / 4.52 µm for HYBRID and 23.37 / 12.37 µm for XPBD. On the separate L3 path, whole-wall h1 loading error was 13.98 µm for HYBRID and 12.34 µm for XPBD. |
+| How accurate are the tool reactions? | On the known two-tool teacher trajectory, h4 loaded left/right vector RMS was 0.298 / 0.898 mN for HYBRID, 0.946 / 2.114 mN for XPBD and 1.797 / 7.136 mN for FEM. Physical handle-force calibration and independent microslip onset remain open. |
+| How much time did it take? | Loaded native P95 was 8.80 ms single-tool and 10.15 ms two-tool for HYBRID. Active-window display P95 was 33.94 ms and 34.55 ms, respectively. The three recorded GPU-confirmed input onsets span approximately 94–107 ms. |
+| What is outstanding? | The original 20% shape/force improvement and 10 ms loaded computation target have not both been met across the required cases. Three final UE runs each for single- and two-tool operation and long-run throughput remain to be established for this binary. |
 
-The comparison concerns numerical agreement on the original model. Tissue material calibration and measured handle forces require external experiments. [Open the current build](START-HERE.md) · [Stages 1–11](MILESTONES.md)
+The numerical reference solves a model of the same anatomy. Biological accuracy requires independent material and tool-force measurements. [All three modes and definitions](verification/phase11/README.md) · [UE captures](images/phase11/README.md) · [Milestones](MILESTONES.md)
 
 <details>
 <summary>Historical status reports for Phases 6–9</summary>

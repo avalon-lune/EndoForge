@@ -1,6 +1,6 @@
 param(
     [string]$ThirdPartyRoot,
-    [string]$RuntimeBaseline = (Join-Path $PSScriptRoot '../../../../../../output/Phase10/EndoForge-Phase10-FEM-XPBD-Win64/Physics')
+    [string]$RuntimeBaseline = (Join-Path $PSScriptRoot '../../../../../../../output/Phase10/EndoForge-Phase10-FEM-XPBD-Win64/Physics')
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
@@ -8,7 +8,7 @@ $native=Join-Path $root 'Physics'
 if (!$ThirdPartyRoot) {
     $ThirdPartyRoot=Join-Path $root 'ThirdParty'
     if (!(Test-Path -LiteralPath $ThirdPartyRoot)) {
-        $ThirdPartyRoot=Join-Path $root '../../../../../ThirdParty'
+        $ThirdPartyRoot=Join-Path $root '../../../../../../ThirdParty'
     }
 }
 $deps=(Resolve-Path -LiteralPath $ThirdPartyRoot).Path

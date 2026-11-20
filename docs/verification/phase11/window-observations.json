@@ -1,0 +1,366 @@
+{
+  "exercise": "One short keyboard-operated UE window per tool configuration using the original gallbladder; movement was automated through normal controls.",
+  "timing_definition": "Between ordinary-operation begin/end. The software endpoint is a change in the instrument ROI on the main D3D12 backbuffer, confirmed by GPU readback. No monitor scanout or photon timing. Each input result is a single observed onset.",
+  "recoil_definition": "Distance from the first configuration of the same take in millimetres. This describes motion, not distance to the reference solver.",
+  "runs": {
+    "single": {
+      "operation_seconds": 9.358534000002692,
+      "active_continuous_present_intervals": 457,
+      "active_present_interval_p95_ms": 33.94380211830139,
+      "active_present_interval_max_ms": 36.59439831972122,
+      "whole_capture_present_interval_max_ms": 84.73160117864609,
+      "frames_written": 494,
+      "gpu_ring_drops": 0,
+      "writer_queue_drops": 0,
+      "startup_ready_s": 67.39717280119658,
+      "traction_tip_travel_mm": [
+        2.092227507382663
+      ],
+      "signed_change_in_tip_separation_mm": 1.966283343044481,
+      "retreat_distance_mm": [
+        25.4266932606697
+      ],
+      "all_recorded": {
+        "frames": 289,
+        "frame_range": [
+          2335,
+          2623
+        ],
+        "tip_motion_mm": [
+          15.987998376902064,
+          0.0
+        ],
+        "peak_gallbladder_jaw_penetration_mm": [
+          0.0,
+          0.0
+        ],
+        "peak_force_mN": [
+          9.8820743823623,
+          0.0
+        ],
+        "valid_force_frames": 288,
+        "peak_displacement_mm": 4.035009495289531,
+        "peak_all_nodes_rms_from_initial_mm": 1.7739025486406665,
+        "largest_single_step_node_update_mm": 0.9216766022455208,
+        "largest_single_step_whole_body_rms_update_mm": 0.47503465632047776,
+        "fully_bilateral_inner_contact_frames_by_hand": [
+          83,
+          0
+        ],
+        "health_failures": 0,
+        "safety_stops_max": 0,
+        "minimum_oriented_tet_ratio": 0.8341815728614775,
+        "minimum_triangle_area_ratio": 0.8275631199802427,
+        "jaw_vs_static_liver_surface_intersection_frames": [
+          0,
+          0
+        ],
+        "opposing_jaw_solid_overlap_frames": 0,
+        "end_rms_mm": 0.0007559121549635704,
+        "end_max_mm": 0.0012465267950383847,
+        "end_frame_mean_force_mN": [
+          0.0,
+          0.0
+        ]
+      },
+      "traction": {
+        "frames": 65,
+        "frame_range": [
+          2415,
+          2479
+        ],
+        "tip_motion_mm": [
+          2.092227507382663,
+          0.0
+        ],
+        "peak_gallbladder_jaw_penetration_mm": [
+          0.0,
+          0.0
+        ],
+        "peak_force_mN": [
+          9.623548712262467,
+          0.0
+        ],
+        "valid_force_frames": 65,
+        "peak_displacement_mm": 4.0269064081138115,
+        "peak_all_nodes_rms_from_initial_mm": 1.7739025486406665,
+        "largest_single_step_node_update_mm": 0.2686402003421953,
+        "largest_single_step_whole_body_rms_update_mm": 0.10334238764138556,
+        "fully_bilateral_inner_contact_frames_by_hand": [
+          65,
+          0
+        ],
+        "health_failures": 0,
+        "safety_stops_max": 0,
+        "minimum_oriented_tet_ratio": 0.8374853585389098,
+        "minimum_triangle_area_ratio": 0.8309672346591602,
+        "jaw_vs_static_liver_surface_intersection_frames": [
+          0,
+          0
+        ],
+        "opposing_jaw_solid_overlap_frames": 0,
+        "end_rms_mm": 1.7723512685014777,
+        "end_max_mm": 3.831442535169547,
+        "end_frame_mean_force_mN": [
+          6.464964990725614,
+          0.0
+        ]
+      },
+      "free_recoil": [
+        {
+          "seconds_since_all_clear": 0.0,
+          "frame": 2487,
+          "all_nodes_rms_mm": 0.4080558003831474,
+          "largest_node_distance_from_rest_mm": 0.6770368030684294
+        },
+        {
+          "seconds_since_all_clear": 0.09999999999999964,
+          "frame": 2490,
+          "all_nodes_rms_mm": 0.11039672990366753,
+          "largest_node_distance_from_rest_mm": 0.18211202964783985
+        },
+        {
+          "seconds_since_all_clear": 0.2666666666666657,
+          "frame": 2495,
+          "all_nodes_rms_mm": 0.400172588256032,
+          "largest_node_distance_from_rest_mm": 0.6602264353291399
+        },
+        {
+          "seconds_since_all_clear": 0.4999999999999982,
+          "frame": 2502,
+          "all_nodes_rms_mm": 0.3726806378067194,
+          "largest_node_distance_from_rest_mm": 0.6148432082622628
+        },
+        {
+          "seconds_since_all_clear": 0.9999999999999964,
+          "frame": 2517,
+          "all_nodes_rms_mm": 0.166791692129907,
+          "largest_node_distance_from_rest_mm": 0.2750947505730809
+        },
+        {
+          "seconds_since_all_clear": 1.999999999999993,
+          "frame": 2547,
+          "all_nodes_rms_mm": 0.03378248076447986,
+          "largest_node_distance_from_rest_mm": 0.055710334443719874
+        },
+        {
+          "seconds_since_all_clear": 2.9999999999999902,
+          "frame": 2577,
+          "all_nodes_rms_mm": 0.007498445695225271,
+          "largest_node_distance_from_rest_mm": 0.012365290507875167
+        }
+      ],
+      "input_to_visible_motion": [
+        {
+          "hand": "left",
+          "capture_ids": [
+            154,
+            158
+          ],
+          "native_state_ids": [
+            2419,
+            2422
+          ],
+          "accepted_command_ids": [
+            2815,
+            2819
+          ],
+          "key_send_to_gpu_confirmed_pixel_ms_bounds": [
+            94.35889952510479,
+            94.46949952689465
+          ]
+        }
+      ]
+    },
+    "dual": {
+      "operation_seconds": 16.688545000000886,
+      "active_continuous_present_intervals": 805,
+      "active_present_interval_p95_ms": 34.54650193452835,
+      "active_present_interval_max_ms": 49.93220046162605,
+      "whole_capture_present_interval_max_ms": 81.30699768662453,
+      "frames_written": 843,
+      "gpu_ring_drops": 0,
+      "writer_queue_drops": 0,
+      "startup_ready_s": 2.8021044991910458,
+      "traction_tip_travel_mm": [
+        1.6426669992506446,
+        1.6919500008225388
+      ],
+      "signed_change_in_tip_separation_mm": 3.1896388037227843,
+      "retreat_distance_mm": [
+        25.30919158458713,
+        25.41860677301884
+      ],
+      "all_recorded": {
+        "frames": 508,
+        "frame_range": [
+          334,
+          841
+        ],
+        "tip_motion_mm": [
+          16.025818795714727,
+          2.8350912763846554
+        ],
+        "peak_gallbladder_jaw_penetration_mm": [
+          0.0,
+          0.0
+        ],
+        "peak_force_mN": [
+          11.268688262516157,
+          22.771237260883485
+        ],
+        "valid_force_frames": 507,
+        "peak_displacement_mm": 4.035009495289531,
+        "peak_all_nodes_rms_from_initial_mm": 1.695317050107217,
+        "largest_single_step_node_update_mm": 0.7530042283763178,
+        "largest_single_step_whole_body_rms_update_mm": 0.3736466825888671,
+        "fully_bilateral_inner_contact_frames_by_hand": [
+          208,
+          196
+        ],
+        "health_failures": 0,
+        "safety_stops_max": 0,
+        "minimum_oriented_tet_ratio": 0.6454845808259047,
+        "minimum_triangle_area_ratio": 0.5983375962304933,
+        "jaw_vs_static_liver_surface_intersection_frames": [
+          0,
+          0
+        ],
+        "opposing_jaw_solid_overlap_frames": 0,
+        "end_rms_mm": 0.0002378077579934924,
+        "end_max_mm": 0.0003921533241422891,
+        "end_frame_mean_force_mN": [
+          0.0,
+          0.0
+        ]
+      },
+      "traction": {
+        "frames": 84,
+        "frame_range": [
+          519,
+          602
+        ],
+        "tip_motion_mm": [
+          1.6426669992506446,
+          1.6919500008225388
+        ],
+        "peak_gallbladder_jaw_penetration_mm": [
+          0.0,
+          0.0
+        ],
+        "peak_force_mN": [
+          11.268688262516157,
+          22.771237260883485
+        ],
+        "valid_force_frames": 84,
+        "peak_displacement_mm": 4.026771248940044,
+        "peak_all_nodes_rms_from_initial_mm": 1.6949980974985097,
+        "largest_single_step_node_update_mm": 0.2391959054493499,
+        "largest_single_step_whole_body_rms_update_mm": 0.10896976650523263,
+        "fully_bilateral_inner_contact_frames_by_hand": [
+          84,
+          84
+        ],
+        "health_failures": 0,
+        "safety_stops_max": 0,
+        "minimum_oriented_tet_ratio": 0.6454845808259047,
+        "minimum_triangle_area_ratio": 0.5983375962304933,
+        "jaw_vs_static_liver_surface_intersection_frames": [
+          0,
+          0
+        ],
+        "opposing_jaw_solid_overlap_frames": 0,
+        "end_rms_mm": 1.6949980974985097,
+        "end_max_mm": 3.7963937944823853,
+        "end_frame_mean_force_mN": [
+          5.865797243567778,
+          11.821784265334294
+        ]
+      },
+      "free_recoil": [
+        {
+          "seconds_since_all_clear": 0.0,
+          "frame": 701,
+          "all_nodes_rms_mm": 0.5537542121863271,
+          "largest_node_distance_from_rest_mm": 0.9130363968957598
+        },
+        {
+          "seconds_since_all_clear": 0.09999999999999964,
+          "frame": 704,
+          "all_nodes_rms_mm": 0.38982074747495715,
+          "largest_node_distance_from_rest_mm": 0.6431980811557038
+        },
+        {
+          "seconds_since_all_clear": 0.2666666666666657,
+          "frame": 709,
+          "all_nodes_rms_mm": 0.23571092630699175,
+          "largest_node_distance_from_rest_mm": 0.3887864708243824
+        },
+        {
+          "seconds_since_all_clear": 0.4999999999999982,
+          "frame": 716,
+          "all_nodes_rms_mm": 0.1375113483938362,
+          "largest_node_distance_from_rest_mm": 0.2267755572135377
+        },
+        {
+          "seconds_since_all_clear": 0.9999999999999964,
+          "frame": 731,
+          "all_nodes_rms_mm": 0.058208496683366855,
+          "largest_node_distance_from_rest_mm": 0.0959828613899441
+        },
+        {
+          "seconds_since_all_clear": 1.999999999999993,
+          "frame": 761,
+          "all_nodes_rms_mm": 0.012803793082176874,
+          "largest_node_distance_from_rest_mm": 0.02111365570165329
+        },
+        {
+          "seconds_since_all_clear": 2.9999999999999893,
+          "frame": 791,
+          "all_nodes_rms_mm": 0.002873945769564007,
+          "largest_node_distance_from_rest_mm": 0.004739225496558401
+        }
+      ],
+      "input_to_visible_motion": [
+        {
+          "hand": "right",
+          "capture_ids": [
+            324,
+            327
+          ],
+          "native_state_ids": [
+            523,
+            526
+          ],
+          "accepted_command_ids": [
+            445,
+            450
+          ],
+          "key_send_to_gpu_confirmed_pixel_ms_bounds": [
+            99.4726995631936,
+            99.5667995630356
+          ]
+        },
+        {
+          "hand": "left",
+          "capture_ids": [
+            356,
+            360
+          ],
+          "native_state_ids": [
+            545,
+            548
+          ],
+          "accepted_command_ids": [
+            477,
+            481
+          ],
+          "key_send_to_gpu_confirmed_pixel_ms_bounds": [
+            106.91840100116679,
+            107.0406010003353
+          ]
+        }
+      ]
+    }
+  }
+}

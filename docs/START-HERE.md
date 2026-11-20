@@ -1,8 +1,8 @@
-# Open, run and inspect Phase 11 Game04
+# Open and inspect EndoForge Phase 11
 
-**With the Game04 Win64 package.** Extract `EndoForge-Phase11-FEM-XPBD-HYBRID-Win64.zip` completely. Run `StartTrainer.cmd`, then select **F** for FEM, **X** for XPBD or **H** for HYBRID in the startup menu. The HUD shows the connected solver. Use **F10** to end the session before switching modes.
+From the matching Win64 demonstration directory, open `StartTrainer.cmd`. Pick **F** for FEM, **X** for XPBD or **H** for HYBRID. **F10** ends the current session and returns to solver selection. The launcher verifies the game, solver and anatomy against the package receipt. [Controls and run instructions](../Phase11/README.md)
 
-**With a GitHub source checkout.** Hydrate the UE assets with Git LFS and use the [Game04 build instructions](../Phase11/README.md). Open [the Game04 UE project](../Phase11/UE/Prototype/LapTrainer/LapTrainer.uproject) for the editable scene. The shared anatomy is under `Assets/Phase9` and the Game04 programs are under `Phase11/`. [中文技术说明](PHASE11.zh-CN.md) · [Real UE images](images/phase11/README.md)
+For a source checkout, hydrate the UE assets with Git LFS, verify the snapshot and open the editable project. [Unreal project](../Phase11/UE/Prototype/LapTrainer/LapTrainer.uproject) · [Build from source](../Phase11/README.md) · [Technical guide](PHASE11.md) · [Real-window gallery](images/phase11/README.md)
 
 <details>
 <summary>Historical launch instructions for Phases 8 and 9</summary>

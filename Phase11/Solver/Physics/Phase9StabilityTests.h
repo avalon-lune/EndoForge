@@ -45,6 +45,22 @@ int testPhase9StabilityCheckpoint(Phase4Session& session,
             tool.inner[jaw] = saved.at("inner_contacts").at(jaw).get<int>();
             tool.innerNormalForce[jaw] = saved.at("inner_normal_force_n").at(jaw).get<double>();
         }
+        // Newer public fields allow a better diagnostic restart. The original
+        // per-jaw, per-vertex loads, anchors, and private predictor history
+        // cannot be recovered from the presentation log.
+        if(options.value("restore_public_contact",false)){
+            tool.contactCount=saved.at("contact_count").get<int>();
+            tool.contactForceSampleValid=saved.at("contact_force_sample_valid").get<bool>();
+            tool.needsOpen=saved.at("open_acknowledgement_required").get<bool>();
+            tool.overloadRelease=saved.at("overload_release_active").get<bool>();
+            tool.slip=saved.at("slip_distance_m").get<double>();
+            if(tool.contactForceSampleValid){
+                tool.contactForceSampleDuration=saved.at("contact_force_sample_duration_s").get<double>();
+                tool.contactResultantOnTool=vector(saved.at("contact_resultant_on_tool_n"));
+                for(int jaw=0;jaw<2;++jaw)
+                    tool.jawContactResultantsOnTool[jaw]=vector(saved.at("jaw_contact_resultants_on_tool_n").at(jaw));
+            }
+        }
     }
     auto previousRoot = tissue.root;
     tissue.root.reset();
@@ -81,6 +97,10 @@ int testPhase9StabilityCheckpoint(Phase4Session& session,
             for (auto& tool : tissue.tools) tool.closed = 0;
         if (options.contains("withdraw_at") && step >= options.at("withdraw_at").get<int>())
             for (auto& tool : tissue.tools) tool.commanded = tool.tip + unit(tool.pivot - tool.tip) * .0002;
+        tissue.profileSubstepAttempts=options.value("profile_substeps",false);
+        tissue.allowOpenContactContinuation=options.value("open_contact_continuation",true);
+        if(tissue.xpbdSolver)tissue.xpbdSolver->allowOpenJawForcing=options.value("open_jaw_forcing",true);
+        tissue.profiledSubsteps=nullptr;
         session.step();
         auto sample = tissue.state();
         sample["checkpoint_audit"]=checkpointAudit();
@@ -96,6 +116,7 @@ int testPhase9StabilityCheckpoint(Phase4Session& session,
     report["healthy"] = tissue.healthy;
     report["safety_stops"] = tissue.safetyStops;
     report["final_state"] = tissue.state();
+    if(tissue.profileSubstepAttempts)report["final_state"]["diagnostic_attempts"]=tissue.profiledSubsteps;
     report["final_state"]["checkpoint_audit"]=checkpointAudit();
     Phase4Session::writeJson(output, report);
     return tissue.healthy ? 0 : 2;

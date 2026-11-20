@@ -84,6 +84,7 @@ struct Diagnostic {
     V point{0,0,0},normal{0,0,0};
     double normalImpulse=0,tangent1=0,tangent2=0,dt=0;
     int row=0;
+    Face nodes{-1,-1,-1};V bary{0,0,0},boxLocal{0,0,0};
 };
 struct ResidualDiagnostic {
     double residual=0,gap=0,lambda=0,normalMobility=0,frictionUtilization=0;
@@ -134,6 +135,8 @@ class Solver {
     struct PastLoad { int tool,jaw; Face ids; V bary,point,normal,force; };
     struct TractionSnapshot {std::vector<PastLoad> loads;std::vector<V> positions;};
     TractionSnapshot committedTraction_,provisionalTraction_;
+    std::vector<std::vector<std::size_t>> tractionContactsByNode_;
+    std::vector<std::size_t> adjacentContacts_;
     int stagedSubsteps_=0;
     bool tractionAttempt_=false;
     std::vector<FacePatch> patches_;
@@ -268,6 +271,7 @@ class Solver {
         if(!spatial_)c.metric={c.effectiveMass,0,0,0,c.effectiveMass,0,0,0,c.effectiveMass};
         if(c.effectiveMass>=0&&std::isfinite(c.effectiveMass)){
             c.ordinal=contacts_.size();contacts_.push_back(c);
+            compactReady_=false;
             if(lift_)frozenFrames_.push_back(buildFrame(c));
         }
         else if(dense_)gains_.resize(c.gainOffset);
@@ -470,17 +474,20 @@ class Solver {
         for(std::size_t i=0;i<workingNodes_.size();++i)supportBlocks_[offset+i]=nodalBlock(workingNodes_[i],c);
         columnReady_[c.ordinal]=1;
     }
-    double fixedPointResidual(const std::vector<V>&x)const{
+    double fixedPointResidual(const std::vector<V>&x,double rejectAt=std::numeric_limits<double>::infinity())const{
         double result=0;const double an=settings.normalCompliance/(h_*h_),at=settings.tangentCompliance/(h_*h_);
         for(const auto&source:contacts_){
-            auto c=source;const double gap=geometry(c,x);V t1,t2;tangentFrame(c,t1,t2);
+            auto c=source;const double gap=geometry(c,x);
             if(c.effectiveMass<=1e-20){result=std::max(result,std::max(0.,-gap));continue;}
-            const V old=source.normal*source.lambda+source.tangentLambda,removed=metric(c,old),relative=materialPoint(x,c.ids,c.bary)-c.advected-removed;
-            const V mn=metric(c,c.normal),m1=metric(c,t1),m2=metric(c,t2);
-            const std::array<double,9>a{dot(c.normal,mn)+an,dot(c.normal,m1),dot(c.normal,m2),dot(t1,mn),dot(t1,m1)+at,dot(t1,m2),dot(t2,mn),dot(t2,m1),dot(t2,m2)+at};
-            const auto solution=solveCoulomb(a,{gap-dot(c.normal,removed),dot(relative,t1),dot(relative,t2)},mu_);
-            const V change=c.normal*solution[0]+t1*solution[1]+t2*solution[2]-old;
+            const V old=source.normal*source.lambda+source.tangentLambda;
+            if(gap>=0. && old[0]==0. && old[1]==0. && old[2]==0.) continue;
+            const V removed=metric(c,old),relative=materialPoint(x,c.ids,c.bary)-c.advected-removed;
+            FrameMetric dynamic;const auto& frame=contactFrame(c,dynamic);
+            auto a=frame.local;a[0]+=an;a[4]+=at;a[8]+=at;
+            const auto solution=solveCoulomb(a,{gap-dot(c.normal,removed),dot(relative,frame.t1),dot(relative,frame.t2)},mu_);
+            const V change=c.normal*solution[0]+frame.t1*solution[1]+frame.t2*solution[2]-old;
             result=std::max(result,norm(metric(c,change)));
+            if(result>=rejectAt)return result;
         }
         return result;
     }
@@ -561,7 +568,7 @@ class Solver {
                 const double mag=norm(c.tangentLambda),bound=mu_*c.lambda;if(mag>bound)c.tangentLambda*=bound/mag;
                 value=c.normal*c.lambda+c.tangentLambda;const V change=value-a.old;if(dot(change,change)>0)apply(c,trial,inverseMass,change);
             }
-            const double after=fixedPointResidual(trial);
+            const double after=fixedPointResidual(trial,before*(1-1e-4*fraction));
             if(std::isfinite(after)&&after<before*(1-1e-4*fraction)){x.swap(trial);++accelerationAccepted;return true;}
             contacts_=saved;
         }
@@ -643,7 +650,7 @@ public:
         Eigen::Vector3d bary,impulse,residual;
         Eigen::Matrix3d positionDerivative,impulseDerivative;
     };
-    std::vector<CoupledData> coupledEquations(const std::vector<V>& positions,bool derivatives)const {
+    std::vector<CoupledData> coupledEquations(const std::vector<V>& positions,bool derivatives,bool eliminateInactive=false)const {
         std::vector<CoupledData> result;result.reserve(contacts_.size());
         auto ev=[](const V& v){return Eigen::Vector3d(v[0],v[1],v[2]);};
         for(const auto& stored:contacts_) {
@@ -664,6 +671,23 @@ public:
             CoupledData row;row.ids=c.ids;row.bary=ev(c.bary);row.impulse=q;
             row.residual=w*(q-basis*returned(free));
             row.positionDerivative.setZero();row.impulseDerivative.setZero();
+            if(eliminateInactive && q.isZero(0.) && free[0]>1e-11){
+                // Prove that every sample used by the existing central difference
+                // has zero Coulomb return. This also covers transitions between
+                // a box edge and the initially frozen supporting plane.
+                const V point=materialPoint(positions,c.ids,c.bary);
+                bool separated=true;
+                for(int axis=0;axis<3 && separated;++axis){
+                    V plus=point,minus=point;plus[axis]+=1e-10;minus[axis]-=1e-10;
+                    auto p=stored,m=stored;
+                    separated=geometryAtPoint(p,plus)>=0. && geometryAtPoint(m,minus)>=0.;
+                }
+                if(separated){
+                    row.impulseDerivative=w;
+                    result.push_back(std::move(row));
+                    continue;
+                }
+            }
             if(derivatives) {
                 // The local return derivative supplies the impulse block.
                 // The position block also differentiates the changing support
@@ -689,6 +713,59 @@ public:
             result.push_back(std::move(row));
         }
         return result;
+    }
+    // Eliminate tissue displacement using the cached rest-metric mobility:
+    // (Cq + Cx J H^-1 Jt) dq = -c - Cx J H^-1 r.
+    // Inactive rows with c=Cx=0 admit dq=0 exactly and need no dense block.
+    bool condensedCorrection(const std::vector<CoupledData>& equations,
+                             const std::vector<Eigen::Vector3d>& materialShift,
+                             std::vector<Eigen::Vector3d>& positions,
+                             std::vector<Eigen::Vector3d>& impulses)const {
+        if(!lift_ || !compactReady_ || equations.size()!=contacts_.size())return false;
+        std::vector<int> active;
+        for(int i=0;i<int(equations.size());++i)
+            if(!equations[i].positionDerivative.isZero(0.) || !equations[i].residual.isZero(0.))
+                active.push_back(i);
+        positions=materialShift;
+        impulses.assign(contacts_.size(),Eigen::Vector3d::Zero());
+        if(active.empty())return true;
+        const int dimensions=3*int(active.size());
+        Eigen::MatrixXd matrix(dimensions,dimensions);
+        Eigen::VectorXd rhs(dimensions);
+        using RowMatrix=Eigen::Matrix<double,3,3,Eigen::RowMajor>;
+        for(int i=0;i<int(active.size());++i){
+            const auto& row=equations[active[i]];
+            Eigen::Vector3d shift=Eigen::Vector3d::Zero();
+            for(int k=0;k<3;++k)shift+=row.bary[k]*materialShift[row.ids[k]];
+            rhs.segment<3>(3*i)=-row.residual-row.positionDerivative*shift;
+            for(int j=0;j<int(active.size());++j){
+                const auto block=mobilityBlock(contacts_[active[i]],contacts_[active[j]]);
+                matrix.block<3,3>(3*i,3*j).noalias()=row.positionDerivative*Eigen::Map<const RowMatrix>(block.data());
+            }
+            matrix.block<3,3>(3*i,3*i)+=row.impulseDerivative;
+        }
+        Eigen::VectorXd dq;
+        bool solved=false;
+        const double scale=std::max(rhs.norm(),1e-30);
+        for(double regularization:{0.,1e-12,1e-10,1e-8,1e-6}){
+            Eigen::MatrixXd shifted=matrix;
+            shifted.diagonal().array()+=regularization;
+            dq=shifted.partialPivLu().solve(rhs);
+            if(dq.allFinite() && (matrix*dq-rhs).norm()<=1e-5*scale){solved=true;break;}
+        }
+        if(!solved)return false;
+        std::vector<V> nodal(nodeCount_,V(0,0,0)), lifted(nodeCount_,V(0,0,0));
+        for(int i=0;i<int(active.size());++i){
+            const auto& row=equations[active[i]];
+            const Eigen::Vector3d v=dq.segment<3>(3*i);
+            impulses[active[i]]=v;
+            const V load(v[0],v[1],v[2]);
+            for(int k=0;k<3;++k)nodal[row.ids[k]]+=row.bary[k]*load;
+        }
+        lift_(nodal,lifted);
+        for(std::size_t i=0;i<nodeCount_;++i)
+            positions[i]+=Eigen::Vector3d(lifted[i][0],lifted[i][1],lifted[i][2]);
+        return true;
     }
     void setCoupledImpulses(const std::vector<V>& positions,const std::vector<Eigen::Vector3d>& values) {
         if(batchActive_||values.size()!=contacts_.size())throw std::logic_error("Invalid coupled reference load");
@@ -743,6 +820,9 @@ public:
             const V oldNormal=c.normal;const double gap=geometry(c,x),oldLambda=c.lambda;
             if(c.effectiveMass<=1e-20){c.lambda=0;c.tangentLambda=V(0,0,0);continue;}
             const V oldTangent=c.tangentLambda;
+            if(gap>=0. && oldLambda==0. && oldTangent[0]==0. && oldTangent[1]==0. && oldTangent[2]==0.){
+                c.lambda=0.;c.tangentLambda=V(0,0,0);continue;
+            }
             const V previousVector=oldNormal*oldLambda+oldTangent;
             const V removed=metric(c,previousVector);
             const double freeGap=gap-dot(c.normal,removed);
@@ -805,7 +885,7 @@ public:
                 V t1=frames_[c.tool][j].axis-c.normal*dot(frames_[c.tool][j].axis,c.normal);t1=normalized(t1);
                 if(norm(t1)<.5)t1=normalized(cross(c.normal,frames_[c.tool][j].side));
                 const V t2=cross(c.normal,t1);
-                s.innerDiagnostics[j].push_back({contactPoint,-c.normal,c.lambda/h_,dot(c.tangentLambda,t1)/h_,dot(c.tangentLambda,t2)/h_,h_,row});
+                s.innerDiagnostics[j].push_back({contactPoint,-c.normal,c.lambda/h_,dot(c.tangentLambda,t1)/h_,dot(c.tangentLambda,t2)/h_,h_,row,c.ids,c.bary,c.boxLocal});
             }
             row+=3;
         }
@@ -820,7 +900,7 @@ public:
             for(int j=0;j<2;++j){t.inner[j]=s.inner[j];t.innerNormalForce[j]=s.innerNormalForce[j];t.innerPressureCenter[j]=s.innerPressureCenter[j];
                 t.innerConstraintNormalForce[j]=s.innerConstraintNormalForce[j];t.innerConstraintTangentForce[j]=s.innerConstraintTangentForce[j];t.innerFrictionMax[j]=s.innerFrictionMax[j];
                 t.innerPositiveNormalContacts[j]=s.innerPositiveNormalContacts[j];t.innerSaturatedContacts[j]=s.innerSaturatedContacts[j];t.innerDiagnostics[j].clear();
-                for(const auto&d:s.innerDiagnostics[j])t.innerDiagnostics[j].push_back({d.point,d.normal,d.normalImpulse,d.tangent1,d.tangent2,d.dt,d.row});
+                for(const auto&d:s.innerDiagnostics[j])t.innerDiagnostics[j].push_back(d);
             }
         }
     }
@@ -870,22 +950,37 @@ public:
             for(int k=0;k<3;++k)if(source.positions[i][k]!=(*oldX_)[i][k])return 0;
         std::vector<V> materialLocations,proposals(contacts_.size(),V(0,0,0));
         materialLocations.reserve(contacts_.size());
+        tractionContactsByNode_.resize(nodeCount_);
+        for(auto& ordinals:tractionContactsByNode_)ordinals.clear();
         for(auto& c:contacts_){
             geometry(c,positions);
             materialLocations.push_back(materialPoint(*oldX_,c.ids,c.bary));
+            for(int corner=0;corner<3;++corner)if(c.bary[corner]>0.)
+                tractionContactsByNode_[c.ids[corner]].push_back(c.ordinal);
         }
         for(const auto& old:source.loads){
             double nearest=settings.activationDistance*settings.activationDistance;
             std::size_t target=contacts_.size();
-            for(const auto& c:contacts_){
+            adjacentContacts_.clear();
+            int lists=0;
+            for(int corner=0;corner<3;++corner)if(old.bary[corner]>0.){
+                const auto& neighbors=tractionContactsByNode_[old.ids[corner]];
+                if(!neighbors.empty()){
+                    adjacentContacts_.insert(adjacentContacts_.end(),neighbors.begin(),neighbors.end());
+                    ++lists;
+                }
+            }
+            // The original search visits contact ordinals in ascending order. Equal
+            // distances keep the first ordinal, even on a shared edge or vertex.
+            if(lists>1)std::sort(adjacentContacts_.begin(),adjacentContacts_.end());
+            const auto end=std::unique(adjacentContacts_.begin(),adjacentContacts_.end());
+            for(auto index=adjacentContacts_.begin();index!=end;++index){
+                const auto& c=contacts_[*index];
                 if(c.tool!=old.tool || c.jaw!=old.jaw || dot(c.normal,old.normal)<.95)continue;
                 const V distance=old.point-materialLocations[c.ordinal];
                 const double squared=dot(distance,distance);
                 if(squared>=nearest)continue;
-                bool adjacent=false;
-                for(int i=0;i<3;++i)for(int j=0;j<3;++j)
-                    adjacent|=old.bary[i]>0. && c.bary[j]>0. && old.ids[i]==c.ids[j];
-                if(adjacent){nearest=squared;target=c.ordinal;}
+                nearest=squared;target=c.ordinal;
             }
             if(target<contacts_.size())proposals[target]+=old.force*(h_*h_);
         }
@@ -959,9 +1054,26 @@ public:
     std::array<double,3> predictorFractions{};
     void beginSolveBatch(const std::vector<V>&x){
         if(batchActive_||x.size()!=nodeCount_)throw std::logic_error("Invalid Phase10 contact batch start");
-        batchPositions_=x;batchMultipliers_.resize(contacts_.size());workingNodes_.clear();std::vector<bool>seen(nodeCount_,false);
-        for(std::size_t i=0;i<contacts_.size();++i){const auto&c=contacts_[i];batchMultipliers_[i]=c.normal*c.lambda+c.tangentLambda;for(int j=0;j<3;++j)if(c.bary[j]!=0&&!seen[c.ids[j]]){seen[c.ids[j]]=true;workingNodes_.push_back(c.ids[j]);}}
-        std::sort(workingNodes_.begin(),workingNodes_.end());batchActive_=true;
+        batchPositions_=x;batchMultipliers_.resize(contacts_.size());
+        for(std::size_t i=0;i<contacts_.size();++i){
+            const auto& c=contacts_[i];
+            batchMultipliers_[i]=c.normal*c.lambda+c.tangentLambda;
+        }
+        // Within a fixed gathered contact set only the impulses change between
+        // these batches. The compact support columns use the same sorted nodes.
+        if(!lift_ || !compactReady_){
+            workingNodes_.clear();
+            std::vector<bool> seen(nodeCount_,false);
+            for(const auto& c:contacts_)for(int j=0;j<3;++j){
+                const int node=c.ids[j];
+                if(c.bary[j]!=0. && !seen[node]){
+                    seen[node]=true;
+                    workingNodes_.push_back(node);
+                }
+            }
+            std::sort(workingNodes_.begin(),workingNodes_.end());
+        }
+        batchActive_=true;
         if(lift_ && !compactReady_){
             if(!spatial_)throw std::logic_error("Compact contact lift requires full spatial mobility");
             supportIndex_.resize(nodeCount_);
@@ -996,12 +1108,37 @@ public:
         }
         return impulses;
     }
+    std::array<double,2> coupledResiduals(const std::vector<V>& x)const{
+        double normal=0.,friction=0.;
+        const double alpha=settings.normalCompliance/(h_*h_);
+        for(const auto& stored:contacts_){
+            auto c=stored;
+            const V point=materialPoint(x,c.ids,c.bary);
+            const double gap=geometryAtPoint(c,point);
+            const V previous=stored.normal*stored.lambda+stored.tangentLambda;
+            if(gap>=0. && c.lambda==0. && previous[0]==0. && previous[1]==0. && previous[2]==0.)continue;
+            const double natural=std::abs(std::min(gap+alpha*c.lambda,(dot(c.normal,metric(c,c.normal))+alpha)*c.lambda));
+            normal=std::max(normal,natural);
+            const V removed=metric(c,previous);
+            const double freeGap=gap-dot(c.normal,removed);
+            V change=-previous;
+            if(freeGap<0. && c.effectiveMass>1e-20){
+                const V relative=point-c.advected-removed;
+                FrameMetric dynamic;const auto& frame=contactFrame(c,dynamic);
+                const auto projected=solveCoulomb(frame.local,{freeGap,dot(relative,frame.t1),dot(relative,frame.t2)},mu_);
+                change=c.normal*projected[0]+frame.t1*projected[1]+frame.t2*projected[2]-previous;
+            }
+            friction=std::max(friction,norm(metric(c,change)));
+        }
+        return {normal,friction};
+    }
     double frictionResidual(const std::vector<V>& x)const {
         double maximum=0;
         for(const auto& stored:contacts_) {
             auto c=stored;
             const V previous=stored.normal*stored.lambda+stored.tangentLambda;
             const double gap=geometry(c,x);
+            if(gap>=0. && previous[0]==0. && previous[1]==0. && previous[2]==0.)continue;
             const V removed=metric(c,previous);
             const double freeGap=gap-dot(c.normal,removed);
             V change=-previous;
@@ -1043,6 +1180,17 @@ public:
     }
     const std::vector<FacePatch>& patches()const{return patches_;}
     std::size_t size(int group=-1)const{if(group<0)return contacts_.size();return std::count_if(contacts_.begin(),contacts_.end(),[&](const Contact&c){return c.group==group;});}
+    std::array<double,2> groupResiduals(const std::vector<V>& x)const{
+        std::array<double,2> result{};
+        const double alpha=settings.normalCompliance/(h_*h_);
+        for(const auto& source:contacts_){
+            auto c=source;
+            const double gap=geometry(c,x)+alpha*c.lambda;
+            const double error=std::abs(std::min(gap,(dot(c.normal,metric(c,c.normal))+alpha)*c.lambda));
+            result.at(c.group)=std::max(result.at(c.group),error);
+        }
+        return result;
+    }
     double residual(const std::vector<V>&x,int group=-1)const{
         double result=0;const double alpha=settings.normalCompliance/(h_*h_);
         for(const auto&source:contacts_){if(group>=0&&source.group!=group)continue;auto c=source;const double gap=geometry(c,x)+alpha*c.lambda;const double natural=std::abs(std::min(gap,(dot(c.normal,metric(c,c.normal))+alpha)*c.lambda));result=std::max(result,natural);}

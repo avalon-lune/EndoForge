@@ -1,114 +1,91 @@
 {
-  "game": "EndoForge Phase11 Game04",
-  "game_sha256": "beb1294805e82fc5073ac821f8b5f1781fee1f59135c4c1057675907d33b28bd",
-  "native_mode": "HYBRID",
-  "native_sha256": "3bdd6ee30110fe8ff8574488848ae2da87f66e52fd8df1a7de746f62969b034d",
-  "gallbladder_mesh_sha256": "bb78f5c1950d14c6656d476d199f6f5f03743ebe886c47d1030ca570ee8085ec",
-  "release_zip_sha256": "9a8feb2f7f8435aee85988d6bdb8e80fe986655487b1619e9de57aaa13d9d01c",
-  "run": "Development/Phase11/Teacher/UE/QA/Game04/hybrid-dual-01",
-  "phase11_run_receipt_sha256": "7f4ce922a2b275ceacb2808ec7bee9c7b25bf393eaa9e647db1923236b1ade9d",
-  "launch_receipt_sha256": "bd5560f1142a673fd79cd05a0a7f4f78c29d39c327de879888d61810ed184947",
-  "original_UE_log_sha256": "f70d0c249151f6139988e069baeb42914ba348b8e3c4a3d7f09e11a1377dab35",
-  "mechanical_check_source": "Development/Phase11/Teacher/UE/QA/Game04/hybrid-dual-01/capture/phase5-input-test.json",
-  "mechanical_check_source_sha256": "556ac1f97ea63ece92893363c4a531d845e14ebe1d1b12366fc2133aed01af65",
-  "dual_motion_reference": "Accepted tips at the same dual-grasp baseline as the tissue; ordinary Ctrl+wheel 0.2 mm pulses with applied-command and settled-position acknowledgement; +2 mm world Z per instrument, right then left; unchanged 0.12 mm endpoint tolerance",
-  "dual_instrument_displacements_mm": [
-    [
-      5.551115123125783e-14,
-      -1.3322676295501878e-14,
-      1.9999999999999174
-    ],
-    [
-      0,
-      -8.43769498715119e-14,
-      2.000000000000113
-    ]
-  ],
+  "capture": "Unaltered 1920x1080 Unreal F7 snapshots bound to the native state in each PNG's companion JSON.",
+  "build_identity": "../../verification/phase11/identity.json",
+  "timing": "The timed take used asynchronous GPU readback. These separate visual takes deliberately freeze for each screenshot.",
   "images": [
     {
-      "file": "game04-workspace.png",
-      "sha256": "67fde377b8b2bb94cd6afb2357d811e9cee70544734839e2ea19a26798ce5099",
-      "px": [
-        1920,
-        1080
+      "file": "single-pull.png",
+      "sha256": "f9fd73982fcd42256caf4cc25b21a4452838cfb788c5badcb3035a0ac8068cff",
+      "instrument_mode": "single",
+      "stage": "pull",
+      "state_id": 465,
+      "simulated_time_s": 3.8333333333333295,
+      "grasped": [
+        true,
+        false
       ],
-      "title": "胆囊、肝床和双器械全景",
-      "source": "Development/Phase11/Teacher/UE/QA/Game04/hybrid-dual-01/capture/phase6-workspace.png",
-      "image_type": "SceneCaptureComponent2D real-time UE scene render, HUD excluded",
-      "stage": 2,
-      "stage_log_line": 1731,
-      "nearby_logged_simulation_id": 5,
-      "nearby_logged_state_id": 882,
-      "exact_frozen_state_id": null,
-      "binding": "Known QA stage. Stage-transition state is adjacent evidence, not a PNG-embedded capture ID."
+      "ue_snapshot_sha256": "bc2def0f96f5ee127aa7337727e4687f2f1e3cfd2a80838a556c09d2cac7cca4",
+      "source": "visual-single02/capture/phase5-snapshot-001.png"
     },
     {
-      "file": "game04-single-jaw.png",
-      "sha256": "8a818b5a4bb64916767d3a035dd3660086fe14e8f8facab702d791dadf0e658f",
-      "px": [
-        1920,
-        1080
+      "file": "single-open.png",
+      "sha256": "a85d2d050568f403b01b1a910ec3c1c3d14a8e9d90cb084c0329094e003796cb",
+      "instrument_mode": "single",
+      "stage": "open",
+      "state_id": 708,
+      "simulated_time_s": 11.933333333333302,
+      "grasped": [
+        false,
+        false
       ],
-      "title": "左钳已抓持的接触近景",
-      "source": "Development/Phase11/Teacher/UE/QA/Game04/hybrid-dual-01/capture/phase6-jaw-contact.png",
-      "image_type": "SceneCaptureComponent2D real-time UE scene render, HUD excluded",
-      "stage": 4,
-      "stage_log_line": 1815,
-      "nearby_logged_simulation_id": 5,
-      "nearby_logged_state_id": 953,
-      "exact_frozen_state_id": null,
-      "binding": "Known QA stage. Stage-transition state is adjacent evidence, not a PNG-embedded capture ID."
+      "ue_snapshot_sha256": "f29c3299546edb1c216c1e9efe6bb6c90a47722da5ace368162cf49f23571ba6",
+      "source": "visual-single02/capture/phase5-snapshot-002.png"
     },
     {
-      "file": "game04-dual-traction.png",
-      "sha256": "5a8f927579959f314921c8a17f4b300e5c2a8860214002deaa02a19040af8879",
-      "px": [
-        1920,
-        1080
+      "file": "single-withdrawn.png",
+      "sha256": "ed61dd8f84b336ad3adc9216bd09b11109e9590cdebcb5737d4ffac053db9404",
+      "instrument_mode": "single",
+      "stage": "withdrawn",
+      "state_id": 1022,
+      "simulated_time_s": 22.400000000000272,
+      "grasped": [
+        false,
+        false
       ],
-      "title": "两钳保持抓持并先后沿同一轴牵拉",
-      "source": "Development/Phase11/Teacher/UE/QA/Game04/hybrid-dual-01/capture/phase6-dual-traction.png",
-      "image_type": "SceneCaptureComponent2D real-time UE scene render, HUD excluded",
-      "stage": 8,
-      "stage_log_line": 11896,
-      "nearby_logged_simulation_id": 5,
-      "nearby_logged_state_id": 3026,
-      "exact_frozen_state_id": null,
-      "binding": "Known QA stage. Stage-transition state is adjacent evidence, not a PNG-embedded capture ID."
+      "ue_snapshot_sha256": "7c5bfe9300da3069e083ba1c60746e50ce6038450af263fe18411e2cab95b224",
+      "source": "visual-single02/capture/phase5-snapshot-003.png"
     },
     {
-      "file": "game04-replay-release.png",
-      "sha256": "8d5829d284824a1d29e2557a2276df46a081f129ef7b3474f870c7b833007a22",
-      "px": [
-        1920,
-        1080
+      "file": "dual-pull.png",
+      "sha256": "719451cd1f892c6a3840722f147c27b14edc1d0702f96701286f49c8bcd33c3a",
+      "instrument_mode": "dual",
+      "stage": "pull",
+      "state_id": 570,
+      "simulated_time_s": 7.899999999999982,
+      "grasped": [
+        true,
+        true
       ],
-      "title": "同录回放结束时的开钳画面",
-      "source": "Development/Phase11/Teacher/UE/QA/Game04/hybrid-dual-01/capture/phase5-snapshot-001.png",
-      "image_type": "Real UE viewport F7 frozen screenshot, product hides HUD",
-      "capture_id": 1,
-      "exact_frozen_state_id": 5240,
-      "simulation_id": 6,
-      "reset_id": 4,
-      "recorded_step": 2178,
-      "take": "session-1794996780459348-27292-actions.json",
-      "mode_at_capture": "replay_complete",
-      "hands": [
-        {
-          "grasping": false,
-          "jaw_open_fraction": 0.9916666666666665,
-          "contact_count": 1,
-          "frame_mean_net_force_mN": 1.1860731056847607
-        },
-        {
-          "grasping": false,
-          "jaw_open_fraction": 1,
-          "contact_count": 0,
-          "frame_mean_net_force_mN": 0.0
-        }
+      "ue_snapshot_sha256": "b7e81488bbbf5c605a424c5a2952d3bb2bd5c277010b69578b6da511af821034",
+      "source": "visual-dual02/capture/phase5-snapshot-001.png"
+    },
+    {
+      "file": "dual-open.png",
+      "sha256": "52368ffc6dd69759256ec6d07604c126fece94f40923975d6be2fe219db071e4",
+      "instrument_mode": "dual",
+      "stage": "open",
+      "state_id": 904,
+      "simulated_time_s": 19.033333333333438,
+      "grasped": [
+        false,
+        false
       ],
-      "accompanying_state_source": "Development/Phase11/Teacher/UE/QA/Game04/hybrid-dual-01/capture/phase5-snapshot-001.json",
-      "accompanying_state_sha256": "088f415d03c29d70a845079c1034b6392ae81e99774786339e7e606beb9d9277"
+      "ue_snapshot_sha256": "2de8d774851a5e79c240ffbadf4208db3b04ddde56249ff08ddf36343e1d3efb",
+      "source": "visual-dual02/capture/phase5-snapshot-002.png"
+    },
+    {
+      "file": "dual-withdrawn.png",
+      "sha256": "3706f43ee7e23270b0c25ee81478fdd870534cb0f7eaf83032fcd3f85ec1abe0",
+      "instrument_mode": "dual",
+      "stage": "withdrawn",
+      "state_id": 1215,
+      "simulated_time_s": 29.40000000000062,
+      "grasped": [
+        false,
+        false
+      ],
+      "ue_snapshot_sha256": "b9cb737e853505f2ac78e754b546def8a8dfe9192eb84e5463667a5951c01426",
+      "source": "visual-dual02/capture/phase5-snapshot-003.png"
     }
   ]
 }

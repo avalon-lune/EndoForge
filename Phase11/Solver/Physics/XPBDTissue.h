@@ -25,6 +25,8 @@ public:
     double residual=0,jawResidual=0,hepaticResidual=0;
     int accelerationAttempts()const{return jaws.accelerationAttempts;}
     int accelerationAccepted()const{return jaws.accelerationAccepted;}
+    double newtonMs()const{return jaws.globalNewtonMs+jaws.patchNewtonMs;}
+    int newtonCalls()const{return jaws.dualNewtonAttempts;}
     void beginTractionAttempt(){if(settings.hybrid)jaws.beginTractionAttempt();}
     void discardTractionAttempt(){if(settings.hybrid)jaws.discardTractionAttempt();}
     void commitTractionAttempt(){if(settings.hybrid)jaws.commitTractionAttempt();}
@@ -37,7 +39,9 @@ public:
     int sweepsUsed=0;size_t jawConstraints=0,liverConstraints=0,liverQueries=0;
     double predictMs=0,contactsMs=0,materialMs=0,dualMs=0;
     bool sampled=false;
+    bool allowOpenJawForcing=true;
     int correctionPasses=0,lineSearchBacktracks=0;
+    int coupledProposals=0,coupledAccepted=0;
     int seededContacts=0;
     const auto& seedFractions()const{return jaws.predictorFractions;}
     double seedFraction=0.;
@@ -74,9 +78,13 @@ public:
             if(settings.hybrid)elastic.prepareMetric(Dt/subdivisions);
             else elastic.mobility(Dt/subdivisions);
         }
+        if(settings.hybrid){
+            for(int level:{1,2,3,4,5,6,7,8,10,12,16,20,22,24,25,26,27,28,29,30,31})elastic.prepareMetric((level/32.)*Dt);
+            elastic.prepareNominalContactColumns(Dt);
+        }
     }
     template<class Tools>void step(MO& body,Tools& tools,const phase10contact::JawFrames& previous,
-              double h,double friction,const phase6collision::Collider& liver,bool committedDualLoad=false){
+              double h,double friction,const phase6collision::Collider& liver,bool committedDualLoad=false,bool releaseResolution=false,bool closingJaw=false,bool gentleApproach=false){
         auto startTime=Clock::now();
         const auto& start=body.x.getValue();const auto& velocity=body.v.getValue();
         const int n=int(start.size());
@@ -105,7 +113,8 @@ public:
         sweepsUsed=0;materialMs=dualMs=0;
         seededContacts=0;seedFraction=0.;jaws.predictorFractions={};
         const bool predictTraction=settings.hybrid && committedDualLoad;
-        const int predictorPasses=predictTraction?2:MaterialIterations;
+        const bool releasedContact=releaseResolution && jawConstraints>0;
+        const int predictorPasses=(predictTraction || releasedContact)?2:MaterialIterations;
         for(int pass=0;pass<predictorPasses;++pass){
             auto materialStart=Clock::now();
             std::vector<V> unconstrained;
@@ -132,6 +141,7 @@ public:
             for(int i=0;i<n;++i){x[i]=eigenVector(predicted[i]);external[i]+=x[i]-before[i];}
             dualMs+=std::chrono::duration<double,std::milli>(Clock::now()-dualStart).count();
         }
+        coupledProposals=coupledAccepted=0;
         correctionPasses=lineSearchBacktracks=0;correctionConverged=false;referenceLinearFailures=0;referenceRegularization=referenceLinearResidual=0;
         balanceBeforeM=balanceAfterM=balanceForceN=frictionErrorM=correctionMs=0;
         independentReferenceForceRmsN=independentReferenceForceMaximumN=0;
@@ -160,28 +170,44 @@ public:
             auto balance=measure(x,impulse,settings.hybrid?&residualStep:nullptr);
             balanceBeforeM=balance.maximumCorrectionM;
             const bool singlePath=settings.hybrid && !committedDualLoad;
+            // A fully open contacting tool can still push or slide the wall.
+            // During the *trial* FEM line search, solve contact only to the
+            // accuracy warranted by the current material residual. Every trial
+            // is scored with the original coupled merit and the final substep
+            // still runs the full contact finish and all physical acceptance gates.
+            const bool openJawSearch=allowOpenJawForcing && singlePath && jawConstraints>0 &&
+                tools[0].closed<.5 && tools[1].closed<.5 &&
+                tools[0].angle>=40.-1e-12 && tools[1].angle>=40.-1e-12 && !changingGap;
             const double contactTarget=settings.reference?2e-10:(singlePath?settings.singleContactTolerance:settings.contactTolerance);
-            const int maximum=settings.reference?settings.referenceIterations:std::min(settings.correctionIterations,singlePath?3:2);
+            const int maximum=settings.reference?settings.referenceIterations:
+                std::min(settings.correctionIterations,(committedDualLoad && !changingGap)?1:(releasedContact?2:(releaseResolution?1:(singlePath?3:2))));
             const double target=settings.reference?settings.referenceResidualTolerance:(singlePath?settings.singlePositionTolerance:settings.positionResidualTolerance);
-            if(reference)for(int iteration=0;iteration<maximum;++iteration) {
-                frictionErrorM=jaws.frictionResidual(predicted);
-                if(balance.maximumCorrectionM<=target && frictionErrorM<=contactTarget && jaws.residual(predicted)<=contactTarget)break;
-                const auto local=jaws.coupledEquations(predicted,true);
-                std::vector<phase11reference::CoupledContact> contacts;
-                contacts.reserve(local.size());
-                for(const auto& c:local)contacts.push_back({c.ids,c.bary,c.impulse,c.residual,c.positionDerivative,c.impulseDerivative});
+            const bool useCondensed=(closingJaw || gentleApproach || releaseResolution) && settings.hybrid && jawConstraints>0;
+            if(reference || useCondensed)for(int iteration=0;iteration<maximum;++iteration) {
+                const auto initialErrors=jaws.coupledResiduals(predicted);
+                frictionErrorM=initialErrors[1];
+                if(balance.maximumCorrectionM<=target && frictionErrorM<=contactTarget && initialErrors[0]<=contactTarget)break;
+                if(settings.hybrid)++coupledProposals;
+                const auto local=jaws.coupledEquations(predicted,true,useCondensed);
                 phase11reference::CoupledCorrection delta;bool solved=false;
-                for(double regularization:{0.,1e-12,1e-10,1e-8,1e-6}) {
-                    try {
-                        delta=reference->solveCoupledCorrection(x,contacts,regularization);
-                        referenceRegularization=std::max(referenceRegularization,regularization);
-                        referenceLinearResidual=std::max(referenceLinearResidual,delta.unregularizedLinearRelativeResidual);
-                        if(delta.unregularizedLinearRelativeResidual<=1e-3){solved=true;break;}
-                    }catch(const std::exception&){++referenceLinearFailures;}
+                if(useCondensed){
+                    solved=jaws.condensedCorrection(local,residualStep,delta.positions,delta.impulses);
+                }else{
+                    std::vector<phase11reference::CoupledContact> contacts;
+                    contacts.reserve(local.size());
+                    for(const auto& c:local)contacts.push_back({c.ids,c.bary,c.impulse,c.residual,c.positionDerivative,c.impulseDerivative});
+                    for(double regularization:{0.,1e-12,1e-10,1e-8,1e-6}) {
+                        try {
+                            delta=reference->solveCoupledCorrection(x,contacts,regularization);
+                            referenceRegularization=std::max(referenceRegularization,regularization);
+                            referenceLinearResidual=std::max(referenceLinearResidual,delta.unregularizedLinearRelativeResidual);
+                            if(delta.unregularizedLinearRelativeResidual<=1e-3){solved=true;break;}
+                        }catch(const std::exception&){++referenceLinearFailures;}
+                    }
                 }
                 if(!solved)break;
                 const Positions origin=x;const auto originContact=jaws.iterationState();const auto originBalance=balance;
-                const double oldMerit=std::max(balance.maximumCorrectionM/target,std::max(frictionErrorM,jaws.residual(predicted))/contactTarget);
+                const double oldMerit=std::max(balance.maximumCorrectionM/target,std::max(frictionErrorM,initialErrors[0])/contactTarget);
                 double fraction=1;bool improved=false;
                 for(int attempt=0;attempt<12;++attempt) {
                     jaws.restoreIteration(originContact);
@@ -189,33 +215,49 @@ public:
                     for(size_t i=0;i<loads.size();++i)loads[i]=local[i].impulse+fraction*delta.impulses[i];
                     for(int i=0;i<n;++i){trial[i]=origin[i]+fraction*delta.positions[i];predicted[i]=tissueVector(trial[i]);}
                     jaws.setCoupledImpulses(predicted,loads);gatherImpulse();
-                    const auto trialBalance=measure(trial,impulse);
-                    const double contactError=std::max(jaws.residual(predicted),jaws.frictionResidual(predicted));
+                    const auto trialBalance=measure(trial,impulse,useCondensed?&trialStep:nullptr);
+                    const auto trialErrors=jaws.coupledResiduals(predicted);
+                    const double contactError=std::max(trialErrors[0],trialErrors[1]);
                     const double trialMerit=std::max(trialBalance.maximumCorrectionM/target,contactError/contactTarget);
-                    if(std::isfinite(trialMerit) && (trialMerit<=1 || trialMerit<oldMerit*(1-1e-4*fraction))){x=trial;balance=trialBalance;improved=true;break;}
+                    if(std::isfinite(trialMerit) && (trialMerit<=1 || trialMerit<oldMerit*(1-1e-4*fraction))){if(useCondensed)residualStep.swap(trialStep);x=trial;balance=trialBalance;improved=true;break;}
                     fraction*=.5;++lineSearchBacktracks;
                 }
                 if(!improved){x=origin;jaws.restoreIteration(originContact);balance=originBalance;for(int i=0;i<n;++i)predicted[i]=tissueVector(x[i]);gatherImpulse();break;}
+                if(settings.hybrid)++coupledAccepted;
                 ++correctionPasses;
             }
-            if(!reference)for(int iteration=0;iteration<maximum;++iteration) {
-                frictionErrorM=jaws.frictionResidual(predicted);
-                if(balance.maximumCorrectionM<=target && frictionErrorM<=contactTarget && jaws.residual(predicted)<=contactTarget)break;
+            if(!reference)for(int iteration=correctionPasses;iteration<maximum;++iteration) {
+                const auto initialErrors=jaws.coupledResiduals(predicted);
+                frictionErrorM=initialErrors[1];
+                if(balance.maximumCorrectionM<=target && frictionErrorM<=contactTarget && initialErrors[0]<=contactTarget)break;
                 const Positions origin=x;const auto originContact=jaws.iterationState();
                 const auto originBalance=balance;
-                const double oldContact=std::max(frictionErrorM,jaws.residual(predicted));
+                const double oldContact=std::max(frictionErrorM,initialErrors[0]);
                 const double oldMerit=std::max(balance.maximumCorrectionM/target,oldContact/contactTarget);
                 // Each correction starts with exactly H_rest^-1 r. The existing
                 // coupled merit test may accept it, halve it, or reject it.
                 const double intermediateTarget=std::clamp(.12*balance.maximumCorrectionM,contactTarget,
                                                            std::max(contactTarget,IntermediateContactTarget));
-                const double innerTarget=singlePath||iteration+1==maximum?contactTarget:intermediateTarget;
+                const bool relaxedBilateral=committedDualLoad && !changingGap;
+                const double innerTarget=(openJawSearch||relaxedBilateral)?intermediateTarget:
+                    (singlePath||iteration+1==maximum?contactTarget:intermediateTarget);
+                const int trialSweeps=(openJawSearch||relaxedBilateral)?ClosingContactIterations:ContactIterations;
                 double fraction=1.;bool improved=false;
                 for(int attempt=0;attempt<8;++attempt) {
+                    // Sustained opposing grippers load the wall nonlinearly.
+                    // Try the damped rest-tangent direction first. A rejection
+                    // still tries the original unit direction and all smaller
+                    // radii. Every acceptance uses the unchanged coupled merit.
+                    const double trustRadius=.25*phase10contact::Settings{}.activationDistance;
+                    if(committedDualLoad && !changingGap && originBalance.maximumCorrectionM>trustRadius){
+                        if(attempt==0)fraction=.5;
+                        else if(attempt==1)fraction=1.;
+                        else if(attempt==2)fraction=.25;
+                    }
                     jaws.restoreIteration(originContact);
                     for(int i=0;i<n;++i){trial[i]=origin[i]+fraction*residualStep[i];predicted[i]=tissueVector(trial[i]);}
                     jaws.beginSolveBatch(predicted);
-                    for(int sweep=0;sweep<ContactIterations;++sweep) {
+                    for(int sweep=0;sweep<trialSweeps;++sweep) {
                         jaws.solve(predicted,inverseMass,true);++sweepsUsed;
                         if(jaws.belowTolerance(predicted,innerTarget,true))break;
                     }
@@ -223,7 +265,8 @@ public:
                     for(int i=0;i<n;++i)trial[i]=eigenVector(predicted[i]);
                     gatherImpulse();
                     const auto trialBalance=measure(trial,impulse,&trialStep);
-                    const double trialContact=std::max(jaws.residual(predicted),jaws.frictionResidual(predicted));
+                    const auto trialErrors=jaws.coupledResiduals(predicted);
+                    const double trialContact=std::max(trialErrors[0],trialErrors[1]);
                     const double trialMerit=std::max(trialBalance.maximumCorrectionM/target,trialContact/contactTarget);
                     if(std::isfinite(trialMerit) && (trialMerit<=1 || trialMerit<oldMerit*(1-1e-4*fraction))) {
                         residualStep.swap(trialStep);
@@ -265,16 +308,22 @@ public:
             }else{gatherImpulse();balance=measure(x,impulse);}
             balanceAfterM=balance.maximumCorrectionM;balanceForceN=balance.forceRmsN;
             frictionErrorM=jaws.frictionResidual(predicted);
-            correctionConverged=balanceAfterM<=target && frictionErrorM<=contactTarget && jaws.residual(predicted)<=contactTarget;
+            if(settings.hybrid){
+                const auto normal=jaws.groupResiduals(predicted);
+                jawResidual=normal[0];hepaticResidual=normal[1];residual=std::max(jawResidual,hepaticResidual);
+            }else residual=jaws.residual(predicted);
+            correctionConverged=balanceAfterM<=target && frictionErrorM<=contactTarget && residual<=contactTarget;
             if(reference){independentReferenceForceRmsN=balance.forceRmsN;independentReferenceForceMaximumN=balance.forceMaximumN;}
             correctionMs=std::chrono::duration<double,std::milli>(Clock::now()-correctionStart).count();
             ++advanceSubsteps;if(!correctionConverged)++advanceUnconverged;
             advanceMaximumBalanceM=std::max(advanceMaximumBalanceM,balanceAfterM);
             advanceMaximumForceRmsN=std::max(advanceMaximumForceRmsN,balanceForceN);
-            advanceMaximumContactM=std::max(advanceMaximumContactM,std::max(frictionErrorM,jaws.residual(predicted)));
+            advanceMaximumContactM=std::max(advanceMaximumContactM,std::max(frictionErrorM,residual));
         }
-        residual=jaws.residual(predicted);
-        jawResidual=jaws.residual(predicted,0);hepaticResidual=jaws.residual(predicted,1);
+        if(!settings.hybrid){
+            residual=jaws.residual(predicted);
+            jawResidual=jaws.residual(predicted,0);hepaticResidual=jaws.residual(predicted,1);
+        }
         if(!settings.hybrid)jaws.finish(predicted);
         jaws.publish(tools,h);
         if(settings.hybrid)jaws.rememberLoads(predicted);

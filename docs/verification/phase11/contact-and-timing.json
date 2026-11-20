@@ -1,0 +1,326 @@
+{
+  "unit_conventions": "Native time in ms, shape error in mm (per-field keys), force error in mN. 'Loaded' means the previously specified interval.",
+  "native_p95_by_repeat_ms": {
+    "open-L3": [
+      8.4945,
+      9.0499,
+      8.1776
+    ],
+    "teacher-dual": [
+      9.9607,
+      10.1519,
+      10.3002
+    ],
+    "teacher-single": [
+      8.6313,
+      9.1936,
+      8.7955
+    ]
+  },
+  "teacher_contact_events": {
+    "single": {
+      "Phase 11 HYBRID": [
+        {
+          "loading_peak_mN": 17.831803732388607,
+          "loading_peak_step": 289,
+          "release_to_clear_frames": 87,
+          "terminal90_force_max_mN": 0.0
+        }
+      ],
+      "h4 numerical reference": [
+        {
+          "loading_peak_mN": 17.530795600952356,
+          "loading_peak_step": 289,
+          "release_to_clear_frames": 87,
+          "terminal90_force_max_mN": 0.0
+        }
+      ],
+      "XPBD": [
+        {
+          "loading_peak_mN": 17.52028742275683,
+          "loading_peak_step": 289,
+          "release_to_clear_frames": 87,
+          "terminal90_force_max_mN": 0.0
+        }
+      ]
+    },
+    "dual": {
+      "Phase 11 HYBRID": [
+        {
+          "loading_peak_mN": 21.943631493714257,
+          "loading_peak_step": 495,
+          "release_to_clear_frames": 86,
+          "terminal90_force_max_mN": 0.0
+        },
+        {
+          "loading_peak_mN": 43.68163672665625,
+          "loading_peak_step": 567,
+          "release_to_clear_frames": 2,
+          "terminal90_force_max_mN": 0.0
+        }
+      ],
+      "h4 numerical reference": [
+        {
+          "loading_peak_mN": 21.814774869882157,
+          "loading_peak_step": 495,
+          "release_to_clear_frames": 86,
+          "terminal90_force_max_mN": 0.0
+        },
+        {
+          "loading_peak_mN": 42.74249389372346,
+          "loading_peak_step": 567,
+          "release_to_clear_frames": 2,
+          "terminal90_force_max_mN": 0.0
+        }
+      ],
+      "XPBD": [
+        {
+          "loading_peak_mN": 20.833896054125663,
+          "loading_peak_step": 425,
+          "release_to_clear_frames": 86,
+          "terminal90_force_max_mN": 0.0
+        },
+        {
+          "loading_peak_mN": 43.72507879342736,
+          "loading_peak_step": 567,
+          "release_to_clear_frames": 2,
+          "terminal90_force_max_mN": 0.0
+        }
+      ]
+    }
+  },
+  "development_challenges": {
+    "L3": {
+      "h1": {
+        "XPBD": {
+          "loaded": {
+            "all_724_mm": 0.012342589456846294,
+            "equal_regions_mm": 0.013240198310110656,
+            "zone_rms_mm": {
+              "grip": 0.01771244536023242,
+              "free": 0.012863316717969978,
+              "bed": 0.006834684795010393
+            },
+            "tool_force_mN": 0.486387898570124
+          },
+          "release": {
+            "all_724_mm": 0.01573636121055386,
+            "equal_regions_mm": 0.01754562482401543,
+            "zone_rms_mm": {
+              "grip": 0.024528538045993583,
+              "free": 0.01645033672871666,
+              "bed": 0.007161291380288933
+            },
+            "tool_force_mN": 0.21727426956313034
+          }
+        },
+        "Phase 11 HYBRID": {
+          "loaded": {
+            "all_724_mm": 0.013981732573171871,
+            "equal_regions_mm": 0.01366188454328416,
+            "zone_rms_mm": {
+              "grip": 0.017233611771386017,
+              "free": 0.01493236070259194,
+              "bed": 0.006322064297594034
+            },
+            "tool_force_mN": 0.11303413539148845
+          },
+          "release": {
+            "all_724_mm": 0.01817939574230326,
+            "equal_regions_mm": 0.020300684340025656,
+            "zone_rms_mm": {
+              "grip": 0.028651084402474474,
+              "free": 0.019057404708082013,
+              "bed": 0.007230770524276523
+            },
+            "tool_force_mN": 0.2396286767311958
+          }
+        }
+      },
+      "h4": {
+        "XPBD": {
+          "loaded": {
+            "all_724_mm": 0.05445049594455214,
+            "equal_regions_mm": 0.05991854329686236,
+            "zone_rms_mm": {
+              "grip": 0.08259075209737388,
+              "free": 0.05640414717911007,
+              "bed": 0.02771345055097486
+            },
+            "tool_force_mN": 1.1382086376316762
+          },
+          "release": {
+            "all_724_mm": 0.007436226077648122,
+            "equal_regions_mm": 0.008117884894909383,
+            "zone_rms_mm": {
+              "grip": 0.011116767968371084,
+              "free": 0.007739645644218719,
+              "bed": 0.003770347562270437
+            },
+            "tool_force_mN": 0.11032595943131472
+          }
+        },
+        "Phase 11 HYBRID": {
+          "loaded": {
+            "all_724_mm": 0.04138327705505876,
+            "equal_regions_mm": 0.04803834541831448,
+            "zone_rms_mm": {
+              "grip": 0.06690951338711759,
+              "free": 0.042225668496649015,
+              "bed": 0.025751850999454855
+            },
+            "tool_force_mN": 0.7276577343622035
+          },
+          "release": {
+            "all_724_mm": 0.005988167636734661,
+            "equal_regions_mm": 0.006803162619078156,
+            "zone_rms_mm": {
+              "grip": 0.009645476362008548,
+              "free": 0.006273731791617534,
+              "bed": 0.0025404999550578326
+            },
+            "tool_force_mN": 0.04198446329328393
+          }
+        }
+      }
+    },
+    "R1": {
+      "h1": {
+        "XPBD": {
+          "loaded": {
+            "all_724_mm": 0.017250696854565144,
+            "equal_regions_mm": 0.015151913787447738,
+            "zone_rms_mm": {
+              "grip": 0.013378607006109567,
+              "free": 0.018689929523854815,
+              "bed": 0.0126665260918755
+            },
+            "tool_force_mN": 0.42942415719799637
+          },
+          "release": {
+            "all_724_mm": 0.03967723134334491,
+            "equal_regions_mm": 0.030073866978652778,
+            "zone_rms_mm": {
+              "grip": 0.016030763266729038,
+              "free": 0.044964766418076646,
+              "bed": 0.020844587671695582
+            },
+            "tool_force_mN": 0.5246917118036625
+          }
+        },
+        "Phase 11 HYBRID": {
+          "loaded": {
+            "all_724_mm": 0.008986533505481054,
+            "equal_regions_mm": 0.008853360011797751,
+            "zone_rms_mm": {
+              "grip": 0.008494275191641903,
+              "free": 0.00917617797604992,
+              "bed": 0.008876429305526616
+            },
+            "tool_force_mN": 0.2506220121469453
+          },
+          "release": {
+            "all_724_mm": 0.03510154964233252,
+            "equal_regions_mm": 0.028180617811345784,
+            "zone_rms_mm": {
+              "grip": 0.021476982667854656,
+              "free": 0.039294982237931944,
+              "bed": 0.01941868293918775
+            },
+            "tool_force_mN": 0.7055853940301969
+          }
+        }
+      },
+      "h4": {
+        "XPBD": {
+          "loaded": {
+            "all_724_mm": 0.022262266130514,
+            "equal_regions_mm": 0.020876465482548814,
+            "zone_rms_mm": {
+              "grip": 0.021952735083638333,
+              "free": 0.02344056791027576,
+              "bed": 0.01661618582959102
+            },
+            "tool_force_mN": 1.2723812868880175
+          },
+          "release": {
+            "all_724_mm": 0.02048394708542259,
+            "equal_regions_mm": 0.015778903045680557,
+            "zone_rms_mm": {
+              "grip": 0.00952866496288937,
+              "free": 0.023065690722189513,
+              "bed": 0.011140008954586465
+            },
+            "tool_force_mN": 0.2026322227360816
+          }
+        },
+        "Phase 11 HYBRID": {
+          "loaded": {
+            "all_724_mm": 0.014574364776157556,
+            "equal_regions_mm": 0.01415177764036434,
+            "zone_rms_mm": {
+              "grip": 0.016067233140490876,
+              "free": 0.015276672675176697,
+              "bed": 0.010453981171380104
+            },
+            "tool_force_mN": 1.0304594068053035
+          },
+          "release": {
+            "all_724_mm": 0.0021453023308022935,
+            "equal_regions_mm": 0.0017770328957287633,
+            "zone_rms_mm": {
+              "grip": 0.0014700914201967552,
+              "free": 0.0023757389124520923,
+              "bed": 0.0012916011666266407
+            },
+            "tool_force_mN": 0.04517802005528291
+          }
+        }
+      }
+    }
+  },
+  "single_L3_first_loaded_closing_step": {
+    "tangent_um": 29.320439980881805,
+    "signed_normal_um": 0.2842323174948307,
+    "actual_interval_fractions": [
+      0.78125,
+      0.21875
+    ],
+    "left_impulse_mN_s": [
+      0.011074701507550973,
+      -0.08244674240942754,
+      0.0593759114830048
+    ],
+    "actual_inner_pressure_mN": [
+      2.0065840687994525,
+      0.0
+    ],
+    "first_close": {
+      "applied": true,
+      "committed_squeeze_knots": [
+        0.84375,
+        0.0
+      ],
+      "continuation_fraction": 0.84375,
+      "eligible": true,
+      "face": 0,
+      "first_fraction": 0.78125,
+      "normal_load_n": 0.0014573341237307483,
+      "positive_rows": 1,
+      "relative_tangent_sweep_m": 0.00012001982357855794,
+      "short_ticks_of_32": 7,
+      "sweep_resolution_m": 1.1622388719024092e-15,
+      "tangent_wall_travel_m": 2.7917363857751604e-05,
+      "tool": 0,
+      "travel_status": "resolved",
+      "unclipped_ratio": 0.2326062730752019
+    }
+  },
+  "numerical_acceptance": {
+    "relative_to": "XPBD",
+    "required_h1_loaded_all_nodes_and_each_active_tool_force_improvement_fraction": 0.2,
+    "maximum_three_run_median_loaded_native_step_p95_ms": 10.0,
+    "met_in_full": false,
+    "scope": "Open development and historical trajectories. No fresh unopened evaluation or formal final window campaign for this identity."
+  }
+}

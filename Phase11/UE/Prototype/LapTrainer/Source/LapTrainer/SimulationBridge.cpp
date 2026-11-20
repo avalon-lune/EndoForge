@@ -823,9 +823,11 @@ void USimulationBridge::HandleMessage(const FString& Line)
                 FString Version, Source;
                 double Corrections = 0, LinearIterations = 0;
                 if (!(*Config)->TryGetStringField(TEXT("physics_model_version"), Version) ||
-                    Version != TEXT("phase11-teacher-load-conditioned-hybrid-v1") ||
                     !(*Settings)->TryGetStringField(TEXT("physics_source_sha256"), Source) ||
-                    Source != TEXT("c303a93d0674aed7e40ae8e119858423f6f787eb886de4581d26195cfb1c0906") ||
+                    !((Version == TEXT("phase11-teacher-load-conditioned-hybrid-v1") &&
+                       Source == TEXT("c303a93d0674aed7e40ae8e119858423f6f787eb886de4581d26195cfb1c0906")) ||
+                      (Version == TEXT("phase11-teacher-capturetravel-candidate-1") &&
+                       Source == TEXT("669fc5d07a9b1c172a11321e52378775259a7dc5524e602084c39d55bdf12464"))) ||
                     !(*Config)->TryGetObjectField(TEXT("hybrid_settings"), Hybrid) || !Hybrid->IsValid() ||
                     !ReadBoundedNumber(*Hybrid, TEXT("correction_iterations"), Corrections, 3, 3) ||
                     !ReadBoundedNumber(*Hybrid, TEXT("linear_iterations"), LinearIterations, 0, 0))

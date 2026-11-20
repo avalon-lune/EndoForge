@@ -2,7 +2,9 @@
 
 The immediate research direction is controllable endoscopic image sequences with corresponding geometry and deformation state. Physical interaction supports that goal; a complete surgical training curriculum and clinically calibrated force prediction are separate longer-term objectives. The order below reflects that direction and is not a delivery-date commitment.
 
-Author and maintainer **Avalon**. The public project has reached **Phase 11 Game04**. Phase 9 established the current gallbladder geometry, Phase 10 shipped two solver modes, and Phase 11 added a hybrid and a three-method numerical comparison. The [phase history](MILESTONES.md) covers stages 1–11. [Current engineering scope](STATUS.md) · [Game04 results](PHASE11.zh-CN.md)
+The public trainer is **EndoForge Phase 11**. Phase 9 established the current gallbladder, Phase 10 delivered FEM and XPBD, and Phase 11 couples contact prediction to FEM correction. [Phase history](MILESTONES.md) · [Engineering status](STATUS.md) · [Phase 11 technical guide](PHASE11.md)
+
+![Development roadmap from first contact to the hybrid gallbladder trainer](images/phase11/roadmap.svg)
 
 ## Phase 4 — deformation, curved specimens, replay and traceability
 
@@ -66,11 +68,11 @@ has not become a calibrated biological model merely because these checks pass.
 
 ## Phase 10 · two solver modes
 
-The same local gallbladder and instruments became selectable FEM and XPBD modes. Game04 reuses those modes as its engineering controls.
+The same local gallbladder and instruments became selectable FEM and XPBD modes. Phase 11 uses both modes as its engineering controls.
 
-## Phase 11 · Game04
+## Phase 11 · hybrid gallbladder trainer
 
-Game04 extends the trainer with XPBD prediction and FEM correction. The public record includes measurements on the original gallbladder, full-frame instrument forces, reference refinement and UE captures. See the [three-method comparison](verification/phase11/native-comparison.csv) and the [technical report](PHASE11.zh-CN.md) for the build, measurement endpoints and limits.
+XPBD predicts tissue and contact. The corotated FEM corrector measures the residual, tests a displacement and rechecks contact before committing. The trainer reports a signed frame reaction for each tool. [Three-mode measurements](verification/phase11/README.md) · [Solver and integration guide](PHASE11.md)
 
 ## Specialized scenes and paired dataset workflows
 

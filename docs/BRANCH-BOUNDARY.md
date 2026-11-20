@@ -1,8 +1,6 @@
-# Common foundation and research branch responsibilities
+# Common foundation and research project scope
 
-Author and maintainer **Avalon**. The public gallbladder trainer is Phase 11 Game04.
-It adds a third mechanical solver to the common scene. The two imaging research
-directions below each have their own scene and output requirements. [Game04 scope and measurements](PHASE11.zh-CN.md)
+Maintained by **Avalon**. The Phase 11 gallbladder trainer adds a hybrid operating mode to the common original anatomy, native state bridge and renderer. The two imaging research directions below have their own scene and output requirements. [Phase 11 engineering scope](PHASE11.md)
 
 ## Shared foundation
 

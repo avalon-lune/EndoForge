@@ -20,7 +20,7 @@ find_package(Sofa.Component.SolidMechanics.FEM.Elastic REQUIRED)
 set_source_files_properties(PackedMaterial.cpp PROPERTIES COMPILE_OPTIONS "/arch:AVX;/fp:precise")
 add_executable(LapPhysics main.cpp XPBDElastic.cpp PackedMaterial.cpp ../Reference/CorotatedReference.cpp)
 set(XPBD_DIGEST_PARTS "")
-foreach(physical_source IN ITEMS FrameForceAudit.h TeacherFrameForceAudit.h XPBDElastic.h XPBDElastic.cpp PackedMaterial.h PackedMaterial.cpp XPBDContact.h XPBDTissue.h Phase3Model.h Phase4Session.h main.cpp Phase6ToolCollision.h XPBDDualNewton.h XPBDLocalCoulomb.h XPBDReducedDirection.h HybridSettings.h ../Reference/CorotatedReference.h ../Reference/CorotatedReference.cpp)
+foreach(physical_source IN ITEMS FrameForceAudit.h TeacherFrameForceAudit.h XPBDElastic.h XPBDElastic.cpp PackedMaterial.h PackedMaterial.cpp XPBDContact.h XPBDTissue.h Phase3Model.h Phase4Session.h main.cpp Phase6ToolCollision.h XPBDDualNewton.h XPBDLocalCoulomb.h XPBDReducedDirection.h HybridSettings.h TravelClock.h ../Reference/CorotatedReference.h ../Reference/CorotatedReference.cpp)
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${physical_source}")
   file(READ "${CMAKE_CURRENT_SOURCE_DIR}/${physical_source}" physical_source_text)
   string(REPLACE "\r\n" "\n" physical_source_text "${physical_source_text}")
@@ -50,3 +50,7 @@ add_executable(TractionRollbackTests EXCLUDE_FROM_ALL ../Tests/TractionRollbackT
 target_include_directories(TractionRollbackTests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${EIGEN3_INCLUDE_DIR}")
 add_test(NAME TractionRollbackTests COMMAND TractionRollbackTests)
 
+
+add_executable(TravelClockChecks EXCLUDE_FROM_ALL ../Tests/TravelClockChecks.cpp)
+target_include_directories(TravelClockChecks PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+add_test(NAME TravelClockChecks COMMAND TravelClockChecks)

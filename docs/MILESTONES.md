@@ -1,6 +1,6 @@
 # EndoForge milestones 1–11
 
-Phase 10 delivered selectable FEM and XPBD with a shared gallbladder and two instruments. Phase 11 Game04 introduced the load-conditioned hybrid solver with full-frame instrument reactions, registered native comparisons and UE window measurements. [Game04 source and build](../Phase11/README.md) · [Chinese technical report](PHASE11.zh-CN.md)
+Phase 10 delivered two selectable native modes on one gallbladder. Phase 11 adds a contact-aware hybrid, independent per-tool force recording and a comparison on the existing model. [Source and build](../Phase11/README.md) · [Technical guide](PHASE11.md)
 
 Author and maintainer: **Avalon**. My development sequence moves from technical manipulation to anatomy and a shared rendering/data foundation. Later features do not retroactively change earlier delivery acceptance.
 
@@ -17,7 +17,7 @@ Author and maintainer: **Avalon**. My development sequence moves from technical 
 | 8 | Common appearance/landmark refinement and fresh editor/package/extraction verification | Engineering-only; accepted Phase7 native35 inherited; four internal alignment frames; no specialized branch delivered |
 | 9 | Revised gallbladder physical/display surface, weighted liver-bed support, original appearance, node velocities and signed jaw reactions | Fresh native35, raw holds and independent geometry; package/extraction checks passed; human visual approval pending |
 | 10 | Selectable native FEM and XPBD on the same gallbladder, attachments, controls and cameras | Shipped as a two-mode trainer. Switching modes starts a new session. |
-| **11 · Game04** | **Added the XPBD predictor and FEM residual corrector, full-frame signed force for each instrument, and a three-method comparison** | Frozen Win64 build of 18 November 2026. Double-instrument gains and single-instrument reference sensitivity are reported separately. |
+| **11** | **XPBD prediction, FEM residual correction, first-close time integration and signed reaction per grasper** | Three-mode numerical comparison and short single-/two-tool UE demonstrations. The original numerical and final repeat campaign targets remain open. |
 
 ## Phase 4 and collision correction
 
@@ -77,11 +77,11 @@ The 2 November review build established the revised gallbladder. Subsequent loca
 
 On 11 November 2026 the Win64 trainer offered FEM and XPBD on the same anatomy, instrument geometry and controls. The user selected a solver at startup and returned to the menu after closing the session. These two implementations became the controls for Phase 11.
 
-## Phase 11 · Game04 hybrid
+## Phase 11 · hybrid gallbladder trainer
 
-On 18 November 2026 Game04 added a third option. XPBD predicts the node positions under tool contact. The solver evaluates a corotated FEM residual on that prediction, tries a correction and resolves contact before committing the accepted state. Each instrument's signed reaction is integrated across accepted substeps. [Game04 implementation and Chinese technical guide](PHASE11.zh-CN.md)
+The native hybrid uses XPBD prediction and a corotated FEM residual on one tetrahedral wall, with a contact-aware trial and rollback. On the first eligible single-tool closing frame a force-weighted travel measurement determines two integration intervals. Each accepted interval contributes to the signed mean reaction on each grasper. The matching Unreal game and local launcher verify the current solver identity.
 
-On the frozen dual-tool trajectory, HYBRID measured 9.532 ms native loaded P95 and XPBD 14.329 ms. At the four-substep reference, HYBRID's dual-tool node error was 80.23% lower than XPBD's. For a single tool, XPBD was faster and HYBRID's node-error reduction changed from 69.53% at the primary reference to 12.68% at four substeps. The archived window runs measured the software input-to-pixel endpoint separately. [Native data](verification/phase11/native-comparison.csv) · [Reference refinement](verification/phase11/time-refinement.csv) · [UE data](verification/phase11/ue-window.csv) · [Original images](images/phase11/README.md)
+The published results cover FEM, XPBD and HYBRID on the known teacher-project trajectories, numerical reference refinement, regional shape and per-tool forces, and two real UE demonstration windows. The formal numerical and final repeat-campaign targets remain open. [Source and build](../Phase11/README.md) · [Technical guide](PHASE11.md) · [Measured tables](verification/phase11/README.md) · [Viewport gallery](images/phase11/README.md)
 
 ## Research directions
 

@@ -211,6 +211,16 @@ const double* ElasticBlock::contactColumns(int node){
     }
     return columns.data();
 }
+void ElasticBlock::prepareNominalContactColumns(double h){
+    auto& p=*impl;
+    auto* previous=p.current;
+    p.current=&p.metric(h);
+    // This static metric depends only on the authored material, fixed nodes
+    // and time step. Use the same three RHS, factor and arithmetic as a miss
+    // in contactColumns; later substep sizes keep their lazy allocation.
+    for(int i=0;i<int(p.model.rest.size());++i)contactColumns(i);
+    p.current=previous;
+}
 void ElasticBlock::enableRotationReuse(){impl->reuseRotations=true;}
 bool ElasticBlock::packedMaterialAvailable(){
     return IsProcessorFeaturePresent(PF_AVX_INSTRUCTIONS_AVAILABLE)!=0;

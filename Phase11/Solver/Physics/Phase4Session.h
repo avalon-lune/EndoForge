@@ -104,10 +104,19 @@ public:
     void extendXPBDDiagnostics(json& j)const{
         if(tissue.config.xpbd&&tissue.xpbdSolver){
             const auto& s=*tissue.xpbdSolver;
-            if(tissue.config.hybridSettings.hybrid || tissue.config.hybridSettings.reference)j["hybrid_substep"]={{"reference_linear_failures",s.referenceLinearFailures},{"reference_linear_regularization_inverse_kg",s.referenceRegularization},{"reference_unregularized_linear_relative_residual",s.referenceLinearResidual},{"accepted_advance_substeps",s.advanceSubsteps},{"accepted_advance_unconverged_substeps",s.advanceUnconverged},{"accepted_advance_maximum_balance_m",s.advanceMaximumBalanceM},{"accepted_advance_maximum_force_rms_n",s.advanceMaximumForceRmsN},{"accepted_advance_maximum_contact_m",s.advanceMaximumContactM},{"converged",s.correctionConverged},{"correction_passes",s.correctionPasses},{"backtracks",s.lineSearchBacktracks},{"balance_before_m",s.balanceBeforeM},{"balance_after_m",s.balanceAfterM},{"balance_force_rms_n",s.balanceForceN},{"friction_fixed_point_error_m",s.frictionErrorM},{"correction_ms",s.correctionMs},{"independent_reference_force_rms_n",s.independentReferenceForceRmsN},{"independent_reference_force_maximum_n",s.independentReferenceForceMaximumN}};
+            if(tissue.config.hybridSettings.hybrid || tissue.config.hybridSettings.reference)j["hybrid_substep"]={{"reference_linear_failures",s.referenceLinearFailures},{"reference_linear_regularization_inverse_kg",s.referenceRegularization},{"reference_unregularized_linear_relative_residual",s.referenceLinearResidual},{"accepted_advance_substeps",s.advanceSubsteps},{"accepted_advance_unconverged_substeps",s.advanceUnconverged},{"accepted_advance_maximum_balance_m",s.advanceMaximumBalanceM},{"accepted_advance_maximum_force_rms_n",s.advanceMaximumForceRmsN},{"accepted_advance_maximum_contact_m",s.advanceMaximumContactM},{"converged",s.correctionConverged},{"active_coupled_proposals",s.coupledProposals},{"active_coupled_accepted",s.coupledAccepted},{"correction_passes",s.correctionPasses},{"backtracks",s.lineSearchBacktracks},{"balance_before_m",s.balanceBeforeM},{"balance_after_m",s.balanceAfterM},{"balance_force_rms_n",s.balanceForceN},{"friction_fixed_point_error_m",s.frictionErrorM},{"correction_ms",s.correctionMs},{"independent_reference_force_rms_n",s.independentReferenceForceRmsN},{"independent_reference_force_maximum_n",s.independentReferenceForceMaximumN}};
             if(tissue.config.hybridSettings.hybrid){
                 j["physics_model_version"]=j["config"]["physics_model_version"];
                 j["hybrid_substep"]["seeded_contacts"]=s.seededContacts;
+                const auto& capture=tissue.captureFirstFrame;
+                const auto& travel=capture.travel;
+                j["hybrid_substep"]["capture_first_close"]={{"applied",capture.tool>=0 && travel.resolved()},{"eligible",capture.tool>=0},{"tool",capture.tool},{"face",capture.face},
+                    {"first_fraction",capture.firstFraction},{"continuation_fraction",capture.continuationFraction},
+                    {"travel_status",capture.tool>=0?phase11travel::statusName(travel.status):"no_event"},
+                    {"positive_rows",travel.rows},{"normal_load_n",travel.loadN},{"tangent_wall_travel_m",travel.wallM},
+                    {"relative_tangent_sweep_m",travel.sweepM},{"sweep_resolution_m",travel.resolutionM},
+                    {"unclipped_ratio",travel.resolved()?json(travel.ratio):json(nullptr)},{"short_ticks_of_32",travel.shortTicks},
+                    {"committed_squeeze_knots",tissue.acceptedSqueezeKnot}};
                 j["hybrid_substep"]["seed_fraction"]=s.seedFraction;
                 j["hybrid_substep"]["tool0_tool1_liver_seed_fractions"]=s.seedFractions();
                 j["hybrid_substep"]["bilateral_traction_predictor"]=tissue.inputDualLoad;

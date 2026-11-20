@@ -13,12 +13,14 @@
 #include "Phase9Compliance.h"
 #include "Phase6ToolCollision.h"
 #include "XPBDTissue.h"
+#include "TravelClock.h"
 #include "TeacherFrameForceAudit.h"
 
 // A thin tetrahedral FEM training layer. Cuts duplicate both thickness layers
 // along material mesh-edge fans; no tetrahedra, mass or elastic rest strain are
 // discarded. This is bounded full-thickness cutting, not arbitrary organ cuts.
 struct TissueConfig {
+    static constexpr bool retainTravelClock=false;
     static constexpr double Phase6MinimumBilateralNormalN=.03,Phase6MinimumTotalInnerNormalN=.06,Phase6MaximumConstraintResidual=1e-5;
     std::shared_ptr<AnatomyAsset> anatomy;bool phase6Assembly=false,phase6RegulatedGrip=false,phase6ContactDiagnostics=false,phase9ProfileSerialFreeMotion=false;double phase6GapStrokeM=0;
     bool xpbd=false;
@@ -55,9 +57,24 @@ struct TissueConfig {
                 j["hybrid_settings"]["load_rule"]="previous_accepted_frame_valid_positive_inner_normal_on_each_of_four_jaw_leaflets";
                 j["hybrid_settings"]["predictor_passes_base"]=phase10::MaterialIterations;
                 j["hybrid_settings"]["predictor_passes_bilateral"]=2;
+                j["physics_model_version"]="phase11-teacher-capturetravel-candidate-1";
+                j["hybrid_settings"]["retain_contact_travel_clock"]=retainTravelClock;
+                j["hybrid_settings"]["squeeze_sensitivity"]="Committed single-squeeze motion margin 1.5.";
+                j["hybrid_settings"]["open_approach"]="Gentle open contact uses the original two equal intervals. On the first actually closing single-hand frame choose the shorter time fraction from loaded-face travel over the physical capture band, then retain that ratio for the continuous accepted squeeze.";
+                j["hybrid_settings"]["clamp_transition"]="resolve active closing jaws with two intervals and a coupled position and contact impulse update; steady traction and free motion keep their measured path";
+                j["hybrid_settings"]["nominal_mobility_preparation"]="nominal-step exact node mobility columns are computed at solver preparation; share normal and tangential residual evaluations at identical geometry";
+                j["hybrid_settings"]["bilateral_provisional_contact"]="for sustained bilateral loading with unchanged gap, perform inexact contact projection only on provisional FEM line searches; full final accepted contact solve, original merit and gates";
+                j["hybrid_settings"]["bilateral_material_budget"]="for previous true bilateral loading and an unchanged gap, allow one accepted material correction after two traction-warm XPBD predictor passes; same full contact finalization and quality gates";
+                j["hybrid_settings"]["bilateral_trial_order"]="for steady bilateral contact with maximum predicted nodal FEM correction over one quarter of the contact activation distance, consider the half rest-metric increment first; otherwise start with the full correction; strictly test all candidate increments with the existing coupled merit and unchanged final solve.";
+                j["hybrid_settings"]["contact_indexing"]="stable compact support per contact set and positive-barycentric shared-node lookup in original ordinal order";
+                j["hybrid_settings"]["release_resolution"]="four intervals for accepted release, including lightly contacting recoil; two predictor passes and up to two coupled rest-metric corrections when a tool has candidate rows; steady loaded single and bilateral paths retained";
+                j["hybrid_settings"]["open_contact_continuation"]="start from the next dyadic subdivision that resolves estimated relative travel to a half wall thickness; retry the requested motion up to 16 subdivisions with unchanged acceptance tests";
+                j["hybrid_settings"]["fully_open_contact_search"]={{"eligible","both tools command open at maximum opening, gap stationary, jaw contacts, single path"},
+                    {"trial_contact_target","0.12 times current material residual, clamped from the strict contact target to 8 micrometres"},
+                    {"trial_sweep_budget",phase10::ClosingContactIterations},{"final_sweep_budget",phase10::ContactIterations},{"merit","original coupled residual"}};
                 j["hybrid_settings"]["traction_predictor"]="transport_contact_forces_and_minimize_model_displacement_with_per_rigid_body_fractions_in_unit_box";
                 j["hybrid_settings"]["single_or_no_bilateral_load"]={{"maximum_outer_corrections",std::min(3,hybridSettings.correctionIterations)},{"contact_target_m",hybridSettings.singleContactTolerance},{"position_target_m",hybridSettings.singlePositionTolerance},{"inner_forcing","strict_all_trials_with_final_recheck"}};
-                j["hybrid_settings"]["both_tools_bilaterally_loaded"]={{"maximum_outer_corrections",std::min(2,hybridSettings.correctionIterations)},{"contact_target_m",hybridSettings.contactTolerance},{"position_target_m",hybridSettings.positionResidualTolerance},{"inner_forcing","contact_target_to_8um_capped_at_0.12_times_material_residual_strict_finish"}};
+                j["hybrid_settings"]["both_tools_bilaterally_loaded"]={{"maximum_outer_corrections_during_gap_change",std::min(2,hybridSettings.correctionIterations)},{"maximum_outer_corrections_steady",1},{"contact_target_m",hybridSettings.contactTolerance},{"position_target_m",hybridSettings.positionResidualTolerance},{"inner_forcing","contact_target_to_8um_capped_at_0.12_times_material_residual_strict_finish"}};
                 j["hybrid_settings"]["geometry_broadphase"]="exact_six_plane_nodal_outcodes";
                 j["hybrid_settings"]["material_kernel_request"]=hybridSettings.packedMaterial?"auto":"scalar";
                 j["hybrid_settings"]["material_kernel"]=(hybridSettings.packedMaterial&&phase10::ElasticBlock::packedMaterialAvailable())?"avx_four_tets_binary64":"scalar";
@@ -126,7 +143,7 @@ public:
         double innerConstraintNormalForce[2]{},innerConstraintTangentForce[2]{},innerFrictionMax[2]{};
         int innerPositiveNormalContacts[2]{},innerSaturatedContacts[2]{};
         double establishedAngle=40;
-        struct InnerConstraint {V point,normal;double normalImpulse,tangent1,tangent2,dt;int row;};
+        using InnerConstraint=phase10contact::Diagnostic;
         std::vector<InnerConstraint> innerDiagnostics[2];
         bool grasping=false,latched=false,needsOpen=false,strokeUsed=false,overloadRelease=false;int contactCount=0,inner[2]{},lost=0;
         MO* dofs[2]{};std::array<JawPose,2> poses;std::array<std::vector<Listener*>,2> listeners;
@@ -153,9 +170,22 @@ public:
     bool prescribedJawsDiagnostic=false;
     std::array<double,2> prescribedJawAngles{40.,40.};
     bool committedDualLoad=false,inputDualLoad=false;
+    bool releaseRecoilArmed=false;
+    std::array<double,2> acceptedSqueezeKnot{};
+    std::array<bool,2> acceptedClosedCommand{};
+    struct CaptureFirstFrame {
+        int tool=-1;
+        double firstFraction=0.,continuationFraction=0.;
+        int face=-1;
+        phase11travel::Estimate travel;
+    } captureFirstFrame;
     phase11audit::TeacherFrameForce frameForceAudit;
     bool healthy=true,paused=false,phase6Input=false;uint64_t frame=0,lastCommandSequence=0,appliedCommandSequence=0;double time=0,stepMs=0,maxDisp=0,cutLength=0,lastRebuildMs=0,minArea=1,minVolume=1,integrationStep=Dt,maxAcceptedSubstepTravel=0,maxAcceptedConstraintResidual=0;bool lastStepAccepted=true;int adaptiveRetries=0,lastSubsteps=1,preferredSubsteps=1,substepRecoveryFrames=0;
     json rejectedStepQuality=nullptr,executionDiagnostics=nullptr;
+    // Diagnostic checkpoint runs opt in. Live and reference runs allocate no trace.
+    bool profileSubstepAttempts=false;
+    bool allowOpenContactContinuation=true;
+    json profiledSubsteps;
     json stabilityRecovery=nullptr;int motionLimitedSteps=0,overloadReleaseEvents=0;
     std::string message="Grasper holds tissue; select scissors and close over membrane to cut";
     static Edge edge(int a,int b){return {std::min(a,b),std::max(a,b)};}
@@ -368,6 +398,7 @@ public:
         executionDiagnostics={{"implementation","phase10-corotated-compliant-block-v1"},{"actual_solver",config.solverName()},{"position_precision","double"}};
     }
     void reset(int id){
+        releaseRecoilArmed=false;acceptedSqueezeKnot={};acceptedClosedCommand={};captureFirstFrame={};
         frameForceAudit={};
         committedDualLoad=inputDualLoad=false;
         // Validate the authored starting geometry before destroying a live state.
@@ -495,6 +526,9 @@ public:
         if(batch.empty()){message="Scissors closed clear of tissue - no cut";return false;}return split(batch);
     }
     void step(){
+        captureFirstFrame={};
+        CaptureFirstFrame proposedCapture;
+        auto nextSqueezeKnots=acceptedSqueezeKnot;
         frameForceAudit={};
         phase11audit::TeacherFrameForce acceptedAudit;
         inputDualLoad=committedDualLoad;
@@ -563,8 +597,95 @@ public:
             }
             std::array<V,2> nextTip;double nextAngle[2],nextRoll[2];for(int k=0;k<2;k++){nextTip[k]=nextTools[k].tip;nextAngle[k]=nextTools[k].angle;nextRoll[k]=nextTools[k].roll;}
             bool accepted=false,finite=true;double oldTime=root->getTime();int worstTet=-1;
-            const int baseParts=std::max(config.hybridSettings.minimumSubsteps,config.phase6RegulatedGrip?preferredSubsteps:1);
+            int baseParts=std::max(config.hybridSettings.minimumSubsteps,config.phase6RegulatedGrip?preferredSubsteps:1);
+            const bool fullyOpen=allowOpenContactContinuation && config.hybridSettings.hybrid && !inputDualLoad &&
+                nextTools[0].closed<.5 && nextTools[1].closed<.5 &&
+                oldAngle[0]>=40.-1e-12 && oldAngle[1]>=40.-1e-12 && nextAngle[0]>=40.-1e-12 && nextAngle[1]>=40.-1e-12;
+            bool openContinuation=false;
+            bool lowEnergyOpenContact=false, gentleApproach=false;
+            bool stationaryAtContactResolution=false;
+            if(fullyOpen){
+                double tissueTravel=0.;
+                for(const auto& v:prevV)tissueTravel=std::max(tissueTravel,length(v)*Dt);
+                openContinuation=oldTools[0].contactCount>0 || oldTools[1].contactCount>0 || tissueTravel>.4*config.thickness;
+                if(oldTools[0].force<.008 && oldTools[1].force<.008 &&
+                    tissueTravel<=.4*config.thickness && contactFraction[0]==1. && contactFraction[1]==1.){
+                    std::vector<unsigned char> masks(prevX.size());
+                    for(int hand=0;hand<2 && !gentleApproach;++hand)
+                    for(int jaw=0;jaw<2 && !gentleApproach;++jaw){
+                        JawPose from,to;
+                        const auto before=jawPoints(oldTip[hand],oldTools[hand].pivot,oldRoll[hand],oldAngle[hand],jaw,from);
+                        const auto after=jawPoints(nextTip[hand],nextTools[hand].pivot,nextRoll[hand],nextAngle[hand],jaw,to);
+                        double travel=0.;
+                        for(size_t i=0;i<before.size();++i)travel=std::max(travel,length(after[i]-before[i]));
+                        // Expanded boxes only allocate time resolution. They never
+                        // create contact, forces, changes of tool motion or new rows.
+                        const double reach=phase10contact::Settings{}.activationDistance+travel+tissueTravel;
+                        for(size_t i=0;i<prevX.size();++i){
+                            const V offset=prevX[i]-from.center;
+                            const double x=dot3(offset,from.axis), y=dot3(offset,from.side), z=dot3(offset,from.normal);
+                            const double lx=.5*JawL+reach, ly=.5*JawW+reach, lz=.5*JawT+reach;
+                            masks[i]=(x < -lx) | ((x>lx)<<1) | ((y < -ly)<<2) |
+                                     ((y>ly)<<3) | ((z < -lz)<<4) | ((z>lz)<<5);
+                        }
+                        for(const auto& face:triangles){
+                            if((masks[face[0]] & masks[face[1]] & masks[face[2]])==0){
+                                gentleApproach=true;
+                                break;
+                            }
+                        }
+                    }
+                    if(gentleApproach)baseParts=std::max(baseParts,2);
+                }
+                if(openContinuation){
+                    double boundaryTravel=0.;
+                    for(int hand=0;hand<2;hand++)for(int jaw=0;jaw<2;jaw++){
+                        JawPose unused;
+                        const auto from=jawPoints(oldTip[hand],oldTools[hand].pivot,oldRoll[hand],oldAngle[hand],jaw,unused);
+                        const auto to=jawPoints(nextTip[hand],nextTools[hand].pivot,nextRoll[hand],nextAngle[hand],jaw,unused);
+                        for(std::size_t i=0;i<from.size();i++)boundaryTravel=std::max(boundaryTravel,length(to[i]-from[i]));
+                    }
+                    stationaryAtContactResolution=boundaryTravel<=phase11::SolverSettings::singleContactTolerance;
+                    // Once a previously loaded grasper has opened, small reaction can
+                    // persist while the tissue recoils. A contact row alone does not
+                    // distinguish this state from sustained indentation of the wall.
+                    constexpr double minimumOpenAdmissionOnsetN=.008;
+                    lowEnergyOpenContact=oldTools[0].force<minimumOpenAdmissionOnsetN &&
+                        oldTools[1].force<minimumOpenAdmissionOnsetN &&
+                        contactFraction[0]==1. && contactFraction[1]==1. &&
+                        tissueTravel+boundaryTravel<=.5*config.thickness;
+                    int estimated=1;
+                    while(estimated<8 && (tissueTravel+boundaryTravel)>estimated*.5*config.thickness)estimated*=2;
+                    baseParts=std::max(baseParts,estimated);
+                }
+            }
             auto requestedTools=nextTools;
+            bool openingLoadedTool=false,anyClosingCommand=false;
+            for(int k=0;k<2;++k){
+                anyClosingCommand|=nextTools[k].closed>=.5;
+                openingLoadedTool|=nextTools[k].closed<.5 && nextAngle[k]>oldAngle[k]+1e-8 &&
+                    (oldTools[k].contactCount>0 || oldTools[k].latched || releaseRecoilArmed);
+            }
+            const bool releaseResolution=config.hybridSettings.hybrid && !inputDualLoad && !anyClosingCommand &&
+                (openingLoadedTool || (releaseRecoilArmed && fullyOpen && (!openContinuation || lowEnergyOpenContact)));
+            int closingTool=-1;double plannedSqueezeKnot=.5;
+            bool closingJaw=false;
+            for(int k=0;k<2;++k)
+                closingJaw|=nextTools[k].closed>=.5 && nextAngle[k]<oldAngle[k]-1e-8;
+            for(int k=0;k<2;++k)
+                if(nextTools[k].closed>=.5 && nextTools[1-k].closed<.5 && nextAngle[k]<oldAngle[k]-1e-8)
+                    closingTool=k;
+            if(closingTool>=0 && acceptedSqueezeKnot[closingTool]>0.)
+                plannedSqueezeKnot=acceptedSqueezeKnot[closingTool];
+            // Both live inputs and recorded commands update tools[].closed before step().
+            // The last committed command and the last actual unilateral load determine the edge.
+            const bool firstSupportedClose=closingTool>=0 && !acceptedClosedCommand[closingTool] &&
+                oldTools[closingTool].contactForceSampleValid &&
+                std::isfinite(oldTools[closingTool].innerNormalForce[0]) &&
+                std::isfinite(oldTools[closingTool].innerNormalForce[1]) &&
+                ((oldTools[closingTool].innerNormalForce[0]>0.) != (oldTools[closingTool].innerNormalForce[1]>0.));
+            if(releaseResolution)baseParts=std::max(baseParts,4);
+            else if(config.hybridSettings.hybrid && closingJaw)baseParts=std::max(baseParts,2);
             bool requestedMotion=false;for(int k=0;k<2;k++)requestedMotion|=length(nextTip[k]-oldTip[k])>1e-12||std::abs(nextAngle[k]-oldAngle[k])>1e-12||std::abs(std::remainder(nextRoll[k]-oldRoll[k],360.))>1e-12;
             stabilityRecovery=nullptr;json firstRejected=nullptr,finalRejected=nullptr;int trialCount=0,acceptedPolicy=0;double acceptedFraction=1;
             size_t compressedElements=0;
@@ -587,8 +708,11 @@ public:
             const bool unloadFirst=recoverable && hasContact && (oldVolume<.30 || oldArea<.22);
             const bool retryFromHeldState=recoverable && !lastStepAccepted;
             const bool activeToolInContact=oldTools[activeTool].contactCount>0;
-            const std::array<int,5> ordinaryOrder{0,1,2,3,4}, compressedOrder{4,0,1,2,3};
-            const auto& order=unloadFirst?compressedOrder:ordinaryOrder;
+            const std::array<int,5> ordinaryOrder{0,1,2,3,4}, compressedOrder{4,0,1,2,3}, stationaryOrder{0,4,1,2,3};
+            // Reattempt the requested motion first. With a tip movement smaller
+            // than the contact resolution its fractional variants are almost
+            // identical. Prefer a validated separating step before those retries.
+            const auto& order=unloadFirst?compressedOrder:(stationaryAtContactResolution?stationaryOrder:ordinaryOrder);
             for(int attempt=0;attempt<(recoverable?5:1)&&!accepted;++attempt){
               const int policy=order[attempt];
               if(policy==0 && trialCount>0){
@@ -648,7 +772,7 @@ public:
                 // Bound per-update retry work. Give the operator a chance to
                 // reverse, instead of exhausting five subdivision ladders on
                 // the same unachievable input before servicing the socket.
-                const int maximumParts=(policy==4||(policy==0&&(retryFromHeldState||baseParts>=8)))?16:(policy==0?4:1);
+                const int maximumParts=(policy==4||(policy==0&&(retryFromHeldState||baseParts>=8||openContinuation)))?16:(policy==0?4:1);
                 if(recoverable && parts>initialParts && parts>maximumParts && !refineNumericalContact)break;
                 if(parts>initialParts){
                     adaptiveRetries++;
@@ -668,13 +792,71 @@ public:
                 if(xpbdSolver){xpbdSolver->beginAdvanceAudit();xpbdSolver->beginTractionAttempt();}
                 phase11audit::TeacherFrameForce trialAudit;
                 trialAudit.start=time;trialAudit.trial=trialCount;trialAudit.policy=policy;trialAudit.requestedParts=parts;
+                // Place the shorter interval next to the evolving contact. A
+                // new one is approached from outside; a previously loaded one
+                // can change immediately when its boundary starts to move.
+                const bool graded=config.hybridSettings.hybrid && policy==0 && parts==2 &&
+                    !inputDualLoad && !releaseResolution && (gentleApproach || closingJaw) &&
+                    !(requestedTools[0].closed>=.5 && requestedTools[1].closed>=.5);
+                double firstKnot=.5;
+                if(graded && closingTool>=0 && acceptedSqueezeKnot[closingTool]>0.){
+                    firstKnot=acceptedSqueezeKnot[closingTool];
+                }else if(graded && closingTool>=0){
+                    int pressureSides=0;
+                    for(int k=0;k<2;++k){
+                        if(closingJaw && !(nextAngle[k]<oldAngle[k]-1e-8))continue;
+                        for(int face=0;face<2;++face)
+                            if(oldTools[k].innerNormalForce[face]>0.)++pressureSides;
+                    }
+                    if(pressureSides==1){
+                        double wallTravel=0.;
+                        for(const auto& v:prevV)wallTravel=std::max(wallTravel,Dt*length(v));
+                        const auto contact=phase10contact::Settings{};
+                        const double ratio=std::clamp(1.5*wallTravel/(contact.activationDistance-contact.contactOffset),1./32.,.5);
+                        constexpr std::array<int,11> shortLevels{1,2,3,4,5,6,7,8,10,12,16};
+                        double shortTime=shortLevels.front()/32.;
+                        for(int level:shortLevels){
+                            const double fraction=level/32.;
+                            if(std::abs(fraction-ratio)<std::abs(shortTime-ratio))shortTime=fraction;
+                        }
+                        firstKnot=1.-shortTime;
+                    }
+                }
+                // A resolved travel clock may replace this parent plan only on an accepted
+                // first interval pair when the variant has requested persistence.
+                if(graded && closingTool>=0)plannedSqueezeKnot=firstKnot;
+                const bool captureFirst=graded && firstSupportedClose;
+                phase11travel::Estimate travel;
+                int loadedFace=-1;
+                if(captureFirst){
+                    const auto& oldTool=oldTools[closingTool];
+                    loadedFace=oldTool.innerNormalForce[0]>0.?0:1;
+                    JawPose endpoint;
+                    jawPoints(nextTip[closingTool],oldTool.pivot,nextRoll[closingTool],nextAngle[closingTool],loadedFace,endpoint);
+                    const auto& actual=oldTool.poses[loadedFace];
+                    travel=phase11travel::estimate(oldTool.innerDiagnostics[loadedFace],prevV,Dt,[&](const auto& row){
+                        return std::make_pair(phase10contact::world(actual,row.boxLocal),phase10contact::world(endpoint,row.boxLocal));
+                    });
+                }
+                const double physicalFirstKnot=travel.resolved()?1.-travel.shortTicks/32.:firstKnot;
                 for(int sub=1;sub<=parts;sub++){
-                    for(int k=0;k<2;k++){tools[k].tip=oldTip[k]+(nextTip[k]-oldTip[k])*(double(sub)/parts);tools[k].angle=oldAngle[k]+(nextAngle[k]-oldAngle[k])*(double(sub)/parts);tools[k].roll=oldRoll[k]+std::remainder(nextRoll[k]-oldRoll[k],360.)*(double(sub)/parts);}
+                    const double knot=graded && sub==1?physicalFirstKnot:double(sub)/parts;
+                    if(graded){integrationStep=Dt*(sub==1?physicalFirstKnot:1.-physicalFirstKnot);root->setDt(integrationStep);}
+                    for(int k=0;k<2;k++){tools[k].tip=oldTip[k]+(nextTip[k]-oldTip[k])*knot;tools[k].angle=oldAngle[k]+(nextAngle[k]-oldAngle[k])*knot;tools[k].roll=oldRoll[k]+std::remainder(nextRoll[k]-oldRoll[k],360.)*knot;}
                     if(anatomyIntersection){double speed=0;for(const auto&v:dofs->v.getValue())speed=std::max(speed,length(v));anatomyIntersection->setLiverEnvelope(speed,integrationStep);}
                     const auto substepStart=dofs->x.getValue();
                     if(config.xpbd){
                         const phase10contact::JawFrames previous{tools[0].poses,tools[1].poses};
-                        updateJaws();xpbdSolver->step(*dofs,tools,previous,integrationStep,config.friction,*liverMotionGuard,inputDualLoad);
+                        updateJaws();xpbdSolver->step(*dofs,tools,previous,integrationStep,config.friction,*liverMotionGuard,inputDualLoad,releaseResolution,closingJaw,gentleApproach);
+                        if(profileSubstepAttempts){
+                            const auto& s=*xpbdSolver;
+                            profiledSubsteps.push_back({{"trial",trialCount},{"policy",policy},{"parts",parts},{"substep",sub},
+                                {"capture_first_close",captureFirst && travel.resolved()},{"capture_travel_eligible",captureFirst},{"physical_step_s",integrationStep},
+                                {"predict_ms",s.predictMs},{"detection_ms",s.contactsMs},{"predictor_material_ms",s.materialMs},
+                                {"predictor_contact_ms",s.dualMs},{"hybrid_correction_ms",s.correctionMs},{"newton_ms",s.newtonMs()},
+                                {"newton_calls",s.newtonCalls()},{"sweeps",s.sweepsUsed},{"backtracks",s.lineSearchBacktracks},
+                                {"position_residual_m",s.balanceAfterM},{"contact_residual_m",s.residual}});
+                        }
                         root->setTime(root->getTime()+integrationStep);commitJaws();
                     }else{
                         updateJaws();sofa::simulation::node::animate(root.get(),integrationStep);commitJaws();contacts();
@@ -716,6 +898,10 @@ public:
                     if(phase11audit::recordingEnabled && config.phase9Outputs())trialAudit.append(sub,integrationStep,tools,config.xpbd);
                 }
                 if(accepted){
+                    if(captureFirst){
+                        if(TissueConfig::retainTravelClock && travel.resolved())plannedSqueezeKnot=physicalFirstKnot;
+                        proposedCapture={closingTool,physicalFirstKnot,plannedSqueezeKnot,loadedFace,travel};
+                    }
                     if(phase11audit::recordingEnabled && config.phase9Outputs()){trialAudit.committed=true;acceptedAudit=std::move(trialAudit);}
                     acceptedPolicy=policy;break;
                 }
@@ -759,6 +945,17 @@ public:
                 else if(acceptedPolicy>0||lastSubsteps>baseParts){preferredSubsteps=lastSubsteps;substepRecoveryFrames=8;}
                 else if(substepRecoveryFrames>0)--substepRecoveryFrames;
                 else if(preferredSubsteps>1){preferredSubsteps/=2;substepRecoveryFrames=8;}
+            }
+            if(accepted && config.hybridSettings.hybrid){
+                for(int k=0;k<2;++k){
+                    if(k==closingTool && tools[k].closed>=.5 && tools[1-k].closed<.5 &&
+                       tools[k].angle<oldAngle[k]-1e-8)nextSqueezeKnots[k]=plannedSqueezeKnot;
+                    else nextSqueezeKnots[k]=0.;
+                }
+                if(anyClosingCommand)releaseRecoilArmed=false;
+                else if(openingLoadedTool)releaseRecoilArmed=true;
+                else if(fullyOpen && !openContinuation && maxAcceptedSubstepTravel<phase11::SolverSettings::singlePositionTolerance)
+                    releaseRecoilArmed=false;
             }
             lastStepAccepted=accepted;rejectedStepQuality=nullptr;const auto&x=dofs->x.getValue();
             if(!accepted){
@@ -816,6 +1013,9 @@ public:
         }
         maxDisp=0;const auto&x=dofs->x.getValue();for(size_t i=0;i<x.size();i++){double d=length(x[i]-rest[i]);if(!std::isfinite(d)||d>.20){healthy=false;stopInput("Solver safety stop - reset");break;}maxDisp=std::max(maxDisp,d);}
         if(xpbdSolver && config.hybridSettings.hybrid && healthy && lastStepAccepted && time>previousTime){
+            acceptedSqueezeKnot=nextSqueezeKnots;
+            for(int k=0;k<2;++k)acceptedClosedCommand[k]=tools[k].closed>=.5;
+            captureFirstFrame=proposedCapture;
             xpbdSolver->commitTractionAttempt();
             committedDualLoad=std::all_of(tools.begin(),tools.end(),[](const auto& tool){
                 return tool.contactForceSampleValid && std::isfinite(tool.innerNormalForce[0])
@@ -851,7 +1051,7 @@ public:
                 result["inner_friction_max_utilization"].push_back(t.innerConstraintNormalForce[j]>0?json(t.innerFrictionMax[j]):json(nullptr));result["inner_friction_weighted_utilization"].push_back(t.innerConstraintNormalForce[j]>0?json(t.innerConstraintTangentForce[j]/(config.friction*t.innerConstraintNormalForce[j])):json(nullptr));
                 result["inner_pressure_center_m"].push_back(t.innerNormalForce[j]>0?jvec(t.innerPressureCenter[j]):json(nullptr));result["inner_pressure_axis_position_m"].push_back(t.innerNormalForce[j]>0?json(dot3(t.innerPressureCenter[j]-t.poses[j].center,t.poses[j].axis)):json(nullptr));
             }
-            if(config.phase6ContactDiagnostics){result["inner_constraint_diagnostics"]=json::array();for(int j=0;j<2;j++){json contacts=json::array();for(const auto&c:t.innerDiagnostics[j])contacts.push_back({{"constraint_normal_row",c.row},{"point_m",jvec(c.point)},{"jaw_jacobian_normal",jvec(c.normal)},{"normal_impulse_n_s",c.normalImpulse},{"tangent_impulses_n_s",{c.tangent1,c.tangent2}},{"integration_step_s",c.dt}});result["inner_constraint_diagnostics"].push_back(contacts);}}
+            if(config.phase6ContactDiagnostics){result["inner_constraint_diagnostics"]=json::array();for(int j=0;j<2;j++){json contacts=json::array();for(const auto&c:t.innerDiagnostics[j])contacts.push_back({{"constraint_normal_row",c.row},{"material_nodes",c.nodes},{"material_barycentric",jvec(c.bary)},{"jaw_box_local_m",jvec(c.boxLocal)},{"point_m",jvec(c.point)},{"jaw_jacobian_normal",jvec(c.normal)},{"normal_impulse_n_s",c.normalImpulse},{"tangent_impulses_n_s",{c.tangent1,c.tangent2}},{"integration_step_s",c.dt}});result["inner_constraint_diagnostics"].push_back(contacts);}}
         }return result;
     }
     json hello(){json j={{"type","hello"},{"protocol",3},{"units","m"},{"vertices",vertices()},{"triangles",triangles},{"topology_revision",revision},{"solver","SOFA TetrahedronFEM + friction contact; full-thickness mesh-edge fan splitting"},{"dt",Dt},{"material_validated",false},{"thickness_m",Thickness},{"mesh_spacing_m",.005},{"total_mass_kg",TotalMass},{"tool_count",2},{"pivot_m",jvec(tools[0].pivot)}};if(config.phase6Assembly)j["execution_diagnostics"]=executionDiagnostics;return j;}

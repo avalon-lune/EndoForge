@@ -1,8 +1,6 @@
 # Building EndoForge
 
-## Phase 11 Game04
-
-Build the [HYBRID native target](../Phase11/Solver/Physics) and the [FEM/XPBD control target](../Phase11/Controls/Physics) as separate CMake projects. The [Game04 UE project](../Phase11/UE/Prototype/LapTrainer/LapTrainer.uproject) uses UE 5.7.4 and shares the original anatomy in `Assets/Phase9`. Follow the [Windows dependency and build commands](../Phase11/README.md). The [source and build identities](verification/phase11/identity.json) tie the published inputs to the historical tested binaries.
+Build the Phase 11 hybrid and the FEM/XPBD control executable as separate native CMake projects. The editable Unreal Engine 5.7.4 game consumes either executable through the same bridge. The build guide gives the pinned dependencies, exact commands, component checks and package identity requirements. [Build and operate Phase 11](../Phase11/README.md) · [Unreal project](../Phase11/UE/Prototype/LapTrainer/LapTrainer.uproject) · [Source digests](verification/phase11/identity.json)
 
 <details>
 <summary>Historical build instructions for Phases 2–9</summary>
