@@ -1,51 +1,108 @@
-# EndoForge Phase 11
+[![EndoForge — Laparoscopic simulation of the outer colon. A grasper lifts an interloop fold in the V7.0 model at frame 180. Play the 47-second film.](colon/figures/endoforge.jpg)](colon/films/model-film.mp4)
 
-A two-instrument laparoscopic trainer built around an original gallbladder model. Move a grasper in Unreal Engine and a native C++ solver computes how the wall stretches against the liver bed, how it recoils on release, and how much force each jaw transmits.
+**[Watch the film](colon/films/model-film.mp4)** · **[Quick start](colon/README.md)** · [Model anatomy](colon/notes/mechanics.md) · [Source guide](colon/notes/implementation.md) · [Results](colon/notes/experiments.md) · [Development history](colon/notes/history.md)
 
-[**Technical guide**](docs/PHASE11.md) · [Run and build](Phase11/README.md) · [UE capture gallery](docs/images/phase11/README.md) · [Measurement data](docs/verification/phase11/README.md)
+# How much of the bowel moves when a grasper lifts a fold?
 
-[![Two instruments grasp opposite ends of the gallbladder in the Phase 11 Unreal viewport](docs/images/phase11/dual-pull.png)](docs/images/phase11/dual-pull.png)
+**EndoForge** is a soft-tissue simulation platform for studying laparoscopic manipulation of the outer colon. It models the bowel wall, supporting loops and the thin fold held between the jaws. Researchers can follow the same material points through compression, sliding, traction and release.
 
-*Opposed traction in the actual Unreal viewport. At this captured state both graspers are carrying the wall. In the separately timed exercise, their tips moved 3.19 mm farther apart. Maintained by [Avalon](https://github.com/avalon-lune).*
+In a matched pull, the grasped region moved almost the same distance in two model versions. The tissue underneath moved **28.1% less** in the newer model. That distinction is central to the design. A strong local pull need not move the whole scene with it.
 
-## From a contact test to two-handed traction
+## How the bowel is supported
 
-![Technical roadmap from specimen contact and replay to the gallbladder and hybrid solver](docs/images/phase11/roadmap.svg)
+![Three gray anatomical studies showing the isolated colon, neighboring bowel loops and the posterior support bed.](colon/figures/anatomy.jpg)
 
-Phase 10 supplied the FEM and XPBD controls. Phase 11 adds a third mode on the same geometry. XPBD predicts a contacting configuration. A corotated FEM calculation measures the remaining material imbalance, proposes a displacement and checks contact again. During the first loaded closing motion, the solver uses the relative travel of tissue and jaw to divide the frame into two physical substeps. [How the hybrid works](docs/PHASE11.md#one-hybrid-substep) · [Phase history](docs/MILESTONES.md)
+The scene starts with the bowel supported in a supine reference pose. The solver estimates the pressure and internal stress needed to hold that pose under gravity. Neighboring surfaces can bear weight, slide and separate. A compliant bed represents deeper support beyond the visible anatomy.
 
-## Grasp, open, withdraw
+The V7.0 model contains **37 tissue components** and **2.37 million surface triangles**. A reduced model with 165 generalized coordinates carries large-scale motion. Local tetrahedral and shell calculations resolve the details around the jaws.
 
-| Single-tool traction | Both jaws open | Instruments withdrawn |
-|:---:|:---:|:---:|
-| [![Left grasper drawing the fundus down](docs/images/phase11/single-pull.png)](docs/images/phase11/single-pull.png) | [![The two instruments opened after opposed traction](docs/images/phase11/dual-open.png)](docs/images/phase11/dual-open.png) | [![The tissue clear of both tools after withdrawal](docs/images/phase11/dual-withdrawn.png)](docs/images/phase11/dual-withdrawn.png) |
+### A thin fold with a free edge
 
-Each image has a matching native state. In the two short timed windows, the single tool withdrew **25.43 mm**. The two tools withdrew **25.31 mm** and **25.42 mm**. All three withdrawals ended with zero contact and zero resultant force. The longest display interval during active operation was **36.59 ms** with one tool and **49.93 ms** with two. [Window data and timing definitions](docs/verification/phase11/README.md#real-window-measurements)
+![Two faces of the synthetic interloop fold and its measured model thickness, from 0.06 to 1.35 mm.](colon/figures/fold.jpg)
 
-## FEM, XPBD and the Phase 11 hybrid
+The two faces share a midsurface. Their normal separation sets local thickness. The attached root transmits load into the host wall, while the free edge bends and twists. Two families of fibers resist stretching only when taut.
 
-On the same prescribed tool motions, HYBRID had the smallest loaded whole-wall and instrument-force errors of the three operating modes. Single-tool XPBD was the fastest. Under two-tool loading HYBRID had the lowest observed native P95. The control and hybrid timing batches were recorded separately. [Measurement definitions and conditions](docs/verification/phase11/README.md)
+[Explore the fold, attachments and gravity model →](colon/notes/mechanics.md)
 
-| Operating mode | Single-tool time (ms) | Single-tool shape (µm) | Two-tool time (ms) | Two-tool shape (µm) | Two-tool force, left / right (mN) |
-|---|---:|---:|---:|---:|---:|
-| FEM | 20.39 | 143.61 | 22.71 | 192.92 | 1.888 / 7.079 |
-| XPBD | **4.12** | 12.29 | 14.33 | 85.81 | 0.837 / 1.567 |
-| **HYBRID** | 8.80 | **9.44** | **10.15** | **14.74** | **0.278 / 0.471** |
+## Inside a grasp
 
-Time is the median of three per-run loaded-step P95s. Shape is RMS position error over 724 nodes against the h1 numerical reference. Force is 3D vector RMS against the same reference. The figure below uses a finer reference (h4) and gives equal weight to the grasp region, free surface and liver bed.
+![Instrument-following sections through the grasp, traction and release of a fold. Orange marks the fold. The scale bar is 2 mm.](colon/figures/contact.jpg)
 
-![FEM, XPBD and HYBRID regional shape errors during traction and after opening on the same gallbladder](docs/images/phase11/shape-comparison.png)
+The section follows the grasper during the V7.2 fold study. Times refer to the original simulation, before editing. At 28.33 seconds, the two jaws carry **0.220 N** and **0.386 N** of normal load. By 33.40 seconds both are unloaded. Each value includes contact anywhere on that jaw, including areas outside the section.
 
-**Engineering status.** The demonstration exercised grasp, traction, opening and retreat. On a more difficult single-tool trajectory, h1 whole-wall error was **13.98 µm** for HYBRID and **12.34 µm** for XPBD. The two-tool teacher-path timing was **10.15 ms** against a 10 ms budget. The original numerical targets and three final UE runs each for single- and two-tool operation remain outstanding. [Technical comparison](docs/PHASE11.md#what-the-comparison-shows) · [Engineering status](docs/STATUS.md)
+The instrument and bulk tissue advance at **480 Hz**. A **60 Hz** shell model resolves bending, compression and relaxation. It transfers local reactions to the host wall after removing the net force and moment already carried by the bulk motion.
 
-## Run or inspect the project
+[Inspect all four sections and the contact equations →](colon/notes/mechanics.md)
 
-With the matching Win64 demonstration package, open `StartTrainer.cmd` and choose **H** for the hybrid, **F** for FEM or **X** for XPBD. **F10** returns to the launcher. This repository distributes the source, editable anatomy, measurements and images. The compiled Win64 package is distributed separately.
+## How the tissue recovers
 
-| Area | Entry point |
-|---|---|
-| Original anatomy | [Blender model, physics mesh and scene assets](Assets/Phase9) |
-| Native physics | [Phase 11 hybrid and reference](Phase11/Solver) · [FEM and XPBD controls](Phase11/Controls) |
-| Interaction and rendering | [Unreal project](Phase11/UE/Prototype/LapTrainer) · [Launcher](Phase11/Runtime) |
-| Reproduction | [Build instructions](Phase11/README.md) · [Build and asset identities](docs/verification/phase11/identity.json) |
-| Project history | [Milestones 1–11](docs/MILESTONES.md) · [Development roadmap](docs/ROADMAP.md) |
+![Center indentation after the grasper unloads. The V5.1 depression deepens at frame 95, while the V6.0 and V7.0 depressions become shallower.](colon/figures/indentation.png)
+
+**Jaw force and tissue recovery have different time scales.** A Maxwell attachment model controls delayed load transfer. Two Kelvin branches track faster and slower recovery in the wall. Local thickness changes how deeply the surface indents under pressure.
+
+At frame 94 the jaw load reaches zero. In the next frame the depression deepens by 0.790 mm in V5.1, but becomes 0.163 mm shallower in V6.0 and 0.254 mm shallower in V7.0.
+
+[![Synchronized V5.1 and V7.0 motion. The lower tissue moves less while the grasped region travels a similar distance. Open the full comparison.](colon/figures/matched.webp)](colon/films/matched-traction.mp4)
+
+**[Play the synchronized comparison](colon/films/matched-traction.mp4)** · [Still at frame 172](colon/figures/transfer.jpg) · [Read the measurements](colon/notes/experiments.md)
+
+| Matched motion study | V5.1 | V6.0 | V7.0 |
+|---|---:|---:|---:|
+| Grasped fold region, mean RMS displacement | 15.99 mm | 15.92 mm | 15.82 mm |
+| Lower tissue, mean RMS displacement | 11.75 mm | 10.89 mm | **8.45 mm** |
+| Whole fold, time to 10% residual shape change | 0.80 s | 0.93 s | **1.07 s** |
+
+The first two rows average frames 172–180 against frame 154. For recovery, we remove translation and rotation and count from frame 184 to the first frame where the remaining RMS shape change falls to 10% or less of its frame 184 value.
+
+## Two directions of traction
+
+![Two pulls on the colon wall. Local displacement increases by 44.56 percent and 45.96 percent under the revised paths.](colon/figures/traction.jpg)
+
+A separate wall experiment tests how the model handles larger movements. V7.2.1 changes grasper travel and orientation while keeping the material law, camera and timing fixed. The local 90th-percentile displacement rises by **44.56%** and **45.96%**. The connected area above the deformation threshold grows by **91.22%** and **45.92%**. Percentages use unrounded medians over five frames.
+
+[Compare both trajectories and inspect threshold sensitivity →](colon/notes/experiments.md)
+
+## Light on a moving surface
+
+![A matched clay and shaded view with color, normal and film maps from the surface material.](colon/figures/optics.jpg)
+
+A thin surface film follows the moving tissue. Changes in local area, curvature and pressure redistribute the film and alter reflections. The shading model leaves surface positions unchanged, so the silhouette can be checked independently in the clay view.
+
+## Run a numerical experiment
+
+From the repository root, use Python 3.10 or newer in a virtual environment. The first two experiments use a generated specimen and run on the CPU.
+
+```sh
+python -m pip install -r colon/requirements.txt
+python -m colon.examples.indentation
+python -m colon.examples.fold --output fold.gltf
+python -m colon.validation.evidence
+```
+
+In the [indentation experiment](colon/examples/indentation.py), the probe holds its position while the reaction falls from **0.0812 N to 0.0645 N**. At 0.75 s the load is zero, yet a depression remains. In the [fold experiment](colon/examples/fold.py), inspect the two surfaces of a lifted shell in a glTF viewer. The last command recomputes the headline comparisons from the published measurements.
+
+[Installation and tests](colon/README.md) · [Independent C++20 check](colon/native/README.md) · [Measure a new surface](colon/validation/README.md)
+
+## Inside the implementation
+
+The full scene uses the tools below. This repository provides independent numerical studies of selected mechanisms and an export interface. The films show the complete research scene.
+
+| Component | Implementation | Research use |
+|---|---|---|
+| Geometry | Blender and procedural surface construction | Inspect attachments and thickness variation |
+| Mechanics | C++ and Eigen, Python and NumPy | Trace contact loads and local deformation |
+| Visibility | NVIDIA Warp and CUDA | Inspect exposure and occlusion from multiple views |
+| Rendering | Unreal Engine 5.7.4 and DXR path tracing | Evaluate folds, silhouettes and moving highlights |
+| Verification | Embree and independent numerical tests | Check intersections and sensitivity to time step and mesh size |
+
+[Follow the source from jaw motion to surface response](colon/notes/implementation.md) · [Compare six model revisions](colon/notes/history.md)
+
+**Reuse.** The newly written numerical source files marked with an Apache-2.0 identifier are available under the [Apache License 2.0](colon/Apache-2.0.txt). Text, figures, measurements, films and pre-existing components retain their respective rights.
+
+[Rights and dependencies](colon/THIRD_PARTY.md) · [Contribute](colon/CONTRIBUTING.md) · [Cite EndoForge](CITATION.cff)
+
+**Research scope.** The anatomy is synthetic. The fold is modeled as a peritoneum-like reflection between bowel loops. The reported measurements characterize particular simulations. They do not establish patient-specific anatomy, clinical force accuracy or suitability for surgical guidance.
+
+---
+
+Maintained by [Avalon](https://github.com/avalon-lune) · [Issues](https://github.com/avalon-lune/EndoForge/issues) · [Earlier work · Gallbladder simulation](https://github.com/avalon-lune/EndoForge/blob/e2108f0bc7f4aa88df417770428cc62bf32026d4/README.md)
