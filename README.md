@@ -1,108 +1,90 @@
-[![EndoForge — Laparoscopic simulation of the outer colon. A grasper lifts an interloop fold in the V7.0 model at frame 180. Play the 47-second film.](colon/figures/endoforge.jpg)](colon/films/README.md)
+[![EndoForge — Laparoscopic simulation of soft tissue. A grasper lifts a thin fold between bowel loops. Open the 47-second research film.](colon/figures/endoforge.jpg)](colon/films/README.md)
 
-**[Watch the film](colon/films/README.md)** · **[Quick start](colon/README.md)** · [Model anatomy](colon/notes/mechanics.md) · [Source guide](colon/notes/implementation.md) · [Results](colon/notes/experiments.md) · [Development history](colon/notes/history.md)
+**[Watch the film](colon/films/README.md)** · **[Run the experiments](colon/README.md)** · [Explore the architecture](colon/notes/architecture.md) · [Bring your own mesh](colon/notes/porting.md)
 
-# How much of the bowel moves when a grasper lifts a fold?
+# EndoForge · Laparoscopic soft-tissue simulation
 
-**EndoForge** is a soft-tissue simulation platform for studying laparoscopic manipulation of the outer colon. It models the bowel wall, supporting loops and the thin fold held between the jaws. Researchers can follow the same material points through compression, sliding, traction and release.
+EndoForge is a medical simulation platform for research on soft tissue. It connects instrument contact, tissue mechanics and surface rendering. Its **exterior colon model** shows how a grasper presses the bowel wall, lifts a fold between loops and releases it.
 
-In a matched pull, the grasped region moved almost the same distance in two model versions. The tissue underneath moved **28.1% less** in the newer model. That distinction is central to the design. A strong local pull need not move the whole scene with it.
+A moving bowel loop can make a local indentation hard to see. By tracking the same tissue points over time, researchers can account for motion of the surrounding wall, measure how far deformation spreads from the jaws and follow recovery after release.
 
-## How the bowel is supported
+**The film** shows the full research scene. **The public code** provides independent CPU experiments, mesh analysis tools and a glTF exporter. The anatomical assets and native simulator used for the film are separate.
 
-![Three gray anatomical studies showing the isolated colon, neighboring bowel loops and the posterior support bed.](colon/figures/anatomy.jpg)
+## How the platform works
 
-The scene starts with the bowel supported in a supine reference pose. The solver estimates the pressure and internal stress needed to hold that pose under gravity. Neighboring surfaces can bear weight, slide and separate. A compliant bed represents deeper support beyond the visible anatomy.
+![Supported anatomy and instrument motion drive bulk contact. The fold and wall respond locally. Surface geometry and loads feed motion analysis and rendering.](colon/figures/system.jpg)
 
-The V7.0 model contains **37 tissue components** and **2.37 million surface triangles**. A reduced model with 165 generalized coordinates carries large-scale motion. Local tetrahedral and shell calculations resolve the details around the jaws.
+The instrument and the bulk tissue advance at **480 Hz** in simulation time. A **60 Hz** shell resolves bending in the fold. At its root, the solver passes local reactions to the wall after removing the force and moment already carried by the bulk model.
 
-### A thin fold with a free edge
+The full scene uses C++ and Eigen for mechanics and Unreal Engine with DXR for rendering. At each step, researchers can measure deformation directly on the mesh and study how fluid redistribution changes reflections on that same geometry.
 
-![Two faces of the synthetic interloop fold and its measured model thickness, from 0.06 to 1.35 mm.](colon/figures/fold.jpg)
+[Architecture and technology stack](colon/notes/architecture.md) · [Equations and source files](colon/notes/implementation.md)
 
-The two faces share a midsurface. Their normal separation sets local thickness. The attached root transmits load into the host wall, while the free edge bends and twists. Two families of fibers resist stretching only when taut.
+## The exterior colon model
 
-[Explore the fold, attachments and gravity model →](colon/notes/mechanics.md)
+![Isolated colon, adjacent bowel loops and posterior support bed. The scene contains 37 tissue components and 2,373,498 surface triangles.](colon/figures/anatomy.jpg)
 
-## Inside a grasp
+The bowel starts in a supported supine pose. **1,422 pairs of support samples** can carry compression and unload as surfaces separate. An attached fold has its own load path. Its two faces determine local thickness, and fibers resist stretch as they become taut.
 
-![Instrument-following sections through the grasp, traction and release of a fold. Orange marks the fold. The scale bar is 2 mm.](colon/figures/contact.jpg)
+[![A six-second continuous shot of the grasper entering, lifting the fold and withdrawing.](colon/figures/motion.webp)](colon/films/README.md)
 
-The section follows the grasper during the V7.2 fold study. Times refer to the original simulation, before editing. At 28.33 seconds, the two jaws carry **0.220 N** and **0.386 N** of normal load. By 33.40 seconds both are unloaded. Each value includes contact anywhere on that jaw, including areas outside the section.
+*Follow the free edge as the jaws open. The tissue below can slide independently.* [Watch all four shots at original speed](colon/films/README.md)
 
-The instrument and bulk tissue advance at **480 Hz**. A **60 Hz** shell model resolves bending, compression and relaxation. It transfers local reactions to the host wall after removing the net force and moment already carried by the bulk motion.
+### Contact beneath the jaws
 
-[Inspect all four sections and the contact equations →](colon/notes/mechanics.md)
+![Three tool-fixed sections show grasp, traction and release. The fold is violet. The bar represents 2 mm.](colon/figures/contact.jpg)
 
-## How the tissue recovers
+At **28.33 s** the fold bends between the jaws. By **33.40 s** both jaws are unloaded. The clock follows the simulation. Each force sums contact over an entire jaw, including contact outside the section.
 
-![Center indentation after the grasper unloads. The V5.1 depression deepens at frame 95, while the V6.0 and V7.0 depressions become shallower.](colon/figures/indentation.png)
+[Inspect the fold, thickness map and contact sections](colon/notes/mechanics.md)
 
-**Jaw force and tissue recovery have different time scales.** A Maxwell attachment model controls delayed load transfer. Two Kelvin branches track faster and slower recovery in the wall. Local thickness changes how deeply the surface indents under pressure.
+### From geometry to appearance
 
-At frame 94 the jaw load reaches zero. In the next frame the depression deepens by 0.790 mm in V5.1, but becomes 0.163 mm shallower in V6.0 and 0.254 mm shallower in V7.0.
+![One instant in clay, tissue labels and the final rendered view.](colon/figures/layers.jpg)
 
-[![Synchronized V5.1 and V7.0 motion. The lower tissue moves less while the grasped region travels a similar distance. Open the full comparison.](colon/figures/matched.webp)](colon/films/comparison.md)
+The wet surface model redistributes fluid as the tissue changes shape. It adjusts the shading normals without moving the vertices. The geometry view lets a researcher inspect the crease under the instrument independently of its highlights.
 
-**[Play the synchronized comparison](colon/films/comparison.md)** · [Still at frame 172](colon/figures/transfer.jpg) · [Read the measurements](colon/notes/experiments.md)
+[Surface film](colon/optics/README.md) · [Rendering interface](colon/unreal/README.md)
 
-| Matched motion study | V5.1 | V6.0 | V7.0 |
-|---|---:|---:|---:|
-| Grasped fold region, mean RMS displacement | 15.99 mm | 15.92 mm | 15.82 mm |
-| Lower tissue, mean RMS displacement | 11.75 mm | 10.89 mm | **8.45 mm** |
-| Whole fold, time to 10% residual shape change | 0.80 s | 0.93 s | **1.07 s** |
+## Run two experiments on a CPU
 
-The first two rows average frames 172–180 against frame 154. For recovery, we remove translation and rotation and count from frame 184 to the first frame where the remaining RMS shape change falls to 10% or less of its frame 184 value.
-
-## Two directions of traction
-
-![Two pulls on the colon wall. Local displacement increases by 44.56 percent and 45.96 percent under the revised paths.](colon/figures/traction.jpg)
-
-A separate wall experiment tests how the model handles larger movements. V7.2.1 changes grasper travel and orientation while keeping the material law, camera and timing fixed. The local 90th-percentile displacement rises by **44.56%** and **45.96%**. The connected area above the deformation threshold grows by **91.22%** and **45.92%**. Percentages use unrounded medians over five frames.
-
-[Compare both trajectories and inspect threshold sensitivity →](colon/notes/experiments.md)
-
-## Light on a moving surface
-
-![A matched clay and shaded view with color, normal and film maps from the surface material.](colon/figures/optics.jpg)
-
-A thin surface film follows the moving tissue. Changes in local area, curvature and pressure redistribute the film and alter reflections. The shading model leaves surface positions unchanged, so the silhouette can be checked independently in the clay view.
-
-## Run a numerical experiment
-
-From the repository root, use Python 3.10 or newer in a virtual environment. The first two experiments use a generated specimen and run on the CPU.
+The examples use Python 3.10 or newer and NumPy. Run these commands in a virtual environment at the repository root. [Installation and tests](colon/README.md)
 
 ```sh
 python -m pip install -r colon/requirements.txt
-python -m colon.examples.indentation
+python -m colon.examples.indentation --csv probe.csv
 python -m colon.examples.fold --output fold.gltf
-python -m colon.validation.evidence
 ```
 
-In the [indentation experiment](colon/examples/indentation.py), the probe holds its position while the reaction falls from **0.0812 N to 0.0645 N**. At 0.75 s the load is zero, yet a depression remains. In the [fold experiment](colon/examples/fold.py), inspect the two surfaces of a lifted shell in a glTF viewer. The last command recomputes the headline comparisons from the published measurements.
+### Does the tissue recover as soon as the probe lifts?
 
-[Installation and tests](colon/README.md) · [Independent C++20 check](colon/native/README.md) · [Measure a new surface](colon/validation/README.md)
+![Probe reaction at three relative thicknesses. At reference thickness the force drops from 81.23 to 64.51 mN at 1 mm of prescribed probe travel.](colon/figures/probe.jpg)
 
-## Inside the implementation
+With probe travel held at **1 mm**, the reaction force falls from 81.23 to 64.51 mN. At **0.75 s** the load is zero and a **0.085 mm** depression remains. [Repeat the thickness sweep](colon/notes/lab.md)
 
-The full scene uses the tools below. This repository provides independent numerical studies of selected mechanisms and an export interface. The films show the complete research scene.
+### How does an attachment constrain a fold?
 
-| Component | Implementation | Research use |
+![Computed equilibrium of a generated sheet with a fixed root and three lifted vertices. The wireframe underneath is the rest shape.](colon/figures/specimen.jpg)
+
+The second experiment solves a static equilibrium on a tapered sheet. Open `fold.gltf` to inspect both faces, then change the attachment or fiber directions in the [shell model](colon/model/README.md).
+
+## Reuse the methods
+
+| Research question | Supply | Read out |
 |---|---|---|
-| Geometry | Blender and procedural surface construction | Inspect attachments and thickness variation |
-| Mechanics | C++ and Eigen, Python and NumPy | Trace contact loads and local deformation |
-| Visibility | NVIDIA Warp and CUDA | Inspect exposure and occlusion from multiple views |
-| Rendering | Unreal Engine 5.7.4 and DXR path tracing | Evaluate folds, silhouettes and moving highlights |
-| Verification | Embree and independent numerical tests | Check intersections and sensitivity to time step and mesh size |
+| [Where did a surface deform?](colon/notes/porting.md) | Corresponding meshes and a material site | Local displacement and connected area |
+| [How does a fold carry load?](colon/model/README.md) | Paired surfaces and prescribed constraints | Equilibrium shape and attachment reactions |
+| [How much does tissue slip at a jaw?](colon/interactions/README.md) | Contact IDs, normals, loads and relative motion | Tangential force and slip per contact |
+| [How does moisture affect reflection?](colon/optics/README.md) | Moving triangles and nodal loads | Film thickness and wet normals |
 
-[Follow the source from jaw motion to surface response](colon/notes/implementation.md) · [Compare six model revisions](colon/notes/history.md)
+In a [worked example with two independent sheets](colon/notes/porting.md), sliding one sheet **8 mm** leaves the measured deformation of the stationary sheet at zero. Lift the target sheet by **3 mm** and the method detects a **126.08 mm²** patch, whether or not the neighbor slides. You can apply the analysis to corresponding mesh states from another solver.
 
-**Reuse.** The newly written numerical source files marked with an Apache-2.0 identifier are available under the [Apache License 2.0](colon/Apache-2.0.txt). Text, figures, measurements, films and pre-existing components retain their respective rights.
-
-[Rights and dependencies](colon/THIRD_PARTY.md) · [Contribute](colon/CONTRIBUTING.md) · [Cite EndoForge](CITATION.cff)
-
-**Research scope.** The anatomy is synthetic. The fold is modeled as a peritoneum-like reflection between bowel loops. The reported measurements characterize particular simulations. They do not establish patient-specific anatomy, clinical force accuracy or suitability for surgical guidance.
+[Measurement protocol](colon/validation/README.md) · [Independent C++20 contact check](colon/native/README.md) · [Contribute](colon/CONTRIBUTING.md)
 
 ---
 
-Maintained by [Avalon](https://github.com/avalon-lune) · [Issues](https://github.com/avalon-lune/EndoForge/issues) · [Earlier work · Gallbladder simulation](https://github.com/avalon-lune/EndoForge/blob/e2108f0bc7f4aa88df417770428cc62bf32026d4/README.md)
+**Research scope.** The anatomy is synthetic. The fold represents a peritoneum-like structure between bowel loops. The measurements describe these simulations and do not establish clinical force accuracy or patient-specific behavior.
+
+**Rights.** The independently written numerical source files marked `Apache-2.0` use the [Apache License 2.0](colon/Apache-2.0.txt). Text, illustrations, films, measurements and pre-existing components retain their respective rights.
+
+[Cite EndoForge](CITATION.cff) · [Rights and dependencies](colon/THIRD_PARTY.md) · [Research archive](colon/notes/archive.md) · [Issues](https://github.com/avalon-lune/EndoForge/issues) · [Avalon](https://github.com/avalon-lune)

@@ -2,7 +2,7 @@
 
 # The outer colon in motion
 
-**[Download the original MP4 · 1920 × 1080](https://raw.githubusercontent.com/avalon-lune/EndoForge/c62442a536dbda3ae6bce2896e4c6d696129ee93/colon/films/model-film.mp4)**　 ·　 [Watch the matched comparison](comparison.md)
+**[Download the original MP4 · 1920 × 1080](https://raw.githubusercontent.com/avalon-lune/EndoForge/c62442a536dbda3ae6bce2896e4c6d696129ee93/colon/films/model-film.mp4)**　 ·　 [Explore the model](../notes/mechanics.md)
 
 ![Original-speed motion study of the supported bowel, two wall pulls and a thin interloop fold. The line below the image tracks elapsed time.](model-motion.webp)
 
@@ -17,4 +17,4 @@ The web preview loops at the original speed. For pause, seeking and frame-by-fra
 
 The original film contains 706 frames at 15 frames per second. Each shot shows a simulation. The cuts separate different studies.
 
-[Source frame ranges](../notes/history.md) · [Sections through the jaws](../notes/mechanics.md) · [Measurements](../notes/experiments.md)
+[Shot provenance](../notes/history.md) · [Architecture](../notes/architecture.md) · [Research archive](../notes/archive.md)

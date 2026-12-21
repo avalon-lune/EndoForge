@@ -2,6 +2,8 @@
 
 # Run the tissue experiments
 
+[Architecture](notes/architecture.md) · [Worked results](notes/lab.md) · [Adapt the analysis to another mesh](notes/porting.md)
+
 These small numerical studies isolate mechanisms used in the exterior colon
 model. The first measures relaxation under a probe. The second solves for a
 lifted fold and writes a 3D mesh. A third command checks the published
@@ -11,18 +13,29 @@ measurements. All use generated geometry or the numerical tables in this tree.
 
 Run commands from the repository root. Use Python 3.10 or newer and NumPy 2.x.
 The reference environment is CPython 3.12.16 with NumPy 2.3.5 on Windows x64.
-The examples use the CPU. No game engine, external anatomical mesh or GPU is
-required. To obtain the original Unreal assets elsewhere in the repository,
-install Git LFS before cloning.
+The CPU examples generate their own specimens. If you already have the files,
+start with the virtual environment below. For a new checkout, this selection
+keeps the numerical modules, tests and measurement tables together while
+leaving films, illustrations and engine assets out of your working tree.
 
 ```sh
-git clone https://github.com/avalon-lune/EndoForge.git
+git clone --filter=blob:none --sparse https://github.com/avalon-lune/EndoForge.git
 cd EndoForge
+git sparse-checkout set colon/examples colon/interactions colon/mechanics colon/model colon/native colon/notes colon/optics colon/tests colon/unreal colon/validation
+```
+
+Read the illustrated pages on GitHub or add the media directories with
+`git sparse-checkout add colon/figures colon/films`. For a full checkout of
+the earlier engine assets, install Git LFS first.
+
+### Create an environment
+
+```sh
 python -m venv .venv
 ```
 
 In PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`.
-In a POSIX shell, use `. .venv/bin/activate`. Then install the numerical dependency.
+In a POSIX shell, use `. .venv/bin/activate`. Then install the [numerical dependency](requirements.txt).
 
 ```sh
 python -m pip install -r colon/requirements.txt
@@ -59,7 +72,7 @@ free-node residual below 0.000001 N for this example.
 [Shell mechanics](model/README.md) · [Wet surface](optics/README.md) ·
 [Rendering adapter](unreal/README.md)
 
-## 03 · Verify the comparisons
+## 03 · Verify the calculations
 
 ```sh
 python -m colon.validation.evidence
@@ -71,6 +84,8 @@ the jaw sections and prints the figures used in the motion comparisons.
 The second exercises numerical invariants and invalid inputs. For an independent
 C++20 solution of the two-contact problem, see the
 [native comparison](native/README.md).
+
+Test sources cover [geometry](tests/test_geometry.py), [film and export](tests/test_geometry_optics.py), [mechanics](tests/test_mechanics.py), [interactions](tests/test_mechanics_interactions.py) and [motion measurement](tests/test_motion.py).
 
 ## What the two implementations share
 
