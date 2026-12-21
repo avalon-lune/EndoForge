@@ -1,5 +1,4 @@
 *.csv text eol=lf
-*.cff text eol=lf
 *.txt text eol=lf
 *.webp binary
 *.mp4 binary
