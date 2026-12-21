@@ -63,7 +63,7 @@ The assembled application is `output/Phase3/EndoForge/StartTrainer.cmd`. The fin
 
 Existing Phase 3 output is not replaced without `AssemblePhase3.ps1 -Replace`; replacement is constrained to a checked child directory of `output/Phase3/`. Phase 1 and Phase 2 delivery directories are preserved. The runtime package includes prerequisites and required native libraries; users do not need the UE editor, Python, Blender or full SOFA SDK.
 
-See [PHASE3.md](PHASE3.md) for physical scope, required evidence and test interpretation, and [README-Phase3.md](../Scripts/README-Phase3.md) for Chinese user instructions.
+See [PHASE3.md](PHASE3.md) for physical scope, required evidence and test interpretation. The [Phase 3 operating guide](../Scripts/README-Phase3.md) covers setup and controls.
 
 ## Earlier baseline
 

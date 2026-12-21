@@ -179,7 +179,10 @@ def main() -> None:
     screenshots = sorted(run.glob("phase2_*.png"))
     screenshot_dimensions = {path.name: png_size(path) for path in screenshots}
     readme = (package / "README.md").read_text(encoding="utf-8-sig")
-    require("交付前必须更新" not in readme, "The Phase 2 README still contains a draft placeholder")
+    # Keep detecting the original localized placeholder in older package templates.
+    draft_markers = ("must update before delivery", "\u4ea4\u4ed8\u524d\u5fc5\u987b\u66f4\u65b0")
+    require(not any(marker in readme.casefold() for marker in draft_markers),
+            "The Phase 2 README still contains a draft placeholder")
     for path in (package / "Physics").rglob("*"):
         if path.is_file():
             require(path.suffix.lower() != ".json" or path.name == "build-info.json",
@@ -247,30 +250,30 @@ def main() -> None:
         metrics = physics.get("metrics", {})
         def metric(name: str, scale: float = 1.0) -> str:
             value = metrics.get(name)
-            return f"{float(value) * scale:.3f}" if isinstance(value, (int, float)) else "见原始报告"
-        report = f"""# 第二阶段交付验证记录
+            return f"{float(value) * scale:.3f}" if isinstance(value, (int, float)) else "see original report"
+        report = f"""# Phase 2 verification record
 
-本目录来自最终 Windows 独立打包程序。程序哈希与物理、网络及打包运行记录逐项核对；原始报告及截图保留在本目录。
+This directory contains the original reports and screenshots from the final standalone Windows package. The physics, network and packaged run records were checked against the executable hashes.
 
-| 检查 | 证据 |
+| Check | Evidence |
 |---|---|
-| UE Windows 打包成功 | phase2-package.log |
-| SOFA 数值与力单位回归通过 | phase2-physics-test-results.json |
-| 本机 TCP 协议回归通过 | phase2-network-test-results.json |
-| 最终打包版输入、接触及场景检查通过 | phase2-input-test.json、phase2-packaged-run.json、phase2-packaged-unreal.log |
-| 本次画面记录 | {len(screenshots)} 张 phase2_*.png；分别展示接触、边缘接近、夹持、牵拉、滑移、释放、行程限制与器械细节 |
+| UE Windows packaging succeeded | `phase2-package.log` |
+| SOFA numerical and force-unit regression passed | `phase2-physics-test-results.json` |
+| Local TCP protocol regression passed | `phase2-network-test-results.json` |
+| Final package input, contact and scene checks passed | `phase2-input-test.json`, `phase2-packaged-run.json` and `phase2-packaged-unreal.log` |
+| Captures from this run | {len(screenshots)} `phase2_*.png` files showing contact, edge approach, grip, traction, slip, release, travel limits and instrument detail |
 
-本次模型为 {physics.get('node_count', '见原始报告')} 个节点、{physics.get('tet_count', '见原始报告')} 个四面体。物理步长固定为 1/30 秒，与 UE 的 60 FPS 渲染目标独立。本次数值回归求解耗时 P95 为 {metric('step_p95_ms')} ms，最大值 {metric('step_max_ms')} ms；这是当前电脑和本次脚本的实测，不是持续帧率或其他硬件性能承诺。
+The model has {physics.get('node_count', 'see original report')} nodes and {physics.get('tet_count', 'see original report')} tetrahedra. Physics uses a fixed 1/30-second step independent of UE's 60 FPS rendering target. Numerical regression solve time reached {metric('step_p95_ms')} ms at the 95th percentile and {metric('step_max_ms')} ms at maximum. These figures apply to this machine and script. Sustained frame rate and performance on other hardware remain unverified.
 
-数值回归最小单元体积比 {metric('min_tet_volume_ratio')}，最大采样穿透 {metric('max_sampled_penetration_m', 1000)} mm，最大支撑面穿透 {metric('max_floor_penetration_m', 1000)} mm。完整判定、采样范围与平衡检验见原始 JSON。采样穿透指标不等于所有接触在整个时间域的全局上界。
+The minimum element volume ratio was {metric('min_tet_volume_ratio')}. Maximum sampled penetration was {metric('max_sampled_penetration_m', 1000)} mm and maximum support-plane penetration was {metric('max_floor_penetration_m', 1000)} mm. See the original JSON for criteria, sample coverage and balance checks. The samples cannot bound every contact over continuous time.
 
-输入测试将事件交给 UE PlayerController，由正常交互代码读取，再检查 SOFA 状态。它不等于实体鼠标键盘操作验收或医生可用性评审。旧一期 AutoDemo/KeyTest 结果不参与二期通过判定。
+The UE PlayerController receives injected events. The normal interaction code reads the inputs and the test checks SOFA's response. Physical keyboard and mouse use and clinician usability require separate review. Phase 1 AutoDemo and KeyTest results are excluded from Phase 2 acceptance.
 
-显示与 CSV 中的力指标均为总接触载荷：每个接触约束的步均力大小相加，不是器械净反力或单侧夹紧法向力。材料、摩擦和载荷未做实物标定，不能当作医疗安全限值。本次不包括剪切、缝合、力反馈和临床有效性验证。
+The display and CSV report total contact load, the sum of the magnitudes of the step-average forces for individual contact constraints. This sum cannot recover the net tool reaction or the normal clamping force of a single jaw. The material, friction and load values lack physical calibration and cannot define medical safety limits. Cutting, suturing, force feedback and clinical validation are outside scope.
 
-返回根目录 README.md 查看手动操作；双击 StartTrainer.cmd 启动。反馈问题时请附上新会话 CSV、运行日志和复现步骤。
+Read `README.md` in the package root for manual controls and double-click `StartTrainer.cmd` to begin. Include a fresh session CSV, runtime logs and reproduction steps with issue reports.
 """
-        (staging / "验证记录.md").write_text(report, encoding="utf-8")
+        (staging / "verification-record.md").write_text(report, encoding="utf-8")
         if verify.exists():
             ensure_no_reparse(verify)
             shutil.rmtree(verify)

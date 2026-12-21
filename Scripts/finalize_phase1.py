@@ -66,38 +66,38 @@ def main():
         ]
     }
     (VERIFY / 'verification-summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding='utf-8')
-    report = f'''# 第一阶段交付验证记录
+    report = f'''# Phase 1 verification record
 
-本包已在当前电脑通过 UE 5.7.4 的 Windows 独立打包运行。运行入口为根目录 `StartTrainer.cmd`。
+The standalone UE 5.7.4 Windows package ran successfully on this computer. Start it with `StartTrainer.cmd` in the package root.
 
-| 检查 | 结果与证据 |
+| Check | Result and evidence |
 |---|---|
-| UE 编译与 Windows 打包 | 成功；最终游戏程序 SHA-256 见 verification-summary.json |
-| SOFA 数值回归 | 通过；静止、抓持、牵拉、释放、复位、反复极限操作、超行程释放 |
-| 本机 TCP 协议 | 通过；异常消息拒绝、超时释放、重连、10 次复位、过大消息断开 |
-| 独立打包版轨迹与画面 | 完成；01–05 截图依次为初始、抓持、牵拉、释放、复位 |
-| 最终打包版键盘输入链路 | 通过；S 下降、空格抓持、W 牵拉、松开空格释放、R 复位、Tab 切视角 |
+| UE compilation and Windows packaging | Succeeded. See `verification-summary.json` for the final game executable's SHA-256. |
+| SOFA numerical regression | Passed at rest, on grasp, traction, release and reset, during repeated extreme motions and on release beyond the travel limit. |
+| Local TCP protocol | Passed malformed message rejection, timeout release, reconnection, 10 resets and disconnection on oversized messages. |
+| Standalone path and captures | Completed. Images 01–05 show the initial state, grasp, traction, release and reset in order. |
+| Final packaged keyboard input | Passed. `S` lowers the tool, `Space` grasps, `W` lifts, releasing `Space` lets go, `R` resets and `Tab` changes the view. |
 
-键盘测试通过 PlayerController 的 InputKey 注入事件，由正常交互代码读取，未直接写入钳尖位置。测试最低钳尖高度 {keyboard['min_tip_height_cm']:.3f} cm、最高持物高度 {keyboard['max_held_tip_height_cm']:.3f} cm、峰值模型反力 {keyboard['peak_force_n']:.3f} N。数值仅用于检查响应。
+The keyboard test injects `InputKey` events through the PlayerController. The normal interaction code reads them without directly setting the tip position. The tip reached a minimum height of {keyboard['min_tip_height_cm']:.3f} cm and a maximum held height of {keyboard['max_held_tip_height_cm']:.3f} cm. Peak model reaction was {keyboard['peak_force_n']:.3f} N. These values check responsiveness only.
 
-SOFA 网格为 {physics['node_count']} 个节点、{physics['tetrahedron_count']} 个四面体、{physics['surface_triangle_count']} 个表面三角形。数值回归求解耗时 P95 为 {physics['step_p95_ms']:.2f} ms，最大值 {physics['step_max_ms']:.2f} ms；这是本机这次测试的结果，不是其他硬件上的性能承诺。
+The SOFA mesh has {physics['node_count']} nodes, {physics['tetrahedron_count']} tetrahedra and {physics['surface_triangle_count']} surface triangles. Numerical regression solve time was {physics['step_p95_ms']:.2f} ms at the 95th percentile and {physics['step_max_ms']:.2f} ms at maximum. These timings apply only to this run on this computer.
 
-## 你可以开始的手动测试
+## Manual test
 
-1. 双击 StartTrainer.cmd，等待 PHYSICS CONNECTED。
-2. 按 S 或下滚轮，把钳尖从 22 mm 降至组织表面约 12 mm。
-3. 按住空格夹住组织，同时按 W 抬升；随后松开空格，观察回弹。
-4. 按住鼠标右键移动钳尖；Q/E 旋转，Tab 查看其他视角，R 复位，F10 退出。
+1. Double-click `StartTrainer.cmd` and wait for `PHYSICS CONNECTED`.
+2. Press `S` or scroll down to lower the tip from 22 mm to the tissue surface at about 12 mm.
+3. Hold `Space` to grasp and press `W` to lift. Release `Space` and watch the recoil.
+4. Right-drag to move the tip. Use `Q` / `E` to rotate, `Tab` to change views, `R` to reset and `F10` to exit.
 
-真实鼠标手感与医生使用反馈仍由这次人工试用确认。自动测试不等于医学有效性验证。
+Mouse feel and clinician feedback require hands-on testing. The automated checks cannot establish medical validity.
 
-## 当前范围
+## Scope
 
-本版使用 SOFA 共旋转四面体有限元。抓持为 8 mm 近场柔顺约束，超出 35 mm 牵拉行程会松脱。当前关闭重力，固定组织后缘，材料未做实物标定；尚无完整钳口摩擦碰撞、剪切、缝合和力反馈。
+SOFA solves a corotational tetrahedral finite element model. A compliant constraint captures tissue within 8 mm of the tip and releases it beyond 35 mm of traction. Gravity is off, the rear edge is fixed and the material is uncalibrated. Full frictional jaw collision, cutting, suturing and force feedback remain outside scope.
 
-01–05 画面由加入键盘测试模式前的打包版生成；最终版只新增独立测试入口，材质、场景和求解器未变。06 截图及 key-input-test.json 来自最终打包版。完整判定与哈希见各 JSON 文件，游戏测试日志同时保留在本目录。
+Images 01–05 came from the packaged build before the keyboard test was added. The final build added only the separate test entry point and retained the same materials, scene and solver. Image 06 and `key-input-test.json` come from the final package. The JSON files record all checks and hashes. This directory also contains the game test logs.
 '''
-    (VERIFY / '验证记录.md').write_text(report, encoding='utf-8')
+    (VERIFY / 'verification-record.md').write_text(report, encoding='utf-8')
     files = []
     for path in sorted(PACKAGE.rglob('*')):
         if not path.is_file():

@@ -22,8 +22,8 @@ ROOT = Path(__file__).resolve().parents[2]
 REPARSE = getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0x400)
 CURRENT = 'Prototype/LapTrainer/Saved/Phase9Candidate12Recorded'
 GREY = 'Prototype/LapTrainer/Saved/Phase9GreyReview13/shape-review'
-VIEW_LABELS = {'front': '正面', 'left-oblique': '左斜侧', 'right-oblique': '右斜侧',
-               'superior': '上方', 'attachment': '附着区近景'}
+VIEW_LABELS = {'front': 'Front', 'left-oblique': 'Left oblique', 'right-oblique': 'Right oblique',
+               'superior': 'Superior', 'attachment': 'Attachment close-up'}
 
 
 def require(condition, message):
@@ -55,16 +55,16 @@ def metadata(path):
 
 def selection():
     rows = [
-        ('gallery-phase8-jaw-contact.png', 'output/Phase8/EndoForge-20261028-r1/Verification/Capture/phase6-jaw-contact.png', 'comparison', 'Phase8｜钳口接触近景', 8),
-        ('gallery-phase9-jaw-contact.png', CURRENT+'/phase6-jaw-contact.png', 'comparison', 'Phase9｜钳口接触近景', 9),
-        ('gallery-phase9-workspace.png', CURRENT+'/phase6-workspace.png', 'current', 'Phase9｜操作区域', 9),
-        ('gallery-phase9-organ-closeup.png', CURRENT+'/phase6-organ-closeup.png', 'current', 'Phase9｜器官近景', 9),
-        ('gallery-phase9-dual-traction.png', CURRENT+'/phase6-dual-traction.png', 'current', 'Phase9｜双手牵拉', 9),
+        ('gallery-phase8-jaw-contact.png', 'output/Phase8/EndoForge-20261028-r1/Verification/Capture/phase6-jaw-contact.png', 'comparison', 'Phase 8 · Jaw contact close-up', 8),
+        ('gallery-phase9-jaw-contact.png', CURRENT+'/phase6-jaw-contact.png', 'comparison', 'Phase 9 · Jaw contact close-up', 9),
+        ('gallery-phase9-workspace.png', CURRENT+'/phase6-workspace.png', 'current', 'Phase 9 · Working area', 9),
+        ('gallery-phase9-organ-closeup.png', CURRENT+'/phase6-organ-closeup.png', 'current', 'Phase 9 · Organ close-up', 9),
+        ('gallery-phase9-dual-traction.png', CURRENT+'/phase6-dual-traction.png', 'current', 'Phase 9 · Two-tool traction', 9),
     ]
-    for stage, stage_label in (('rest', '未牵拉（rest）'), ('dual-traction', '双手牵拉（dual-traction）')):
+    for stage, stage_label in (('rest', 'At rest'), ('dual-traction', 'Two-tool traction')):
         for view, view_label in VIEW_LABELS.items():
             rows.append((f'gallery-phase9-grey-{stage}-{view}.png', f'{GREY}/{stage}/{view}.png',
-                         'grey-'+stage, f'Phase9 灰色诊断｜{stage_label}｜{view_label}', 9))
+                         'grey-'+stage, f'Phase 9 in grey · {stage_label} · {view_label}', 9))
     require(len(rows) == 15 and len({row[0] for row in rows}) == 15, 'Expected fifteen distinct flat PNG names')
     actual = {path.relative_to(ROOT/GREY).as_posix() for path in (ROOT/GREY).rglob('*.png')}
     expected = {f'{stage}/{view}.png' for stage in ('rest', 'dual-traction') for view in VIEW_LABELS}
@@ -77,11 +77,11 @@ def image_card(row):
     label = escape(row['label'])
     source = escape(row['source_project_path'])
     return f'''<figure class="card">
-  <a class="image-link" href="{filename}" target="_blank" rel="noopener" aria-label="打开原始 PNG：{label}">
-    <img src="{filename}" alt="{label}，实际 UE 截图" width="{row['width']}" height="{row['height']}" loading="lazy" decoding="async">
+  <a class="image-link" href="{filename}" target="_blank" rel="noopener" aria-label="Open original PNG for {label}">
+    <img src="{filename}" alt="{label}, captured in Unreal Engine" width="{row['width']}" height="{row['height']}" loading="lazy" decoding="async">
   </a>
-  <figcaption><h3>{label}</h3><a class="open" href="{filename}" target="_blank" rel="noopener">打开原始 PNG ↗</a>
-    <details><summary>文件来源与 SHA-256</summary><p><code>{source}</code></p><p><code>{row['sha256']}</code></p></details>
+  <figcaption><h3>{label}</h3><a class="open" href="{filename}" target="_blank" rel="noopener">Open original PNG ↗</a>
+    <details><summary>Source file and SHA-256</summary><p><code>{source}</code></p><p><code>{row['sha256']}</code></p></details>
   </figcaption>
 </figure>'''
 
@@ -90,11 +90,11 @@ def page(images):
     def cards(group):
         return '\n'.join(image_card(row) for row in images if row['group'] == group)
     return '''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phase9 实际 UE 截图复核图库</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 9 visual review of Unreal Engine captures</title>
 <style>
 :root{color-scheme:dark;--bg:#10151d;--panel:#19212d;--line:#303c4d;--text:#edf2f8;--muted:#acb9cb;--accent:#b7d9ff;--pending:#ffe0a0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,"Segoe UI",sans-serif}
 main{max-width:1640px;margin:auto;padding:36px 28px 72px}h1{font-size:clamp(25px,3vw,39px);line-height:1.3;margin:8px 0 14px}h2{font-size:24px;line-height:1.4;margin:0 0 6px}h3{font-size:16px;line-height:1.5;margin:0}
 p{margin:8px 0}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
 .eyebrow{letter-spacing:.08em;color:var(--muted);font-size:13px}.badge{display:inline-block;border:1px solid #826b41;background:#3c3020;color:var(--pending);padding:5px 12px;border-radius:999px;font-weight:700}
@@ -105,15 +105,15 @@ section{padding-top:30px;margin-top:20px;border-top:1px solid var(--line)}.secti
 details{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:6px}summary{cursor:pointer}code{font:12px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;word-break:break-all}footer{color:var(--muted);font-size:13px;margin-top:36px}
 @media(max-width:1000px){.current{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){main{padding:24px 14px 48px}.grid,.current{grid-template-columns:1fr}h2{font-size:21px}}
 </style></head><body><main>
-<header><div class="eyebrow">EndoForge · 实际 UE 捕获 · 工程视觉复核</div><h1>Phase9 实际 UE 截图复核图库</h1><span class="badge">人眼验收待确认</span>
-<p class="intro">以下 15 张图片均按原始 PNG 字节复制。Phase8 与 Phase9 明确分列；灰色多视角为独立的形态诊断捕获。点击图片可打开原始分辨率文件。</p>
-<nav aria-label="图库导航"><a href="#comparison">Phase8 / Phase9 接触近景</a><a href="#current">Phase9 当前彩色视图</a><a href="#grey-rest">灰色：未牵拉</a><a href="#grey-dual">灰色：双手牵拉</a><a href="image_sha256.json">图像 SHA-256 清单</a></nav></header>
-<aside class="notice"><strong>灰色近景请检查远端曲率分区，不能把显示面数等同于已无瑕疵</strong><p>局部明暗分带仍可能存在，请结合近景与灰色多视角逐项复核。灰色诊断用于观察形态、边界与着色，不能作为性能证据。</p></aside>
-<section id="comparison"><h2>Phase8 与 Phase9｜钳口接触近景</h2><p class="section-note">左：Phase8 保存交付的实际截图；右：Phase9Candidate12Recorded 的实际截图。</p><div class="grid">'''+cards('comparison')+'''</div></section>
-<section id="current"><h2>Phase9｜当前彩色视图</h2><p class="section-note">操作区域、器官近景与双手牵拉，均来自 Phase9Candidate12Recorded。</p><div class="grid current">'''+cards('current')+'''</div></section>
-<section id="grey-rest"><h2>Phase9 灰色诊断｜未牵拉（rest）</h2><p class="section-note">Phase9GreyReview13 的五个真实视角。仅用于形态复核，不是性能测量。</p><div class="grid">'''+cards('grey-rest')+'''</div></section>
-<section id="grey-dual"><h2>Phase9 灰色诊断｜双手牵拉（dual-traction）</h2><p class="section-note">Phase9GreyReview13 的五个真实视角。请检查牵拉状态下的曲率分区、边界与明暗连续性。</p><div class="grid">'''+cards('grey-dual-traction')+'''</div></section>
-<footer><p>人眼验收待确认。本页只整理实际 UE 图像及文件来源，不提供自动外观判定或临床验收结论。</p><p>图像未编辑、未生成、未重新编码。<a href="image_sha256.json">image_sha256.json</a> 记录每张副本的原始来源、尺寸、字节数和 SHA-256。</p></footer>
+<header><div class="eyebrow">EndoForge · Unreal Engine captures · Engineering review</div><h1>Phase 9 visual review</h1><span class="badge">Visual approval pending</span>
+<p class="intro">These 15 images are exact copies of the original PNGs. The first pair compares Phases 8 and 9. The grey views come from a separate check of surface shape. Select an image to open the full-resolution file.</p>
+<nav aria-label="Gallery sections"><a href="#comparison">Phase 8 and 9 contact</a><a href="#current">Phase 9 in color</a><a href="#grey-rest">Grey views at rest</a><a href="#grey-dual">Grey views under traction</a><a href="image_sha256.json">Image SHA-256 manifest</a></nav></header>
+<aside class="notice"><strong>Check the grey close-ups for bands of curvature near the distal end.</strong><p>A higher polygon count can still leave visible bands of light and shade. Inspect the close-ups and each grey view for shape, edges and shading. The grey views provide no performance measurements.</p></aside>
+<section id="comparison"><h2>Jaw contact in Phases 8 and 9</h2><p class="section-note">The first capture comes from the preserved Phase 8 delivery. The second comes from Phase9Candidate12Recorded.</p><div class="grid">'''+cards('comparison')+'''</div></section>
+<section id="current"><h2>Phase 9 in color</h2><p class="section-note">The working area, organ close-up and two-tool traction views all come from Phase9Candidate12Recorded.</p><div class="grid current">'''+cards('current')+'''</div></section>
+<section id="grey-rest"><h2>Phase 9 in grey at rest</h2><p class="section-note">The five views from Phase9GreyReview13 support shape inspection only.</p><div class="grid">'''+cards('grey-rest')+'''</div></section>
+<section id="grey-dual"><h2>Phase 9 in grey under two-tool traction</h2><p class="section-note">Use these five views from Phase9GreyReview13 to inspect curvature bands, boundaries and shading continuity under load.</p><div class="grid">'''+cards('grey-dual-traction')+'''</div></section>
+<footer><p>Visual approval is pending. This page records actual UE captures and their sources. It gives no automated appearance rating or clinical acceptance decision.</p><p>The images were copied without editing, generation or re-encoding. <a href="image_sha256.json">image_sha256.json</a> identifies each copy's source, dimensions, byte count and SHA-256.</p></footer>
 </main></body></html>'''
 
 
@@ -150,7 +150,7 @@ def main():
                 'human_visual_approval':'pending','clinical_approval':'not_claimed',
                 'actual_ue_captures':True,'image_editing_or_generation':False,
                 'source_bytes_preserved':True,'grayscale_is_performance_evidence':False,
-                'review_note':'灰色近景请检查远端曲率分区，不能把显示面数等同于已无瑕疵',
+                'review_note':'Inspect distal curvature bands in the grey close-ups. More polygons alone cannot rule out surface defects.',
                 'gallery_script_sha256':sha(Path(__file__)),'images':images}
     with (output/'image_sha256.json').open('x',encoding='utf-8',newline='\n') as stream:
         json.dump(manifest,stream,indent=2,ensure_ascii=False);stream.write('\n')

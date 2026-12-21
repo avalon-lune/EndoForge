@@ -1,7 +1,13 @@
+param(
+    [string]$Workspace = (Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.FullName,
+    [string]$PythonExe = 'python'
+)
 $ErrorActionPreference = 'Stop'
-$Workspace = 'E:\Medical Image Visualization and Analysis'
+$Workspace = (Resolve-Path -LiteralPath $Workspace).ProviderPath
+if (-not (Test-Path -LiteralPath (Join-Path $Workspace 'Scripts/Phase9') -PathType Container)) {
+    throw 'Restore this recipe under tmp/phase9 or specify the project root with -Workspace.'
+}
 Set-Location -LiteralPath $Workspace
-$PythonExe = 'E:\python\python.exe'
 $Work = Join-Path $Workspace 'tmp/phase9/final-runtime01'
 if (Test-Path -LiteralPath $Work) { throw 'Use a fresh final runtime work directory.' }
 $Extraction = Get-Content -LiteralPath 'output/Phase9/EndoForge-Phase9-review-final01-extraction.json' -Raw | ConvertFrom-Json

@@ -1,93 +1,105 @@
-# EndoForge 第三阶段：双器械与物理剪切
+# EndoForge Phase 3 — two instruments and physical cutting
 
-本版本提供键鼠控制的夹钳与剪刀，用于训练薄组织片上的抓持、牵拉、剪开和释放。UE 工程和程序内部仍保留 `LapTrainer` 名称。当前是工程训练原型，材料和接触参数未经真实组织标定；适用范围与剪切离散方式见 `Source/docs/PHASE3.md`。
+Use a keyboard and mouse to grasp, pull, cut and release a thin sheet of tissue with a grasper and scissors. The UE project and executable retain the internal name `LapTrainer`. This engineering prototype uses material and contact parameters that have yet to be calibrated against real tissue. See `Source/docs/PHASE3.md` for the scope and the discrete cutting method.
 
-## 启动
+## Start and exit
 
-1. 完整解压压缩包到可写的本地目录，保留 `EndoForge` 内的所有文件夹。
-2. 双击 `StartTrainer.cmd`，等待本地物理服务和 UE 窗口出现。
-3. 普通测试不需要安装 UE 编辑器、Blender、Python 或完整 SOFA SDK，也不需要真实器械。
-4. 按 `F10` 或关闭游戏窗口退出。启动器随后只关闭本次创建的物理服务。
+1. Extract the full archive to a writable local directory. Keep every folder under `EndoForge`.
+2. Double-click `StartTrainer.cmd` and wait for the local physics service and UE window.
+3. For ordinary testing, you can run the package without the UE editor, Blender, Python, the full SOFA SDK or physical instruments.
+4. Press `F10` or close the window. The launcher then stops only the physics service it created.
 
-支持 Windows x64、DirectX 11。若提示缺少 Visual C++ 运行库，可运行 `Engine/Extras/Redist/en-us/vc_redist.x64.exe`。本阶段使用 `127.0.0.1:47323`，与一期和二期的端口分开；同一时间只运行一个三期实例。端口占用时启动器会报错，不会关闭其他程序。请使用 `StartTrainer.cmd` 启动，不要只双击内部游戏 EXE。
+This build targets 64-bit Windows and DirectX 11. If the Visual C++ runtime is missing, run `Engine/Extras/Redist/en-us/vc_redist.x64.exe`. Phase 3 has its own endpoint, `127.0.0.1:47323`, separate from Phases 1 and 2. Run one Phase 3 instance at a time. If another application has the port, the launcher reports the conflict and leaves that application alone. Use `StartTrainer.cmd` so the physics service starts with the game.
 
-## 双器械操作逻辑
+## Control both instruments
 
-一次控制一个器械，切换时另一个器械停在已到达的位置。`C` 切换当前器械；选择夹钳时，`F` 切换持续闭合，使切换到剪刀后仍能牵住组织。选择剪刀时，`F` 可释放已闭合的夹钳；重新闭合夹钳需要先选回夹钳。屏幕状态栏会显示当前器械、夹持与剪切状态。
+You control one instrument at a time. Press `C` to switch. The inactive tool stays where it last arrived. With the grasper selected, `F` toggles a latch that keeps the jaws closed while you operate the scissors. With the scissors selected, `F` can release the grasper. To close it again, switch back to the grasper first. The status bar shows the active tool, grip and cutting state.
 
-| 操作 | 键鼠 |
+| Action | Control |
 |---|---|
-| 选择夹钳 / 剪刀 | `C` 切换 |
-| 当前器械闭合 / 张开 | 按住 / 松开 `Space`；夹钳持续闭合开启时，松开空格不会解除该状态 |
-| 夹钳持续闭合开关 | 选择夹钳时按 `F`；选择剪刀时 `F` 仅可释放已闭合的夹钳 |
-| 在水平面移动当前尖端 | 按住鼠标右键拖动，或方向键；方向随相机视角变化 |
-| 升高 / 降低 | `W` / `S`；滚轮亦可调节高度 |
-| 沿杆身插入 / 撤出 | `T` / `G` |
-| 绕杆轴旋转 | `Q` / `E` |
-| 精细移动 / 快移 | `Ctrl` / `Shift` 加运动键 |
-| 初始预设 / 双器械准备预设 | `1` / `2`，会复位组织 |
-| 剪刀准备位置 | `3`，保留当前组织与切口 |
-| 完全复位组织与器械 | `R` |
-| 视角 | `Tab` 循环切换四个视角 |
-| 帮助 | `H` |
-| 松开器械并释放鼠标 | `Esc`；再次右键可捕获鼠标 |
-| 退出 | `F10` 或关闭窗口 |
+| Switch between grasper and scissors | `C` |
+| Close or open the active tool | Hold or release `Space`. A latched grasper stays closed after you release the key. |
+| Toggle the grasper latch | `F` with the grasper selected. With scissors selected, `F` can only release the grasper. |
+| Move the active tip horizontally | Right-drag or use the arrow keys. Directions follow the camera. |
+| Raise or lower the tip | `W` / `S` or the wheel |
+| Insert or retract along the shaft | `T` / `G` |
+| Roll about the shaft | `Q` / `E` |
+| Move precisely or quickly | Hold `Ctrl` or `Shift` while moving |
+| Select the initial or two-tool preset | `1` / `2`. Both reset the tissue. |
+| Move the scissors to the ready position | `3` keeps the current tissue and cuts intact |
+| Reset tissue and instruments | `R` |
+| Cycle through four views | `Tab` |
+| Toggle help | `H` |
+| Release the tools and mouse | `Esc`, then right-click to recapture |
+| Exit | `F10` or close the window |
 
-### 第一次试用
+### Make a first cut
 
-1. 按 `2` 复位薄片并让器械前往双器械准备位置，等待器械移动到位。按 `Tab` 选择便于看清自由边的视角。
-2. 选择夹钳，让自由边进入钳口，再按 `F` 持续闭合。确认屏幕显示有效抓持后，使用 `Ctrl+W` 小幅抬起组织。
-3. 按 `C` 切换剪刀。夹钳会保留位置和闭合状态；可按 `3` 将剪刀移至准备位置，当前组织不会复位。
-4. 使用方向键及 `W/S` 让张开的刀刃接近薄片。持续按住 `Space`，直到刀刃闭合并出现剪切事件；短促点按可能尚未达到触发角度。松开空格，等待刀刃充分张开，先轻抬至离开组织，再移到下一处、下降接近并闭合，逐段推进切口。闭合着横向拖动不会开始新的剪切动作。
-5. 切换回夹钳继续轻微牵拉，观察剪开位置的分离与剩余连接；按 `F` 解除持续闭合，释放组织。
-6. 按 `R` 恢复完整薄片。复位也会清除切口与器械闭合状态。
+1. Press `2` to reset the sheet and send both tools to their ready positions. Wait for them to arrive. Use `Tab` to get a clear view of the free edge.
+2. Select the grasper, guide the free edge between the jaws and press `F` to latch them. Once the display confirms a grip, use `Ctrl+W` to lift the sheet slightly.
+3. Press `C` to switch to the scissors. The grasper stays in place with the jaws closed. Press `3` if you need to position the scissors without resetting the sheet.
+4. Approach the sheet with the blades open using the arrow keys and `W` / `S`. Hold `Space` until the blades close far enough to register a cut. A tap may end before the trigger angle. Release `Space` and wait for the blades to reopen fully. Lift clear, move to the next location, lower the blades and close again. Repeat to extend the incision. Dragging closed blades sideways cannot start another cut.
+5. Switch back to the grasper and apply gentle traction. Inspect the opening and the connections that remain. Press `F` to unlatch the grasper and release the tissue.
+6. Press `R` to restore the intact sheet, clear the cuts and reset both tools to open.
 
-剪切由刀刃与组织接近以及闭合动作共同触发。单纯移动张开的剪刀不会剪开；在空中闭合也不应增加剪切计数。当前剪切受物理网格分辨率限制，切口边界不会具有任意精度。出现保护状态时松开操作键并按 `R` 复位，保留日志用于反馈。若状态变为不健康，模型会冻结在最后接受的位置，此时钳口不会继续执行张开动画。
+A cut requires tissue contact and blade closure. Moving open scissors across tissue or closing them in the air should leave the cut count unchanged. Mesh resolution limits incision accuracy. If a guard triggers, release the controls, press `R` and keep the logs. When the solver reports an unhealthy state, the model freezes at the last accepted pose, including the jaw animation.
 
-## 物理和视觉范围
+## Physics and visualization
 
-剪开会改变组织的承力连接，切后剩余组织和分离部分继续参加物理更新。组织位置、切口状态和器械实际位置通过同一状态消息同步给 UE。当前专注薄训练片，未实现通用三维实质器官切割、缝合、打结、电凝、出血、真实器械力反馈或临床有效性验证。
+Each cut alters the load-bearing connections. Both the remaining sheet and separated pieces continue to move under the physics solver. UE receives tissue positions, cut state and actual instrument poses in the same message. This phase focuses on thin practice sheets. General cutting of solid organs, suturing, knot tying, electrocautery, bleeding, hardware force feedback and clinical validation remain outside its scope.
 
-薄片尺寸为 120 × 80 × 1.5 mm，总质量为 14.4 g。初始物理网格有 850 个节点、2,304 个四面体和 1,696 个外表面三角形，由间距 5 mm 的 425 点中面网格沿厚度展开而成，后侧一排的上下层节点固定。切口沿选中的网格边贯穿薄片厚度，分开对应材料节点，保留四面体、材料质量和切前运动状态，并生成切口侧壁；切后节点数和外表面三角形数会增加。剪刀内侧必须实际接触组织，才会在当前闭合动作中收集有限刀刃区域内的候选边。候选边中点到实际接触点的距离限于 3.6 mm；刀刃闭合区域另受长度和宽度范围限制。刀刃闭合到触发角度后，会从本次实际接触支持的候选边中选择一条不分叉的网格路径，每次闭合最多执行一批剪切，需充分张开才能再次剪切。
+### How the mesh splits
 
-这种方法会真实改变承力连接，但切口有明显的 5 mm 网格分辨率限制，不能精确复现刀锋轨迹。界面中的剪切次数统计成功剪切批次，切口长度统计已断开网格边的原始长度，均不等于鼠标移动距离。
+The 120 × 80 × 1.5 mm sheet weighs 14.4 g. Extruding a 425-point midsurface with 5 mm spacing produces an initial mesh of 850 nodes, 2,304 tetrahedra and 1,696 exterior triangles. Both layers of the back row are fixed.
 
-当前采用 SOFA 大变形 `TetrahedronFEMForceField` 与摩擦接触，杨氏模量为 25 kPa，泊松比为 0.35，密度为 1,000 kg/m³。每次成功的物理更新推进 1/30 秒模拟时间；若候选步未通过数值检查，会恢复上一步并改用两个、再四个更小子步重试。渲染独立，实际更新频率受求解耗时影响，不能由模拟步长推断为稳定 30 Hz。接触求解采用数值正则化，当前参数未经实物标定。显示使用物理体积网格的外表面，包括真实切口侧壁。重力关闭，分离组织可因弹性和接触继续运动，不模拟重力下落。
+A cut follows selected mesh edges through the full thickness. It splits the corresponding material nodes, retains the tetrahedra, mass and pre-cut motion, and creates exposed sidewalls. Node and exterior triangle counts increase.
 
-本阶段没有组织自碰撞、完整杆身碰撞、器械之间的碰撞或连续线段碰撞检测；组织与钳口均使用三角形和点碰撞模型。屏幕中的 N 数值是最后一次成功子步的模型接触载荷，不是实际器械测量、净反作用力、整个更新周期平均值或组织损伤阈值。物理场景重建失败时保留上一份完整状态；普通求解也检查数值、单元质量和接触载荷。全部子步方案均失败时会回退、清除抓持与闭合命令并计入保护次数；若数值或单元质量不合格则冻结模型，需按 `R` 复位。常规自动验收要求保护次数为零，自适应重试次数另行记录。测得耗时只代表当前电脑和测试场景，不保证硬实时运行；较慢的物理步会增加操作响应延迟。
+The solver collects candidate edges only while the inner blades touch tissue during the current closure. Each edge midpoint must lie within 3.6 mm of an actual contact point and inside the bounded length and width of the closing blades. At the trigger angle, the solver selects a nonbranching path along eligible edges. Each closure can commit at most one batch of cuts. Reopen the blades fully before cutting again.
 
-细化器械模型、组织材质和切口显示用于辅助观察。显示细节并不增加物理网格分辨率，也不构成真实组织材料证据。二期厚组织垫交付文件保留在原目录，本阶段使用独立测试包。
+The 5 mm grid limits how closely the incision follows the blade. The display counts successful cut batches and reports the sum of the original lengths of severed mesh edges. Neither measure tracks mouse travel.
 
-## 自动验收与反馈
+### Solve, contact and safeguards
 
-包内 `Verification/` 保留交付所用的原生物理、真实 TCP、UE 输入测试、截图、会话 CSV、构建日志及程序哈希。具体判定与实测指标以原始 JSON 为准。
+SOFA uses `TetrahedronFEMForceField` in large-deformation mode with frictional contact. Young's modulus is 25 kPa, Poisson's ratio is 0.35 and density is 1,000 kg/m³. One accepted update advances simulation time by 1/30 second. When a candidate fails numerical checks, the solver restores the preceding state and retries with two and then four smaller substeps. Rendering runs independently. Solve time determines the achieved update rate, so the fixed interval gives no guarantee of sustained 30 Hz operation.
 
-完整截图按操作顺序命名为 `phase3_01_ready.png` 至 `phase3_07_reset.png`。以下两张来自本包独立程序的输入验收：
+The contact solve uses numerical regularization with uncalibrated parameters. UE displays the outer surface of the volume mesh, including the new incision sidewalls. With gravity disabled, separated pieces can continue moving under elasticity and contact alone.
 
-![夹钳牵拉组织](Verification/phase3_03_traction.png)
+The jaws and sheet use point and triangle collision models. Tissue self-contact, full-shaft collisions, instrument-to-instrument collisions and continuous segment collision detection are absent. The value in newtons on the display is model contact load from the last successful substep. It cannot establish a measured tool force, a net reaction, an average over the entire update or a tissue injury threshold.
 
-![剪切后的组织分离状态](Verification/phase3_05_separation.png)
+A failed physics scene rebuild retains the previous complete state. Ordinary solves check numerical values, element quality and contact load. If all substep options fail, the solver rolls back, clears grip and closure commands and counts a guard event. Numerical or element quality failures also freeze the model until `R`. Standard automated acceptance requires zero guard events. Adaptive retries have their own counter. Timing results apply to the tested computer and workload. Slow physics steps increase input latency and hard real-time operation remains unverified.
 
-截图只能用于观察外观；是否断开承力连接、质量是否保留、复位是否恢复完整网格，要结合 `Verification/phase3-physics-test-results.json` 与 `Verification/phase3-input-test.json` 阅读。`Verification/验证记录.md` 汇总该包的实测求解耗时和证据位置。
+Instrument detail, surface materials and the cut display aid inspection. They leave physics resolution unchanged and provide no evidence of real tissue properties. The Phase 2 thick-pad delivery remains in its original directory, separate from this package.
 
-可在 PowerShell 中重复 UE 输入验收：
+## Verification and feedback
+
+`Verification/` contains native physics tests, actual TCP exchanges, UE input tests, captures, session CSVs, build logs and executable hashes. Consult the original JSON reports for criteria and measured values.
+
+The capture sequence runs from `phase3_01_ready.png` through `phase3_07_reset.png`. These two frames come from the standalone input test.
+
+![Grasper applying traction to the sheet](Verification/phase3_03_traction.png)
+
+![Tissue separation after a cut](Verification/phase3_05_separation.png)
+
+Use the images for visual inspection. To check changes in connectivity, mass conservation and restoration of the intact mesh after reset, read `Verification/phase3-physics-test-results.json` and `Verification/phase3-input-test.json`. See `Verification/verification-record.md` for measured solve times and an index of the evidence.
+
+Repeat the UE input check in PowerShell.
 
 ```powershell
 & .\StartTrainer.ps1 -LapPhase3Test -LapAutoExit -LapCaptureDir 'C:\Temp\EndoForgePhase3'
 ```
 
-该测试向 UE PlayerController 注入软件输入，再检查实际物理状态。它不代替使用实体键鼠的手感测试或医疗人员验收。`-LapAutoDemo`、`-LapKeyTest`、`-LapPhase2Test` 不属于第三阶段验收入口。
+The test injects software events through the UE PlayerController and checks the resulting physics state. Hardware input feel and clinician acceptance require hands-on review. `-LapAutoDemo`, `-LapKeyTest` and `-LapPhase2Test` do not count toward Phase 3 acceptance.
 
-新的运行日志位于 `Logs/`。会话 CSV 在游戏的 `Saved/Sessions/` 下生成；准确路径可在游戏日志搜索 `LAP_SESSION telemetry=`。反馈时请说明使用的视角、器械、按键和预设，附上日志、会话 CSV 与截图。
+New runtime logs go to `Logs/` and session CSVs go to the game's `Saved/Sessions/` folder. Search for `LAP_SESSION telemetry=` in the game log to find the exact path. When reporting an issue, include the camera view, tool, keys and preset, along with logs, the session CSV and a screenshot.
 
-## 源码、依赖与文件完整性
+## Source, dependencies and integrity
 
-- `Source/Physics/`：物理源码、构建与测试脚本、依赖版本及哈希。
-- `Source/LapTrainer/`：UE 工程、资产、配置和源码。
-- `Source/Scripts/`：本阶段装配、测试和压缩包验证脚本。
-- `Source/docs/PHASE3.md`：英文技术说明和限制。
-- `Source/Dependencies/sofa-v26.06.00-source.zip`：所用 SOFA 版本的对应源码。
-- `Licenses/`、`Physics/licenses/`：第三方许可及声明。
-- `package-manifest.json`：分发文件大小与 SHA-256；运行后新增的日志和会话不在清单中。
+- `Source/Physics/` contains physics source, build and test scripts, dependency versions and hashes.
+- `Source/LapTrainer/` contains the UE project, assets, configuration and source.
+- `Source/Scripts/` contains assembly, testing and archive verification scripts.
+- `Source/docs/PHASE3.md` explains the implementation and limitations.
+- `Source/Dependencies/sofa-v26.06.00-source.zip` contains the matching SOFA source.
+- `Licenses/` and `Physics/licenses/` contain third-party licenses and notices.
+- `package-manifest.json` lists distributed file sizes and SHA-256 hashes. It excludes logs and sessions created later.
 
-重建需将上述源码恢复到仓库的 `Physics/`、`Prototype/LapTrainer/`、`Scripts/` 和 `docs/` 目录结构，并安装 UE 5.7.4 与对应 C++ 工具链。SDK 下载继续放在仓库内 `ThirdParty/`。公开仓库为 https://github.com/avalon-lune/EndoForge 。本次本地交付不等于已经发布新的 GitHub Release。
+To rebuild, restore the repository layout under `Physics/`, `Prototype/LapTrainer/`, `Scripts/` and `docs/`. Install UE 5.7.4 and the corresponding C++ toolchain. Keep downloaded SDKs in the repository's `ThirdParty/` directory. See the [public EndoForge repository](https://github.com/avalon-lune/EndoForge). A local delivery alone does not indicate that a GitHub Release has been published.

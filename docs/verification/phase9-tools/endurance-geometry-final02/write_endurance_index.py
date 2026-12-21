@@ -15,12 +15,13 @@ import time
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parents[2]
+# Historical job metadata only. Omit local installation directories from the public copy.
 JOBS = {
     'contact': {'report':'contact.json','work':'contact-chunks','workers':2,'session_id':38662,
-                'controller_pid':44000,'started_utc':'2026-11-02T11:04:50.301059+00:00','python':'E:/python/python.exe'},
+                'controller_pid':44000,'started_utc':'2026-11-02T11:04:50.301059+00:00','python':'python.exe'},
     'liver': {'report':'liver-corrected03.json','work':'liver-corrected03-chunks','workers':4,'session_id':99322,
               'controller_pid':41076,'started_utc':'2026-11-02T11:06:46.357925+00:00',
-              'python':'C:/Users/Avalon/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'},
+              'python':'python.exe'},
 }
 
 def sha(path):
@@ -95,7 +96,7 @@ def finish():
                                     'reset_boundaries_not_interpolated':resets,
                                     'nonreset_edges_audited':interpolated//3 if type(interpolated) is int else None},
            'failed_initial_liver_attempt':{'path':str(HERE/'liver.json'),'sha256':sha(HERE/'liver.json'),
-                 'passed':False,'reason':'E:/python lacked NumPy. Complete corrected liver run is bound above; no failed result was reused.'},
+                 'passed':False,'reason':'The initial interpreter lacked NumPy. The complete corrected liver run is bound above. No failed result was reused.'},
            'errors':errors,'offline_correctness_only':True,'scope':'Full original endurance trace only, without deduplication or sample/edge reduction. Contact retains all nonreset three-sample interpolation edges; liver retains every original state and its unchanged sampled-distance policy, not a CCD claim. This index supplies no operating-matrix, full native-suite, visual, clinical or final delivery acceptance.'}
     write_new(HERE/'audit-run.json',final)
     print(json.dumps({'index':str(HERE/'audit-run.json'),'passed':final['passed'],'original_states':count,'original_edges':count-1}),flush=True)

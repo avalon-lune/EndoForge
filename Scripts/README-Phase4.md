@@ -1,71 +1,73 @@
-# EndoForge 第四阶段：形变、曲面试件、动作回放与状态记录
+# EndoForge Phase 4 — deformation, curved specimens, replay and state capture
 
-本版本用于验证基础形变系统，并为后续胆囊局部场景与视频／几何数据生成做准备。包含平面、简单曲面试件和原有双器械；暂不包含缝合。曲面试件不是胆囊解剖模型，材料与接触参数也没有经过真实组织标定。
+Phase 4 tests the deformation system in preparation for a local gallbladder scene and paired video and geometry data. It retains both instruments and adds flat and curved specimens. The curved specimen is a simple test surface with no anatomical claim. Material and contact parameters remain uncalibrated against real tissue. Suturing is outside this phase.
 
-## 启动
+## Start and exit
 
-完整解压后双击 `StartTrainer.cmd`。无需 UE 编辑器、Blender、Python、完整 SOFA SDK或实体器械。支持 Windows x64、DirectX 11；如缺 Visual C++ 运行库，使用包内 `Engine/Extras/Redist/en-us/vc_redist.x64.exe`。
+Extract the entire archive and double-click `StartTrainer.cmd`. The packaged build runs without the UE editor, Blender, Python, the full SOFA SDK or physical instruments. It targets 64-bit Windows and DirectX 11. If the Visual C++ runtime is missing, run `Engine/Extras/Redist/en-us/vc_redist.x64.exe`.
 
-本阶段使用本机 `127.0.0.1:47325`。端口占用时启动器会退出，不会停止其他程序。`F10` 或关闭窗口结束会话，启动器随后关闭本次创建的物理进程。请从启动器进入，不要单独打开内部游戏 EXE。
+The service uses `127.0.0.1:47325`. If the port is busy, the launcher exits and leaves other processes alone. Press `F10` or close the window to end the session. The launcher then stops the physics process it created. Always use the launcher so that the service starts alongside the game.
 
-## 操作
+## Controls
 
-| 操作 | 按键 |
+| Action | Control |
 |---|---|
-| 选择夹钳／剪刀 | `C` |
-| 当前器械闭合／张开 | 按住／松开 `Space` |
-| 夹钳保持闭合 | 选择夹钳时 `F` 开关；选择剪刀时 `F` 只能释放已保持的夹钳 |
-| 平面移动 | 方向键，或按住鼠标右键移动；方向随视角改变 |
-| 升高／降低 | `W`／`S` 或滚轮 |
-| 沿器械杆身前进／后退 | `T`／`G` |
-| 绕杆身旋转 | `Q`／`E` |
-| 精细／快速移动 | `Ctrl`／`Shift` 加移动键 |
-| 完全复位 | `R` |
-| 抓持准备位置 | `2`，等待到位后再闭合 |
-| 剪刀准备位置 | `3`，不复位组织 |
-| 平面／曲面试件 | `4`／`5`，切换会复位 |
-| 开始／停止动作记录 | `F5`；开始记录会复位，避免起始状态不明确 |
-| 开始／停止回放 | `F6`；从记录的起始配置复位回放 |
-| 冻结状态快照 | `F7`，保存对应 JSON 和 PNG |
-| 视角／帮助 | `Tab`／`H` |
-| 松开器械并释放鼠标 | `Esc` |
-| 退出 | `F10` |
+| Switch between grasper and scissors | `C` |
+| Close or open the active tool | Hold or release `Space` |
+| Latch or release the grasper | `F` toggles the latch with the grasper selected. With scissors selected it can only release an existing hold. |
+| Move horizontally | Arrow keys or right-drag. Directions follow the camera. |
+| Raise or lower | `W` / `S` or the wheel |
+| Insert or retract along the shaft | `T` / `G` |
+| Roll about the shaft | `Q` / `E` |
+| Move precisely or quickly | Hold `Ctrl` or `Shift` while moving |
+| Reset everything | `R` |
+| Move to the grasp preset | `2`. Wait for the tool to arrive before closing. |
+| Move the scissors to the ready position | `3` preserves the tissue state |
+| Select flat or curved specimen | `4` / `5`. Switching resets the scene. |
+| Start or stop recording actions | `F5`. Starting resets the scene to a known state. |
+| Start or stop replay | `F6`. Replay resets to the recorded initial configuration. |
+| Capture a frozen snapshot | `F7` saves matching JSON and PNG files |
+| Change view or toggle help | `Tab` / `H` |
+| Release instruments and mouse | `Esc` |
+| Exit | `F10` |
 
-## 建议试用顺序
+## Try both specimens and replay a session
 
-1. 按 `4` 选择平面，按 `2` 让器械前往抓持准备位置，等待到位。
-2. 让自由边进入钳口，按 `F` 保持闭合；确认有效抓持后用 `Ctrl+W` 缓慢牵拉，再按 `F` 释放。
-3. 按 `5` 换曲面，重复观察抓持、牵拉与释放。
-4. 按 `F5` 从复位状态开始记录，完成一段操作，再按 `F5` 停止。按 `F6` 回放，期间不要试图用移动键改变记录中的轨迹。
-5. 按 `F7` 保存冻结状态快照，查看画面与几何、相机数据的对应。回放和快照测试不等于完整视频／深度／分割数据集导出。保存的单次动作回放支持最多180,000个模拟步（100分钟模拟时间）；更长操作应拆成多个记录。
+1. Press `4` for the flat specimen, press `2` and wait for the instrument to reach the grasp preset.
+2. Guide the free edge between the jaws. Press `F` to hold them closed. Once the grip is confirmed, pull slowly with `Ctrl+W` and release with `F`.
+3. Press `5` to select the curved specimen and repeat the grasp, pull and release.
+4. Press `F5` to start recording from reset, perform a sequence and press `F5` again to stop. Press `F6` to replay. Leave the movement keys alone during replay.
+5. Press `F7` to inspect how the captured image corresponds to geometry and camera data. The replay and snapshot checks cover individual states. Complete video, depth and segmentation dataset export remains future work. A recording can replay at most 180,000 simulation steps (100 minutes of simulated time). Split longer sessions into multiple recordings.
 
-剪切沿物理网格边发生，每次完整闭合最多提交一次；再次剪切前需重新张开。离开组织后再移动到下一处，避免闭合工具在组织中横向拖动。当前网格约 5 mm，不支持任意精细器官切割。
+Cutting follows edges in the roughly 5 mm physics mesh. Each complete closure can commit at most one cut batch. Reopen the scissors and lift clear of the tissue before moving to the next site. Avoid dragging a closed tool sideways through the tissue. The mesh limits the precision of organ cutting.
 
-### 曲面试件的进出路径
+### Approach and withdraw on the curved specimen
 
-进入曲面内部抓持点时，应从前侧自由边进入，沿曲面拱形逐步接近。抓持并抬升后，先保持抬升高度、等待钳口充分张开，再沿抬高的原路径退回自由边，最后移回初始位置。不要从曲面内部直接向初始位置走一条穿过拱形组织的直线。
+Enter from the free front edge and follow the arch toward the interior grasp point. After grasping and lifting, hold that height while the jaws open fully. Retrace the raised curve to the free edge, then return to the initial position. A direct line from the interior to the start would pass through the arch.
 
-这个区别已经在测试中测量：内部抓持、抬升本身正常，但直接走直线撤回的诊断路径出现约 **0.4928 mm** 的物理节点穿入钳口深度；改为“自由边进入—沿拱形接近—抓持并抬升 4 mm—保持高度完全张开—沿抬高曲线路径退出”的450个状态验证路径，测得该项深度为0。最终验收同时核对对应二进制与完整测试证据；单次路径检查不代表一般碰撞覆盖。
+The test confirmed that the interior grasp and lift worked. The direct withdrawal diagnostic measured about **0.4928 mm** of physics-node penetration into the jaws. A 450-state check instead entered from the free edge, followed the arch, grasped, lifted 4 mm, opened fully at that height and withdrew along the raised curve. The measured node penetration on this path was zero. Final acceptance also checks the matching binary and the full evidence set. This single path gives limited collision coverage.
 
-本阶段验收上限是 **0.15 mm 的采样物理节点深度**。它只检查物理节点在钳口盒内的穿入量，不保证5 mm网格节点之间的整个三角面都不相交，也不保证任意拖动路径均不穿插。测试通过说明规定操作范围成立；更通用的碰撞覆盖属于后续工作。
+The Phase 4 acceptance limit is **0.15 mm of penetration at sampled physics nodes** inside the jaw boxes. It leaves open the possibility of intersections across triangle interiors between nodes spaced 5 mm apart. The passing test applies only to the specified maneuvers. Broader collision coverage requires additional work.
 
-## 记录与证据
+## Recordings and evidence
 
-`Logs/` 保存启动和运行日志，`Sessions/` 保存本次启动拥有的原生记录目录。正常退出会等待原生进程完成写入；请等待启动器结束再移动文件。若启动器提示强制退出，该次未完成记录不能当作完整数据使用。UE 会话和快照的准确路径可在游戏日志中查看。原生记录包含动作、完整状态与配置元数据，UE 展示状态另含相机和显示状态身份。它们是工程状态数据，不是经过实物标定的受力测量。
+`Logs/` contains startup and runtime logs. `Sessions/` holds the native recordings for this launch. Normal shutdown waits for the native service to finish writing. Wait for the launcher to exit before moving files. If the launcher reports a forced shutdown, treat unfinished recordings as incomplete. The game log gives the precise locations of UE sessions and snapshots.
 
-交付验收证据位于 `Verification/`：两个试件各 600 秒模拟时间的持续测试、五次重复轨迹比较、原生与 TCP 回归、UE 输入与快照投影、独立打包运行、截图和会话记录。是否通过以及实测指标以该目录中的 JSON 为准。`验证记录.md` 给出证据索引，ZIP 在新目录重新解压运行的报告另存于 `output/Phase4/archive-relocation-verification.json`。
+Native recordings contain actions, full states and configuration metadata. UE presentation records add the camera and the displayed state identity. The recorded forces describe model states and lack physical calibration.
+
+`Verification/` contains a continuous 600-second simulation for each specimen, five repeated trajectory comparisons, native and TCP regression tests, UE input and snapshot projection checks, standalone package runs, screenshots and session records. The JSON reports give the results and measurements. See `Verification/verification-record.md` for the evidence index. The separate report at `output/Phase4/archive-relocation-verification.json` covers a run after extracting the ZIP to a new directory.
 
 ```powershell
 & .\StartTrainer.ps1 -Specimen curved
-# 重新启动后载入以前保存的动作，再在界面按 F6 回放：
+# Load saved actions on a fresh launch, then press F6 in the trainer.
 & .\StartTrainer.ps1 -ReplayRecording 'C:\MySessions\session-123-actions.json'
 & .\StartTrainer.ps1 -LapPhase4Test -LapAutoExit -LapCaptureDir 'C:\Temp\EndoForgePhase4'
 ```
 
-本阶段的完成意味着基础形变系统达到规定工程门槛。胆囊与周围组织的连接、正式美术与物理表面匹配、参考视频调参，以及具体场景需要的组织接触仍属后续任务。没有临床有效性、硬实时性能或真实力反馈的验证结论。
+Completing Phase 4 meets the stated engineering criteria for the deformation system. Gallbladder attachment to surrounding tissue, alignment of final artwork with the physics surface, tuning against reference footage and scene-specific tissue contact remain future work. Clinical validity, hard real-time performance and physical force feedback remain unverified.
 
-## 源码与完整性
+## Source and integrity
 
-`Source/Physics/` 含原生代码、配置与测试；`Source/LapTrainer/` 含 UE 工程和资产；`Source/Scripts/` 含本阶段装配和验收工具；`Source/docs/PHASE4.md` 为技术说明。`Source/Dependencies/` 保留对应 SOFA 源码，第三方声明位于 `Licenses/` 和 `Physics/licenses/`。`package-manifest.json` 记录分发文件大小与 SHA-256；运行新增文件不在清单中。
+`Source/Physics/` contains native code, configuration and tests. `Source/LapTrainer/` holds the UE project and assets. `Source/Scripts/` contains assembly and acceptance tools. `Source/docs/PHASE4.md` provides technical details. `Source/Dependencies/` retains the matching SOFA source. Third-party notices are in `Licenses/` and `Physics/licenses/`. The file sizes and SHA-256 hashes in `package-manifest.json` exclude files created at runtime.
 
-第一、二、三阶段的本地交付目录保留。本地第四阶段交付不表示已经同步 GitHub 或发布 Release。
+The local delivery directories for Phases 1, 2 and 3 remain intact. A local Phase 4 delivery alone does not establish that GitHub has been updated or a Release published.

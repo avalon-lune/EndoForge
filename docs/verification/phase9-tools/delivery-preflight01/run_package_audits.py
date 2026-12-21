@@ -274,7 +274,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('capture', 'package', 'native-reference', 'output'):
         parser.add_argument('--'+name, type=Path, required=True)
-    parser.add_argument('--python', type=Path, default=Path('C:/Users/Avalon/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'),
+    parser.add_argument('--python', type=Path, default=Path(sys.executable),
                         help='NumPy/Pillow-enabled audit interpreter; all child audits use this exact executable')
     parser.add_argument('--plan-only', action='store_true', help='Static source/API/command plan only; no audits, bulk hashing or writes')
     args = parser.parse_args()

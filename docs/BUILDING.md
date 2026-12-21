@@ -15,11 +15,13 @@ baseline. The original Phase5–9 authoring assets and dependency scripts are in
 this repository. Reauthoring the Blender scene is optional when opening the
 checked-in UE assets.
 
-The [Phase9 source/asset inventory](verification/phase9-source-assets.json) binds
-533 exact inputs to the tested local build. Hydrate LFS before comparing hashes.
-Publication documentation and historical recipe copies are outside that build
-inventory. A clean-machine rebuild has not been independently verified; a new
-build does not automatically inherit the recorded local acceptance.
+The [Phase 9 source and asset inventory](verification/phase9-source-assets.json)
+records 533 inputs from the tested local build. To reproduce those hashes, use
+the corresponding historical revision and hydrate Git LFS. The English manuals
+and updated packaging scripts in this checkout have different hashes. The
+publication guides and review recipes sit outside that build inventory.
+A clean-machine rebuild remains unverified. Each new build needs its own
+acceptance records.
 
 ## Build and launch Phase 9
 
@@ -63,10 +65,10 @@ The native wrapper executes 35 cases; the independent all-state long-hold audit,
 reference/matrix/nominal/endurance geometry, actual captured data audits and
 packaged/extracted verification are additional work. Successful execution of
 either example alone is not complete acceptance. `Scripts/Phase9` supplies the
-reusable qualification/audit/build-receipt/assembly helpers. Exact historical
+reusable qualification, audit, build receipt and assembly helpers. The historical
 [delivery recipes](verification/phase9-tools/README.md) document the completed
-workstation execution and depend on omitted local evidence; they are not generic
-one-command acceptance scripts.
+workstation run and require local evidence omitted from the repository. Their
+guide distinguishes the original review hashes from the English public copies.
 
 `write_build_receipt.py` prepares and seals actual build provenance;
 `assemble_review_candidate.py` requires explicit current qualification and a
@@ -225,7 +227,7 @@ The assembled application is `output/Phase4/EndoForge/StartTrainer.cmd`. The fin
 
 Existing Phase 4 output is not replaced without `AssemblePhase4.ps1 -Replace`; replacement is constrained to a checked child directory of `output/Phase4/`. Phase 1, Phase 2 and Phase 3 delivery directories are preserved against the pre-development SHA-256 baseline. The runtime package includes prerequisites and required native libraries; users do not need the UE editor, Python, Blender or full SOFA SDK.
 
-See [PHASE4.md](PHASE4.md) for physical scope, required evidence and test interpretation, and [README-Phase4.md](../Scripts/README-Phase4.md) for Chinese user instructions.
+See [PHASE4.md](PHASE4.md) for physical scope, required evidence and test interpretation. The [Phase 4 operating guide](../Scripts/README-Phase4.md) covers setup and controls.
 
 ## Earlier baseline
 

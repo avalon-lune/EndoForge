@@ -1,7 +1,13 @@
+param(
+    [string]$Workspace = (Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.FullName,
+    [string]$PythonExe = 'python'
+)
 $ErrorActionPreference = 'Stop'
-$Workspace = 'E:\Medical Image Visualization and Analysis'
+$Workspace = (Resolve-Path -LiteralPath $Workspace).ProviderPath
+if (-not (Test-Path -LiteralPath (Join-Path $Workspace 'Scripts/Phase9') -PathType Container)) {
+    throw 'Restore this recipe under tmp/phase9 or specify the project root with -Workspace.'
+}
 Set-Location -LiteralPath $Workspace
-$PythonExe = 'E:\python\python.exe'
 $Work = Join-Path $Workspace 'tmp/phase9/final-assembly01'
 if (Test-Path -LiteralPath $Work) { throw 'Use a fresh final assembly work directory.' }
 $NativeIndex = Get-Content -LiteralPath 'tmp/phase9/native-geometry-final02/final-coverage-index.json' -Raw | ConvertFrom-Json

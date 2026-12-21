@@ -38,7 +38,7 @@ Archive: EndoForge-Phase8-Windows-20261028-r1.zip, 1.23 GB (1,234,516,248 bytes)
 
 Anatomy is idealized; liver/cavity structures are mainly static. Duct/artery shapes are simplified non-contact orientation landmarks; attachment rendering visualizes constraints. Tissue/force calibration, dissection, suturing, full-shaft/general self-contact and universal collision support are not claimed.
 
-Run StartTrainer.cmd and read TESTING.zh-CN.md. For source/editor use, see [Phase8 startup](START-HERE.md). Earlier recordings remain with their corresponding deliveries under strict configuration validation.
+Run `StartTrainer.cmd` and read the [Phase 8 test guide](../Scripts/TESTING-Phase8.md). For the source and editor, see [Phase 8 startup](START-HERE.md). Earlier recordings require the matching delivery under strict configuration validation.
 
 ## Preserved Phase7 status
 
@@ -52,7 +52,7 @@ Local archive: `EndoForge-Phase7-Windows-20261026-r1.zip`. SHA-256: `6a998be9dcd
 
 **Appearance remains synthetic.** The smoother surfaces, regional colour, vessels and lighting are engineering improvements; they do not achieve real surgical-image photorealism or establish anatomical validity. The gallbladder is idealized; liver and cavity remain primarily static. Straight duct/artery landmarks are not complete functional anatomy, and the pale attachment layer visualizes the spring envelope rather than a membrane FEM. Tissue/force calibration, clinical review, full-shaft/general self-contact, dissection, suturing and specialized Project 1/2 datasets remain unfinished or outside this milestone.
 
-Launch the delivered application with `StartTrainer.cmd`; the package contains a Chinese manual test guide. For the complete editable UE project and matching native service, follow [Phase 7 startup](PHASE7.md#open-and-inspect-this-milestone). New execution settings participate in strict replay validation: recordings from earlier versions should use their preserved deliveries, and differing effective thread configurations may be rejected.
+Launch the delivered application with `StartTrainer.cmd` and follow the [Phase 7 operating guide](../Scripts/README-Phase7.md). For the editable UE project and matching native service, see [Phase 7 startup](PHASE7.md#open-and-inspect-this-milestone). Strict replay validation checks execution settings. Use the original package for older recordings. Different effective thread configurations can cause replay to fail.
 
 ## Preserved Phase 6 status
 

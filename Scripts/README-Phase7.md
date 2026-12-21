@@ -1,32 +1,37 @@
-# EndoForge 第七阶段：共同模型、材质与腔镜呈现
+# EndoForge Phase 7 — shared anatomy, materials and laparoscopic rendering
 
-项目作者与维护者：Avalon。
+Avalon created and maintains this project.
 
-完整解压后运行 `StartTrainer.cmd`。启动器会运行随包提供的原生物理服务，
-再启动第七阶段 UE 场景。无需安装 UE 编辑器、Blender 或 Python。
-需要支持本阶段 DX12 / SM6 / 硬件光追的显卡和驱动；实际性能以测试报告为准。
+## Start and control the trainer
 
-等待场景准备完成，再按 `2` 接近左侧抓持位置，按 `F` 闭合；`3` 接近右侧位置，
-`C` 切换器械。方向键或鼠标右键拖动控制位置，`W/S` 或滚轮调整高度，
-`Ctrl` 精细移动，`Ctrl+滚轮` 发出 0.2 mm 位移目标。`F` 切换闭合，
-`Space` 临时闭合，`T/G` 沿器械轴线移动，`Q/E` 旋转。
+Extract the entire archive and run `StartTrainer.cmd`. The launcher starts the bundled native physics service, then opens the Phase 7 UE scene. The package runs without the UE editor, Blender or Python. The graphics card and driver must support DirectX 12, Shader Model 6 and hardware ray tracing. Consult the test reports for measured performance.
 
-鼠标中键拖动观察，`PageUp/PageDown` 改变观察距离，`Home` 恢复视角。
-`R/1` 重置，`F5` 录制，`F6` 回放，`F7` 保存冻结快照，`F10` 退出。
-关闭程序前结束录制。碰撞保护阻挡钳口张开时，先撤回再尝试释放。
+Wait for scene preparation to finish. Press `2` to approach the left grasp point and `F` to close the jaws. Press `3` for the right grasp point and `C` to switch tools.
 
-本版本记录了新的碰撞搜索和并行执行配置。旧阶段的动作文件请使用对应的
-旧交付包回放；本版本需要重新录制。不同机器的实际线程配置不一致时，
-严格回放校验也可能拒绝记录，程序会明确提示，不会静默使用不匹配的配置。
+| Action | Control |
+|---|---|
+| Move the tool | Arrow keys or right-drag |
+| Raise or lower | `W` / `S` or the wheel |
+| Move precisely | Hold `Ctrl`. Each `Ctrl` + wheel detent requests 0.2 mm of travel. |
+| Latch or release the jaws | `F` |
+| Close temporarily | Hold `Space` |
+| Insert or retract along the shaft | `T` / `G` |
+| Roll the instrument | `Q` / `E` |
+| Orbit, adjust viewing distance or restore the camera | Middle-drag, `PageUp` / `PageDown` or `Home` |
+| Reset | `R` or `1` |
+| Record, replay or save a frozen snapshot | `F5`, `F6` or `F7` |
+| Exit | `F10` |
 
-本阶段沿用第六阶段原生物理求解方法，修正肝脏物理表面与对应显示模型，
-并对新几何重新执行物理验证，同时改进原创模型、表面材质、腔镜照明与外观记录。
-显示细节不代表额外物理分辨率。
-胆囊与肝床之间的浅色连接层用于显示原生附着约束，不是独立的膜组织有限元。
-胆管、血管仍为定位模型；当前外观属于改进后的工程解剖场景，尚未达到真实手术影像的拟真程度。
-肝脏和局部腹腔仍主要为静态结构，不支持胆囊解剖切开、缝合或临床标定力反馈。
-阴影与高光来自实际渲染；配套几何法线不包含材质法线贴图的微结构。
+Stop recording before closing the application. If the collision guard prevents the jaws from opening, retract the instrument and try to release again.
 
-源代码位于 `Source/`，模型位于 `Assets/Phase7/`；校验结果以随包
-`Verification/verification-index.json` 和压缩包旁的最终验收文件为准。
-原始老师参考图片不会作为程序贴图或公开素材随包分发。
+## Replay compatibility
+
+This version records new collision search and parallel execution settings. Use the matching earlier package for older recordings and create new recordings for Phase 7. Strict replay validation can reject recordings when effective thread configurations differ between machines. The application reports the mismatch and rejects the incompatible configuration.
+
+## Scene and verification
+
+Phase 7 retains the Phase 6 native solver, corrects the liver's physical and display surfaces and reruns physics verification on the new geometry. It also improves the original models, surface materials, endoscopic lighting and appearance records. Extra rendering detail leaves physics resolution unchanged.
+
+The pale layer between the gallbladder and liver bed visualizes native attachment constraints. It has no independent membrane finite element model. Ducts and vessels serve as orientation landmarks. The scene remains synthetic and has yet to reproduce the appearance of real surgical footage. The liver and local abdominal structures are mostly static. Gallbladder dissection, suturing and clinically calibrated force feedback are outside scope. Shadows and highlights come from the renderer. Exported geometric normals exclude fine detail from material normal maps.
+
+Source code lives under `Source/` and models under `Assets/Phase7/`. Check `Verification/verification-index.json` in the package and the final acceptance file beside the ZIP for results. The instructor's original reference images are excluded from the application textures and public assets.

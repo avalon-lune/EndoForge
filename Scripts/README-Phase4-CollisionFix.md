@@ -1,70 +1,70 @@
-# EndoForge 第四阶段：碰撞修复与扩展验证版
+# EndoForge Phase 4 — collision fix and expanded verification
 
-本版本用于完善原第四阶段的夹钳—组织接触，重点复查曲面内部直线撤回，并增加角度、速度和路径组合。仍是平面／曲面试件，不包含胆囊、腔体建模或缝合。原 `output/Phase1/` 至 `output/Phase4/` 全部保留；本修复版独立放在 `output/Phase4-CollisionFix/`。
+This revision improves grasper contact with the flat and curved specimens. It retests straight withdrawal from inside the curved specimen and adds combinations of angles, speeds and paths. Gallbladder anatomy, cavity modeling and suturing remain outside scope. The original deliveries in `output/Phase1/` through `output/Phase4/` remain intact. The fix has a separate `output/Phase4-CollisionFix/` directory.
 
-最终程序已通过下列原生、协议及实际打包交互测试；ZIP 重新解压运行的独立结果见包外 `archive-relocation-verification.json`，它与实际 ZIP 的 SHA-256 绑定。
+The final build passed the native, protocol and packaged interaction checks below. The external `archive-relocation-verification.json` report records a separate run after fresh extraction and identifies the tested ZIP by SHA-256.
 
-本次补齐组织与钳口的边缘接触、修正接触特征过滤，并让剪切重建等状态恢复后的碰撞表面及时跟随物理形状。抓持仍依靠真实接触与摩擦，闭合反馈保留原参数。同时重新检查双器械剪切时的握持。具体实现、最终参数与验收解释见 `Source/docs/PHASE4-COLLISION-FIX.md`。
+The fix adds missing tissue and jaw edge contacts, corrects contact feature filtering and updates the collision surface promptly after state restoration, including rebuilds following a cut. Contact and friction still determine the grasp. Closure feedback retains its original parameters. The tests also recheck grasper hold during two-tool cutting. See `Source/docs/PHASE4-COLLISION-FIX.md` for implementation details, final parameters and acceptance criteria.
 
-## 启动与操作
+## Start and control the trainer
 
-完整解压后双击 `StartTrainer.cmd`。无需 UE 编辑器、Blender、Python、完整 SOFA SDK 或实体器械。支持 Windows x64、DirectX 11；如缺 Visual C++ 运行库，使用包内 `Engine/Extras/Redist/en-us/vc_redist.x64.exe`。
+Extract the complete archive and double-click `StartTrainer.cmd`. The packaged build runs without the UE editor, Blender, Python, the full SOFA SDK or physical instruments. It targets 64-bit Windows and DirectX 11. If needed, install the Visual C++ runtime from `Engine/Extras/Redist/en-us/vc_redist.x64.exe`.
 
-使用本机 `127.0.0.1:47325`。端口被占用时启动器退出，不会停止其他程序。请从启动器进入，不要单独打开内部游戏 EXE。结束会话后等启动器正常退出，再移动会话文件。
+The service uses `127.0.0.1:47325`. If the port is busy, the launcher exits and leaves other processes alone. Use the launcher so the service starts with the game. Wait for the launcher to exit normally before moving session files.
 
-| 操作 | 按键 |
+| Action | Control |
 |---|---|
-| 选择夹钳／剪刀 | `C` |
-| 闭合／张开 | 按住／松开 `Space` |
-| 保持夹钳闭合／释放 | `F` |
-| 平面移动 | 方向键，或按住鼠标右键移动 |
-| 升高／降低 | `W`／`S` 或滚轮 |
-| 沿器械杆身前进／后退 | `T`／`G` |
-| 绕杆身旋转 | `Q`／`E` |
-| 精细／快速移动 | `Ctrl`／`Shift` 加移动键 |
-| 完全复位 | `R` |
-| 抓持／剪刀准备位置 | `2`／`3` |
-| 平面／曲面试件 | `4`／`5` |
-| 开始／停止动作记录 | `F5`，开始时复位 |
-| 开始／停止回放 | `F6` |
-| 冻结状态快照 | `F7`，保存 JSON 与 PNG |
-| 视角／帮助 | `Tab`／`H` |
-| 松开器械并释放鼠标 | `Esc` |
-| 退出 | `F10` |
+| Switch between grasper and scissors | `C` |
+| Close or open | Hold or release `Space` |
+| Latch or release the grasper | `F` |
+| Move horizontally | Arrow keys or right-drag |
+| Raise or lower | `W` / `S` or the wheel |
+| Insert or retract along the shaft | `T` / `G` |
+| Roll about the shaft | `Q` / `E` |
+| Move precisely or quickly | Hold `Ctrl` or `Shift` while moving |
+| Reset everything | `R` |
+| Select the grasper or scissors ready position | `2` / `3` |
+| Select flat or curved specimen | `4` / `5` |
+| Start or stop recording actions | `F5` resets the scene when recording begins |
+| Start or stop replay | `F6` |
+| Capture a frozen snapshot | `F7` saves JSON and PNG files |
+| Change view or toggle help | `Tab` / `H` |
+| Release instruments and mouse | `Esc` |
+| Exit | `F10` |
 
-保留双器械与网格边剪切；物理网格约 5 mm，不支持任意精细器官切割。动作记录、回放、快照的完整说明仍见 `Source/Scripts/README-Phase4.md`；其中旧版曲面退出限制属于历史说明，本修复版的实际边界以本说明和 `Source/docs/PHASE4-COLLISION-FIX.md` 为准。
+Both instruments and mesh-edge cutting remain available. The roughly 5 mm physics mesh limits the precision of cuts. For full recording, replay and snapshot instructions, see `Source/Scripts/README-Phase4.md`. Its curved withdrawal restriction describes the original build. This guide and `Source/docs/PHASE4-COLLISION-FIX.md` define the revised limits.
 
-## 这次验证什么
+## Verification scope
 
-原版的一条曲面内部直线撤回路径曾出现约 **0.4928 mm** 物理节点进入钳口的深度。原版通过沿抬高曲线返回来限定操作范围。本次把原失败路线保留为回归用例，不能通过改成绕行路线、放宽阈值或省略失败帧来判定修复。
+One straight withdrawal path in the original curved specimen produced about **0.4928 mm** of node penetration into the jaws. The original procedure restricted users to a raised return curve. The revised regression test retains the failing straight path. Acceptance requires the original path, unchanged thresholds and all required frames, including any that fail.
 
-验收同时保留双试件各 600 秒模拟时间的连续循环、五次轨迹回放、原生／TCP／UE 协议、双器械与剪切兼容、实际打包和重新解压运行检查。新增碰撞矩阵及逐步几何证据位于 `Verification/collision/`，结果与验证范围以 JSON 和技术说明为准。
+The suite retains 600 seconds of continuous simulation on each specimen, five trajectory replays, native, TCP and UE protocol checks, two-tool and cutting compatibility, packaged interaction and a fresh extraction test. New collision cases and per-step geometry evidence are in `Verification/collision/`. Consult the JSON reports and technical guide for complete results and coverage.
 
-新增矩阵规定 19 条轨迹，覆盖 60°、75°、90°、105°、120° 滚转角，6／12／18 mm/s 名义运动速度，以及直线、斜线、折线、切向、往返、竖直退出。测试还核对器械实际角度、真实移动和返回直线，不能靠改标签、停住器械或隐藏绕行通过。组合覆盖不是所有角度、速度、路径的穷举。斜角抓持允许稳定保持，也可能发生接触滑脱；需要能正确释放并重新抓持。
+The 19 prescribed trajectories cover roll angles of 60°, 75°, 90°, 105° and 120°, nominal speeds of 6, 12 and 18 mm/s, and straight, diagonal, piecewise linear, tangential, out-and-back and vertical withdrawals. The tests check actual instrument angles, movement and the straight return path to detect relabeling, stationary tools and hidden detours. The matrix covers a subset of possible angles, speeds and paths. Oblique grasps may hold or slip. The tool must release and regrasp correctly in either case.
 
-已有节点采样上限为 **0.15 mm**。节点检查不能覆盖 5 mm 网格间的整个三角面，因此修复版还需要表面层面的独立检查。有限的角度、速度与路径测试不等于任意运动、连续表面或组织自碰撞的普遍保证。材料、接触和剪切参数仍未经过真实组织标定。
+The existing sampled-node limit is **0.15 mm**. Node samples leave triangle interiors between the 5 mm grid points unchecked, so the fix also requires independent surface checks. These finite tests cannot establish collision coverage for arbitrary motion, continuous surfaces or self-contact. Tissue experiments have yet to calibrate material, contact and cutting parameters.
 
-| 最终程序实测 | 结果 |
+| Final build check | Measured outcome |
 |---|---|
-| 新增碰撞矩阵 | 19／19 通过；7,406 个输出帧（含初始帧）、22,161 个帧间插值样本；节点、整三角面及插值几何的最大测得穿入深度均为 0 mm |
-| 原生核心与回放 | 46／46 通过；平面、曲面各五次重复轨迹的最大节点 RMS 为 0；实切后四组物理／碰撞状态向量误差为 0 |
-| 平面／曲面连续耐久 | 各 600 秒模拟时间、18,000 步、60 次有效抓持循环；各 9／9 检查通过，保护事件为 0 |
-| 协议与剪切兼容 | 第四阶段 TCP 20／20；第三阶段原生 19／19、TCP 19／19、UE 输入 17／17；两阶段 UE 原子协议测试通过 |
-| 实际打包交互 | 22／22 通过；曲面直线撤回实际移动 39.309 mm；显示状态节点穿入为 0，保护事件为 0 |
-| 补充配置 | 曲面、固定后两排、杨氏模量 30,000 Pa：8／8 通过；100 个固定节点误差为 0；仅验证该配置的短程抓持、牵拉和释放 |
+| Added collision cases | 19/19 passed across 7,406 output frames including initial frames and 22,161 interpolated samples. Maximum measured penetration was 0 mm at nodes, over whole triangles and in interpolated geometry. |
+| Native core and replay | 46/46 passed. Maximum node RMS error was 0 across five repeats each for flat and curved trajectories. All four sets of physics and collision state vectors had zero error after an actual cut. |
+| Flat and curved endurance | Each specimen completed 600 simulated seconds, 18,000 steps and 60 successful grasp cycles. Each passed 9/9 checks with zero guard events. |
+| Protocol and cutting compatibility | Phase 4 TCP passed 20/20. Phase 3 passed 19/19 native, 19/19 TCP and 17/17 UE input checks. Both phases passed the UE atomic protocol test. |
+| Packaged interaction | 22/22 passed. The straight withdrawal on the curved specimen covered 39.309 mm. Displayed states had zero node penetration and zero guard events. |
+| Supplemental configuration | The curved specimen with two fixed rear rows and a Young's modulus of 30,000 Pa passed 8/8 checks. All 100 fixed nodes had zero error. Coverage was limited to a short grasp, pull and release. |
 
-打包交互保存了 12 张操作截图、3 组冻结截图／状态，以及 726 条遥测。该次会话的物理步耗时 P95 为 40.633 ms，运行时另有原生回归任务并行；这不是独占机器的性能基准或硬实时保证。上表的“0”只表示声明测试与几何度量的实际结果，不代表所有路径都不会发生穿透。
+The packaged run saved 12 interaction images, three pairs of frozen screenshots and states, and 726 telemetry samples. The session's 95th-percentile physics step took 40.633 ms while another native regression job ran in parallel. This run cannot establish dedicated-machine performance or hard real-time operation. Zeroes apply only to the stated tests and geometric measures.
 
-`Verification/diagnostics/legacy-collision/` 单独保留旧版失败对照。此次旧包复现接收到 329 个状态、缺少 step 1，独立测得节点穿入约 0.479091 mm、三角面穿入 0.700000 mm。它用于说明原问题，明确不计入修复版通过证据。
+`Verification/diagnostics/legacy-collision/` contains the original failure for comparison. In this reproduction, the old package supplied 329 states with step 1 missing. Independent measurements found about 0.479091 mm of node penetration and 0.700000 mm of triangle penetration. These diagnostic results are excluded from the fix's passing evidence.
 
-## 记录与交付证据
+## Recordings and delivery evidence
 
-`Logs/` 保存运行日志，`Sessions/` 保存本次启动拥有的原生记录。正常退出会等待写入完成；强制退出产生的未完成记录不能视为完整数据。冻结快照包含对应物理状态、显示网格与相机，不是完整视频／深度／分割数据集。
+`Logs/` contains runtime logs and `Sessions/` holds the native recordings for this launch. Normal shutdown waits for writes to finish. A forced shutdown can leave incomplete records. Frozen snapshots pair physics state, display mesh and camera. Full video, depth and segmentation dataset export falls outside this check.
 
-**旧记录的回放：**旧版动作文件可以载入修复版，但接触模型改变后，同一批动作可能产生不同的形变和受力。要精确复现以前的轨迹，请使用录制时对应的原交付包；在修复版重新求解旧动作属于新的计算。本版本内的录制与回放另有重复性验收。
+**Replay of older recordings.** The fixed build can load action files from the original version. The revised contact model can produce different deformation and loads from the same commands. To reproduce a previous path exactly, use the package that recorded it. Running old actions through the new model creates a new simulation. Separate repeatability tests cover recordings made and replayed within this build.
 
-器械之间的碰撞、杆身碰撞、组织自碰撞及组织之间的接触仍不在本次实现范围。闭合反馈中的数值是仿真控制参数，不是实测手柄力或医疗建议夹持力。
+Tool-to-tool and shaft collisions, tissue self-contact and contact between tissues remain outside this implementation. Closure feedback values are simulation control parameters. They give no measured handle force or recommended clinical grip force.
 
-`Verification/验证记录.md` 为验收索引，`verification-summary.json` 为汇总，`package-manifest.json` 保存每个分发文件的大小和 SHA-256。ZIP 在新目录重新解压运行的证明位于 `output/Phase4-CollisionFix/archive-relocation-verification.json`，作为 ZIP 外部记录避免循环哈希。
+`Verification/verification-record.md` indexes the checks. `verification-summary.json` summarizes the results and `package-manifest.json` records each distributed file's size and SHA-256 hash. The fresh-extraction report at `output/Phase4-CollisionFix/archive-relocation-verification.json` stays outside the ZIP to avoid a circular hash dependency.
 
-`Source/` 保留本项目与对应依赖源码，`Licenses/` 和 `Physics/licenses/` 保留第三方声明。原四阶段文件的完整清单、大小和 SHA-256 必须全部符合改动前基线。此本地交付不表示已上传 GitHub 或发布 Release。
+`Source/` contains the project and matching dependency source. `Licenses/` and `Physics/licenses/` retain third-party notices. The full file lists, sizes and SHA-256 hashes of the first four deliveries must match the pre-change baseline. This local delivery alone does not establish that GitHub has been updated or a Release published.

@@ -1,4 +1,7 @@
-param([string]$RunName = ('phase2-visual-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
+param(
+    [string]$RunName = ('phase2-visual-' + (Get-Date -Format 'yyyyMMdd-HHmmss')),
+    [string]$EngineRoot = 'E:/UE_5.7'
+)
 $ErrorActionPreference = 'Stop'
 $Workspace = Split-Path -Parent $PSScriptRoot
 $TestRoot = [IO.Path]::GetFullPath((Join-Path $Workspace 'output/verification'))
@@ -8,7 +11,7 @@ if (Test-Path -LiteralPath $PreviewDir) { throw 'Use a fresh preview directory.'
 New-Item -ItemType Directory -Path $PreviewDir -Force | Out-Null
 $ProjectPath = Join-Path $Workspace 'Prototype/LapTrainer/LapTrainer.uproject'
 $PreviewArgs = @(('"' + $ProjectPath + '"'), '-game', '-windowed', '-ResX=1600', '-ResY=900', '-d3d11', '-nosound', '-unattended', '-LapVisualPreview', '-LapAutoExit', ('-LapCaptureDir="' + $PreviewDir + '"'), ('-abslog="' + (Join-Path $PreviewDir 'unreal.log') + '"'), '-ExecCmds="t.MaxFPS 60"')
-$PreviewProcess = Start-Process -FilePath 'E:/UE_5.7/Engine/Binaries/Win64/UnrealEditor-Cmd.exe' -ArgumentList $PreviewArgs -WindowStyle Hidden -PassThru
+$PreviewProcess = Start-Process -FilePath (Join-Path $EngineRoot 'Engine/Binaries/Win64/UnrealEditor-Cmd.exe') -ArgumentList $PreviewArgs -WindowStyle Hidden -PassThru
 try {
     if (-not $PreviewProcess.WaitForExit(90000)) { throw 'Visual preview timed out.' }
     if ($PreviewProcess.ExitCode -ne 0) { throw "Visual preview exited $($PreviewProcess.ExitCode)" }
