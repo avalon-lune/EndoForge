@@ -62,6 +62,7 @@ initial pose. [Contact model and units](mechanics/README.md) ·
 python -m colon.examples.fold --output fold.gltf
 ```
 
+Choose a new output filename each time. The exporter preserves existing files.
 Open the resulting self-contained glTF in a compatible viewer. The example
 uses 400 midsurface vertices and 720 triangles. A short strip at the root
 stays fixed and the center of the free edge moves. Inspect the free-node
