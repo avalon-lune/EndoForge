@@ -79,4 +79,4 @@ The wet-surface model evolves on the mesh. Edge flux changes with pressure, curv
 
 In a five-instant optical control, dynamic and frozen film states used the same deformed geometry. The mean absolute RGB difference was 0.275 intensity levels across ten views. A repeat render differed by 0.094 levels. This supports a measurable appearance change under the tested settings. It does not quantify perceptual preference.
 
-[Implementation guide](implementation.md) · [Numerical experiments](experiments.md)
+[Platform architecture](architecture.md) · [Implementation guide](implementation.md) · [Numerical experiments](experiments.md)

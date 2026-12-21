@@ -16,7 +16,7 @@ The text, artwork, figures, films, animation, example traces, measurement
 tables and section coordinates retain their respective rights. No additional
 redistribution license is granted for those items. The same applies to the
 earlier project outside this directory, including its original Unreal assets.
-See the earlier [component inventory](../docs/THIRD_PARTY.md).
+See the earlier [component inventory](https://github.com/avalon-lune/EndoForge/blob/e2108f0bc7f4aa88df417770428cc62bf32026d4/docs/THIRD_PARTY.md).
 
 The films were assembled from rendered simulation frames. The same synthetic
 geometry and model records inform the illustrations. Section contours are
