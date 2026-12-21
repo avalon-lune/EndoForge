@@ -22,7 +22,7 @@ import time
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 RUNNER = ROOT / 'Scripts/Phase7/audit_trace_resumable.py'
-DEFAULT_PYTHON = Path('C:/Users/Avalon/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe')
+DEFAULT_PYTHON = Path(sys.executable)
 SOURCES = ['Scripts/Phase7/audit_trace_resumable.py', 'Scripts/Phase5/audit_trace_parallel.py',
            'Scripts/Phase5/audit_contact.py', 'Scripts/Phase5/audit_liver_contact.py',
            'Scripts/audit_phase4_collision_geometry.py']

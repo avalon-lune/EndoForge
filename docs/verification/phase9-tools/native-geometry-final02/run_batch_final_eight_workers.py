@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[2]
 SUITE = ROOT/'tmp/phase9/native-qualification-final02'
-PYTHON = Path('C:/Users/Avalon/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe')
+PYTHON = Path(sys.executable)
 RUNNER = ROOT/'Scripts/Phase7/audit_trace_resumable.py'
 EXPECTED_EXE = '2ab82f5b9d74419ae4507f698d4dcb5b071e43d3cbae5ef188d41be8a3a2f3a0'
 EXPECTED_MESH = 'bb78f5c1950d14c6656d476d199f6f5f03743ebe886c47d1030ca570ee8085ec'

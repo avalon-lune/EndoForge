@@ -8,8 +8,9 @@ LAUNCH_SOURCES = (
     ('StartTrainer.ps1', 'Scripts/StartPhase8.ps1'),
     ('Phase7ProcessPolicy.ps1', 'Scripts/Phase7ProcessPolicy.ps1'),
     ('StartTrainer.cmd', 'Scripts/StartTrainer.cmd'),
-    ('TESTING.zh-CN.md', 'Scripts/TESTING-Phase8.zh-CN.md'),
 )
+MANUAL = ('TESTING.md', 'Scripts/TESTING-Phase8.md')
+LEGACY_MANUAL = ('TESTING.zh-CN.md', 'Scripts/TESTING-Phase8.zh-CN.md')
 IGNORED_SUFFIXES = {'.log', '.blend1', '.pyc'}
 
 
@@ -58,9 +59,13 @@ def verify(package, receipt, run=None):
     require(expected and any(p.endswith(('.pak', '.utoc', '.ucas')) for p in expected),
             'Missing cooked runtime identity')
     require(package_files(package) == expected, 'Cooked UE content or native runtime differs from the successful build')
-    for destination, source in LAUNCH_SOURCES:
-        require(sha(package / destination) == receipt['source_asset_sha256'][source],
-                'Packaged launch/timing code differs from frozen source: ' + destination)
+    # Original receipts bind the earlier filename. New receipts also include the
+    # compatibility link in Source/Scripts, so prefer the full English manual.
+    frozen = receipt['source_asset_sha256']
+    manual = MANUAL if MANUAL[1] in frozen else LEGACY_MANUAL
+    for destination, source in (*LAUNCH_SOURCES, manual):
+        require(source in frozen and sha(package / destination) == frozen[source],
+                'Packaged launcher or manual differs from frozen source: ' + destination)
     expected_assets = {name: digest for name, digest in receipt['source_asset_sha256'].items()
                        if name.startswith('Assets/Phase8/')}
     asset_root = package / 'Assets/Phase8'

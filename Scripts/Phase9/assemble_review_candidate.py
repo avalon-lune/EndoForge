@@ -239,7 +239,7 @@ def select_files(args, ue, native, assets, validation_path, evidence, cases):
     for source, destination in ((ROOT / 'Scripts/StartPhase9.ps1', 'StartTrainer.ps1'),
                                 (ROOT / 'Scripts/StartTrainer.cmd', 'StartTrainer.cmd'),
                                 (ROOT / 'Scripts/Phase9ProcessPolicy.ps1', 'Phase9ProcessPolicy.ps1'),
-                                (args.readme, 'README.md'), (args.manual, 'TESTING.zh-CN.md')):
+                                (args.readme, 'README.md'), (args.manual, 'TESTING.md')):
         add(source, destination, 'launch_and_manual')
     add(validation_path, 'Evidence/validation-receipt.json', 'provided_validation')
     for name, source in evidence.items():
@@ -278,7 +278,7 @@ def main():
     for name in ('ue-package', 'native-runtime', 'assets', 'output', 'validation-receipt'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--readme', type=Path, default=ROOT / 'Scripts/README-Phase9-Delivery.md')
-    parser.add_argument('--manual', type=Path, default=ROOT / 'Scripts/TESTING-Phase9.zh-CN.md')
+    parser.add_argument('--manual', type=Path, default=ROOT / 'Scripts/TESTING-Phase9.md')
     parser.add_argument('--plan-only', action='store_true', help='Validate supplied inputs/evidence and print selection; write nothing')
     args = parser.parse_args()
     ue = checked_path(args.ue_package, directory=True)

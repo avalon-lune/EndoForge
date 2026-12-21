@@ -89,7 +89,8 @@ delivery's `StartTrainer.cmd` for the packaged application. Port 47351 is the
 development default; the compatible native mode remains `--phase6`.
 
 See [branch responsibilities](PHASE8-BRANCH-BOUNDARY.md),
-[reference analysis](PHASE8-CASE-STUDIES.md), and the delivered Chinese testing
-guide. The accepted geometry is an idealized gallbladder scene, not a colon
-scene, clinical model, complete abdominal reconstruction or final surgical-image
-photorealism. Those limits are explicit at the development branch point.
+[reference analysis](PHASE8-CASE-STUDIES.md) and the
+[Phase 8 test guide](../Scripts/TESTING-Phase8.md). The accepted geometry
+models an idealized gallbladder. A colon scene, clinical model, complete
+abdominal reconstruction and surgical-image photorealism all remained outside
+scope when development branched.

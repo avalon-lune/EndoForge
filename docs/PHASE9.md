@@ -45,8 +45,10 @@ painted previews. Automated collision tests cannot approve these visual qualitie
 ## Run and edit
 
 The review package's `StartTrainer.cmd` starts the included UE program and native
-physics service. `TESTING.zh-CN.md` lists controls and the focused visual checklist;
-`Evidence/visual_gallery.html` provides before/after and grey inspection views.
+physics service. The [Phase 9 visual review guide](../Scripts/TESTING-Phase9.md)
+lists the controls and inspection checklist. Look for `TESTING.md` in new builds
+or `TESTING.zh-CN.md` in the original delivery. `Evidence/visual_gallery.html`
+provides before-and-after captures and grey inspection views.
 The package does not require installed UE, Blender, Python or physical tools.
 
 The full editable workspace project remains

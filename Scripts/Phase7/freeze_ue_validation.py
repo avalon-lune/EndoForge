@@ -135,7 +135,8 @@ def main():
                                    creationflags=subprocess.CREATE_NO_WINDOW,timeout=240)
         text=args.protocol_log.read_text(encoding='utf-8-sig',errors='replace')
         matches=[line for line in text.splitlines() if 'Test Completed.' in line and 'Path={'+TEST+'}' in line]
-        success=len(matches)==1 and re.search(r'Result=\{(?:Success|Succeeded|成功)\}',matches[0]) is not None
+        # UE may emit its localized success token even when test names are in English.
+        success=len(matches)==1 and re.search(r'Result=\{(?:Success|Succeeded|\u6210\u529f)\}',matches[0]) is not None
         prepared(root,args.prepared)
         require(record(root,module)==module_before, 'Editor module changed during protocol test')
         result={'schema':'endoforge.phase7.ue-protocol-run.v1','phase':7,

@@ -64,7 +64,7 @@ def main():
                                 ('Scripts/Phase7ProcessPolicy.ps1', 'Phase7ProcessPolicy.ps1'),
                                 ('Scripts/StartTrainer.cmd', 'StartTrainer.cmd'),
                                 ('Scripts/README-Phase8-Delivery.md', 'README.md'),
-                                ('Scripts/TESTING-Phase8.zh-CN.md', 'TESTING.zh-CN.md')):
+                                ('Scripts/TESTING-Phase8.md', 'TESTING.md')):
         shutil.copy2(root / source, out / destination)
     source = out / 'Source'
     source.mkdir()

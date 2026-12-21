@@ -15,8 +15,9 @@ limits](PHASE9.md) before evaluating it.
 
 The local review package is not hosted by this source synchronization. If you
 have the delivered package, open `output/Phase9/EndoForge-Phase9-review-final01/` and
-double-click `StartTrainer.cmd`. Read its `TESTING.zh-CN.md` and open
-`Evidence/visual_gallery.html` for the focused review and unchanged UE captures.
+double-click `StartTrainer.cmd`. Read the [visual review guide](../Scripts/TESTING-Phase9.md)
+and open `Evidence/visual_gallery.html` to inspect the original UE captures.
+New builds ship `TESTING.md`. The original delivery used `TESTING.zh-CN.md`.
 The package includes its native runtime; UE Editor/Blender/Python are not needed.
 
 The editable project for that Phase 9 release is
@@ -52,7 +53,7 @@ mouse dragging move the tip; `Ctrl` enables precision movement, and
 insertion, `Q/E` roll. Middle-button drag orbits the view; `PageUp/PageDown`
 changes distance and `Home` restores it. `R` resets, `F5` records, `F6` replays,
 `F7` snapshots, `F10` quits. A liver-blocked jaw may require retraction before
-opening. Read the [focused visual checklist](../Scripts/TESTING-Phase9.zh-CN.md).
+opening. Read the [focused visual checklist](../Scripts/TESTING-Phase9.md).
 
 The Phase 9 runtime mechanics are in `Physics/Phase3Model.h`, with Phase9 FEM and
 output auditing in `Phase9FEM.h` and `Phase9OutputAudit.h`. UE uses
@@ -92,7 +93,7 @@ Use normal Play within the editor process. A separate standalone Play process ma
 
 Fully extract the Phase8 delivery ZIP and double-click `StartTrainer.cmd`. Its launcher starts the included physics service and manages shutdown. UE editor, Blender, Python and physical instruments are not needed. Phase8 needs compatible DX12/SM6 hardware ray tracing; recorded performance used an RTX 5080, and other hardware requires measurement.
 
-Phase8 delivery identity and results are recorded in the final receipt beside its ZIP under `output/Phase8/`. Until that receipt passes, a candidate is not accepted. The accepted Phase7 archive remains preserved; see [its historical results](verification/phase7-summary.json). The package includes `TESTING.zh-CN.md`; prior deliveries stay in their original phase folders. Old recordings require the corresponding old package; differing effective execution configurations can be rejected by strict replay checks.
+The receipt beside the ZIP in `output/Phase8/` records the Phase 8 delivery identity and results. Acceptance requires a passing final receipt. See the [preserved Phase 7 results](verification/phase7-summary.json) for the preceding archive. New builds include the [Phase 8 test guide](../Scripts/TESTING-Phase8.md) as `TESTING.md`. The original delivery used `TESTING.zh-CN.md`. Earlier deliveries remain in their own phase directories. Use the matching package for old recordings because strict replay checks can reject differing execution configurations.
 
 ## Controls
 

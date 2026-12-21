@@ -2,8 +2,8 @@
 
 Author and maintainer: Avalon. The supplied verification records and the final
 receipt beside the ZIP establish which engineering checks passed and identify
-the exact archive. This guide describes operation and limits, not clinical
-validation. See `TESTING.zh-CN.md` for the Chinese manual test guide.
+the exact archive. Clinical validation requires separate review.
+See `TESTING.md` for the manual test guide.
 
 Extract the complete package, then run StartTrainer.cmd. A complete Windows
 package supplies the native physics runtime and its required libraries; UE

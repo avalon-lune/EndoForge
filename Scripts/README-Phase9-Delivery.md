@@ -46,7 +46,7 @@ and the two research branches' specialized outputs are outside this delivery.
 Four internal stereo frames test coordinate/state correspondence; they are not
 a research dataset. Earlier phase deliveries remain independently preserved.
 
-Use `TESTING.zh-CN.md` for the focused visual review checklist. Record the view,
+Use `TESTING.md` for the focused visual review checklist. Record the view,
 tool, action and screenshot when reporting a remaining shape or contact defect.
 Open `Evidence/visual_gallery.html` for actual UE before/after and neutral-grey
 views. The grey views expose remaining distal curvature bands for review; they

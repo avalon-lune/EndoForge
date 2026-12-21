@@ -213,20 +213,25 @@ def main() -> None:
                        "Local Windows machine performance only; no hard real-time or haptic guarantee.",
                        "See Source/docs/PHASE3.md for the exact cutting discretization, contact model and exclusions."]}
         (staging / "verification-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-        (staging / "验证记录.md").write_text(
-            "# 第三阶段交付验证记录\n\n"
-            "本目录保留最终独立打包程序的实际验收记录。原生物理、TCP 协议和 UE 正常输入路径的测试均核对了最终程序 SHA-256。\n\n"
-            "- `phase3-physics-test-results.json`：剪切后力学连接、组织分离、抓持及复位等原生测试。\n"
-            "- `phase3-network-test-results.json`：真实本机 TCP 协议、双器械状态和拓扑同步测试。\n"
-            "- `phase3-input-test.json`、`phase3-packaged-run.json`：UE 双器械操作和剪切输入测试。\n"
-            "- `phase3-package.log`：Windows 打包日志。\n"
-            "- `phase3_*.png`：准备、抓持、牵拉、剪开、分离、释放和复位画面。\n"
-            "- `phase3-session-acceptance.csv`：本次运行的受控会话数据。\n\n"
-            f"本次会话记录 {receipt.get('telemetry_samples')} 条；物理求解步耗时 P95 为 "
-            f"{receipt.get('telemetry_physics_step_p95_ms')} ms。具体通过条件、原始测量值与模型边界见 JSON 及 `Source/docs/PHASE3.md`。\n\n"
-            "输入测试经过 UE PlayerController 和正常交互代码，不代表实体键鼠手感验收或医生评审。"
-            "材料、接触和剪切参数未经真实组织标定；当前结果不能证明临床训练有效性。\n\n"
-            "ZIP 解压到新目录的独立运行测试在压缩包完成后进行，其报告位于 `output/Phase3/archive-relocation-verification.json`，不写回 ZIP。\n",
+        (staging / "verification-record.md").write_text(
+            "# Phase 3 verification record\n\n"
+            "This directory contains acceptance records from the final standalone package. "
+            "The native physics, TCP and normal UE input tests checked the final executable SHA-256 hashes.\n\n"
+            "- `phase3-physics-test-results.json` covers native checks for load-bearing connections after cutting, "
+            "tissue separation, grip and reset.\n"
+            "- `phase3-network-test-results.json` covers real local TCP exchanges, two-tool state and topology synchronization.\n"
+            "- `phase3-input-test.json` and `phase3-packaged-run.json` cover UE two-tool operation and cutting input.\n"
+            "- `phase3-package.log` contains the Windows packaging log.\n"
+            "- `phase3_*.png` shows preparation, grasp, traction, cutting, separation, release and reset.\n"
+            "- `phase3-session-acceptance.csv` contains controlled session data for this run.\n\n"
+            f"The session recorded {receipt.get('telemetry_samples')} telemetry samples. Physics step time at the "
+            f"95th percentile was {receipt.get('telemetry_physics_step_p95_ms')} ms. See the JSON reports and "
+            "`Source/docs/PHASE3.md` for criteria, raw measurements and model limits.\n\n"
+            "The input test used the UE PlayerController and normal interaction code. Physical input feel and clinician "
+            "review require hands-on testing. Material, contact and cutting parameters lack calibration against real "
+            "tissue. These results cannot establish clinical training effectiveness.\n\n"
+            "A separate standalone run tests the finished ZIP after extraction to a fresh directory. Its report stays "
+            "outside the ZIP at `output/Phase3/archive-relocation-verification.json`.\n",
             encoding="utf-8")
         verify = package / "Verification"
         if verify.exists():
