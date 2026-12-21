@@ -15,7 +15,7 @@ The central question changed as the simulator matured. Early work addressed abru
 
 ## Watch the model
 
-[![EndoForge model film](../figures/endoforge.jpg)](../films/model-film.mp4)
+[![EndoForge model film](../figures/endoforge.jpg)](../films/README.md)
 
 The film uses original motion at 15 frames per second. Cuts separate studies. The opening shot shows the reference model. The next three shots show local wall traction, lifting a thin interloop fold and a second direction of wall traction.
 
@@ -26,6 +26,6 @@ The film uses original motion at 15 frames per second. Cuts separate studies. Th
 | 24.07–37.07 s | V7.2 fold contact | 330–524 |
 | 37.07–47.07 s | V7.2.1 wall, oblique pull | 720–869 |
 
-[Play the V5.1 and V7.0 comparison](../films/matched-traction.mp4). Both views use the same tool commands and camera trajectory. Watch how the lower tissue follows the fold, then how its silhouette evolves after the jaws open.
+[Play the V5.1 and V7.0 comparison](../films/comparison.md). Both views use the same tool commands and camera trajectory. Watch how the lower tissue follows the fold, then how its silhouette evolves after the jaws open.
 
 [Model anatomy](mechanics.md) · [Numerical experiments](experiments.md) · [Source guide](implementation.md)

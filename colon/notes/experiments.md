@@ -34,7 +34,7 @@ Changes are calculated before the displayed depths are rounded. Positive change 
 
 ## Where the motion goes
 
-[![Synchronized V5.1 and V7.0 comparison.](../figures/transfer.jpg)](../films/matched-traction.mp4)
+[![Synchronized V5.1 and V7.0 comparison.](../figures/transfer.jpg)](../films/comparison.md)
 
 Use the same tracked regions and F154 reference in each release. Compute the RMS displacement within each region at a given frame, then average those values over F172–180.
 

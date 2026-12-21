@@ -1,6 +1,6 @@
-[![EndoForge — Laparoscopic simulation of the outer colon. A grasper lifts an interloop fold in the V7.0 model at frame 180. Play the 47-second film.](colon/figures/endoforge.jpg)](colon/films/model-film.mp4)
+[![EndoForge — Laparoscopic simulation of the outer colon. A grasper lifts an interloop fold in the V7.0 model at frame 180. Play the 47-second film.](colon/figures/endoforge.jpg)](colon/films/README.md)
 
-**[Watch the film](colon/films/model-film.mp4)** · **[Quick start](colon/README.md)** · [Model anatomy](colon/notes/mechanics.md) · [Source guide](colon/notes/implementation.md) · [Results](colon/notes/experiments.md) · [Development history](colon/notes/history.md)
+**[Watch the film](colon/films/README.md)** · **[Quick start](colon/README.md)** · [Model anatomy](colon/notes/mechanics.md) · [Source guide](colon/notes/implementation.md) · [Results](colon/notes/experiments.md) · [Development history](colon/notes/history.md)
 
 # How much of the bowel moves when a grasper lifts a fold?
 
@@ -42,9 +42,9 @@ The instrument and bulk tissue advance at **480 Hz**. A **60 Hz** shell model re
 
 At frame 94 the jaw load reaches zero. In the next frame the depression deepens by 0.790 mm in V5.1, but becomes 0.163 mm shallower in V6.0 and 0.254 mm shallower in V7.0.
 
-[![Synchronized V5.1 and V7.0 motion. The lower tissue moves less while the grasped region travels a similar distance. Open the full comparison.](colon/figures/matched.webp)](colon/films/matched-traction.mp4)
+[![Synchronized V5.1 and V7.0 motion. The lower tissue moves less while the grasped region travels a similar distance. Open the full comparison.](colon/figures/matched.webp)](colon/films/comparison.md)
 
-**[Play the synchronized comparison](colon/films/matched-traction.mp4)** · [Still at frame 172](colon/figures/transfer.jpg) · [Read the measurements](colon/notes/experiments.md)
+**[Play the synchronized comparison](colon/films/comparison.md)** · [Still at frame 172](colon/figures/transfer.jpg) · [Read the measurements](colon/notes/experiments.md)
 
 | Matched motion study | V5.1 | V6.0 | V7.0 |
 |---|---:|---:|---:|
