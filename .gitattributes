@@ -41,3 +41,4 @@
 *.webp binary
 *.mp4 binary
 /site/** -text !eol
+/site/data/crops.json -diff

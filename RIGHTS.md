@@ -14,6 +14,12 @@ own terms.
 | Figures, text, films, recorded measurements, design and other assets | Their respective owners retain the rights. Public display does not grant a separate asset license. The data permission above applies only to the specified endoluminal numerical inputs. |
 | Earlier trainer and external components | The [original component inventory](docs/THIRD_PARTY.md), source notices and upstream terms continue to apply. |
 
+The [viewer](site/README.md) plots selected output from the two studies. The
+interactive endoluminal time traces derive from the same synthetic pull as
+the stereo film. Values in the media and interactive traces remain research
+measurements. The marked Python, CSS and JavaScript sources of the viewer use the
+[Apache License 2.0](endoluminal/Apache-2.0.txt). The grant covers only marked sources.
+
 ## Provenance
 
 Avalon publishes the marked numerical implementations under the terms above.

@@ -129,7 +129,7 @@ if a solve or a reference check fails.
 - [Layer coefficients](../fixtures/coupon/layers.csv) give the eight volume
   fractions, matrix and fiber coefficients in kPa, and short relaxation
   times in seconds. The solver reads only this table.
-- [Reference curves](../fixtures/coupon/reference.csv) retain the P1 radial
+- [Reference curves](../fixtures/coupon/reference.csv) retain the radial
   loading branches from the synthetic material tests. The example reads
   these separately after the solve. Exported curves use the same five
   columns. Compression and $J$ are dimensionless.

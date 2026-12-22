@@ -1,90 +1,68 @@
-[![EndoForge — Laparoscopic simulation of soft tissue. A grasper lifts a thin fold between bowel loops. Open the 47-second research film.](colon/figures/endoforge.jpg)](colon/films/README.md)
+[![EndoForge — Two studies of surgical soft tissue. A laparoscopic grasper lifts tissue between bowel loops. An endoscopic grasper pulls a mucosal fold. Explore the films and interactive measurements.](docs/studies/endoforge.jpg)](https://avalon-lune.github.io/EndoForge/)
 
-**[Watch the film](colon/films/README.md)** · **[Run the experiments](colon/README.md)** · [Explore the architecture](colon/notes/architecture.md) · [Bring your own mesh](colon/notes/porting.md)
+**[Outside the colon](colon/overview.md)**　 ·　 **[Inside the colon](endoluminal/README.md)**　 ·　 [Track a point](https://avalon-lune.github.io/EndoForge/#track)　 ·　 [Run the experiments](#run-the-experiments)　 ·　 [Downloads](https://github.com/avalon-lune/EndoForge/releases/tag/research-2026.12)
 
-# EndoForge · Laparoscopic soft-tissue simulation
+# EndoForge · Surgical soft-tissue simulation
 
-EndoForge is a medical simulation platform for research on soft tissue. It connects instrument contact, tissue mechanics and surface rendering. Its **exterior colon model** shows how a grasper presses the bowel wall, lifts a fold between loops and releases it.
+How does a local grasp move the tissue around it? EndoForge connects instrument contact, tissue mechanics and image formation. Two studies follow the response to a pull, one from outside the bowel and one from within its lumen.
 
-A moving bowel loop can make a local indentation hard to see. By tracking the same tissue points over time, researchers can account for motion of the surrounding wall, measure how far deformation spreads from the jaws and follow recovery after release.
+## 01　How far does a pull travel?
 
-**The film** shows the full research scene. **The public code** provides independent CPU experiments, mesh analysis tools and a glTF exporter. The anatomical assets and native simulator used for the film are separate.
+[![A laparoscopic grasper lifts and releases a thin fold between bowel loops in a continuous six-second simulation.](colon/figures/motion.webp)](https://avalon-lune.github.io/EndoForge/#outside)
 
-## How the platform works
+The fold bends sharply between the jaws while the wall underneath moves with it. Tracking the same material points over time separates the local deformation from the movement of the supporting bowel. After release, the two surfaces can slide independently.
 
-![Supported anatomy and instrument motion drive bulk contact. The fold and wall respond locally. Surface geometry and loads feed motion analysis and rendering.](colon/figures/system.jpg)
+[Watch the 47-second film](https://avalon-lune.github.io/EndoForge/#outside) · [Explore the exterior model](colon/overview.md) · [Use your own mesh](colon/notes/porting.md)
 
-The instrument and the bulk tissue advance at **480 Hz** in simulation time. A **60 Hz** shell resolves bending in the fold. At its root, the solver passes local reactions to the wall after removing the force and moment already carried by the bulk model.
+## 02　What does a pixel follow?
 
-The full scene uses C++ and Eigen for mechanics and Unreal Engine with DXR for rendering. At each step, researchers can measure deformation directly on the mesh and study how fluid redistribution changes reflections on that same geometry.
+[![A green circle follows a material point. A gold square stays at one pixel. At frame 52 the pixel starts seeing a jaw. The two axial depths diverge.](endoluminal/figures/track.jpg)](https://avalon-lune.github.io/EndoForge/#track)
 
-[Architecture and technology stack](colon/notes/architecture.md) · [Equations and source files](colon/notes/implementation.md)
+Inside the transverse colon, the grasper pulls a fold towards the camera. A point on the mucosa moves **1.342 mm** closer along the optical axis. The pixel that contained it at frame 23 starts seeing the grasper at frame 52. At that frame the pixel sees jaw 203 at **19.577 mm**. The point itself remains visible elsewhere at **19.455 mm**.
 
-## The exterior colon model
+[Play the stereo film](https://avalon-lune.github.io/EndoForge/#inside) · [Step through the 96 frames](https://avalon-lune.github.io/EndoForge/#track) · [Compare both eyes](https://avalon-lune.github.io/EndoForge/#stereo) · [Explore the wall model](endoluminal/README.md)
 
-![Isolated colon, adjacent bowel loops and posterior support bed. The scene contains 37 tissue components and 2,373,498 surface triangles.](colon/figures/anatomy.jpg)
+## From contact to measurement
 
-The bowel starts in a supported supine pose. **1,422 pairs of support samples** can carry compression and unload as surfaces separate. An attached fold has its own load path. Its two faces determine local thickness, and fibers resist stretch as they become taut.
+The studies share a source colon geometry. Each has its own instrument, target, dynamics and camera. The films show separate maneuvers.
 
-[![A six-second continuous shot of the grasper entering, lifting the fold and withdrawing.](colon/figures/motion.webp)](colon/films/README.md)
+| | [Exterior colon](colon/notes/architecture.md) | [Endoluminal colon](endoluminal/notes/protocol.md) |
+|---|---|---|
+| Load path | Supported bowel and a thin attached fold | A continuous wall and a mucosal fold |
+| Mechanics | 480 Hz bulk contact and a 60 Hz local shell | 480 Hz reduced finite elements, frictional contact and viscoelastic response |
+| Imaging | Unreal Engine and DXR | Mitsuba 3, Dr.Jit and a calibrated stereo pair |
+| Measurements | Indentation, spread, slip and recovery | Jaw loads, 3D motion, visibility and axial depth |
 
-*Follow the free edge as the jaws open. The tissue below can slide independently.* [Watch all four shots at original speed](colon/films/README.md)
+## Run the experiments
 
-### Contact beneath the jaws
-
-![Three tool-fixed sections show grasp, traction and release. The fold is violet. The bar represents 2 mm.](colon/figures/contact.jpg)
-
-At **28.33 s** the fold bends between the jaws. By **33.40 s** both jaws are unloaded. The clock follows the simulation. Each force sums contact over an entire jaw, including contact outside the section.
-
-[Inspect the fold, thickness map and contact sections](colon/notes/mechanics.md)
-
-### From geometry to appearance
-
-![One instant in clay, tissue labels and the final rendered view.](colon/figures/layers.jpg)
-
-The wet surface model redistributes fluid as the tissue changes shape. It adjusts the shading normals without moving the vertices. The geometry view lets a researcher inspect the crease under the instrument independently of its highlights.
-
-[Surface film](colon/optics/README.md) · [Rendering interface](colon/unreal/README.md)
-
-## Run two experiments on a CPU
-
-The examples use Python 3.10 or newer and NumPy. Run these commands in a virtual environment at the repository root. [Installation and tests](colon/README.md)
+Start at the repository root with Python 3.10 or later, or unpack the [small numerical release](https://github.com/avalon-lune/EndoForge/releases/download/research-2026.12/EndoForge-numerical-experiments.zip). The first experiment uses only the standard library.
 
 ```sh
-python -m pip install -r colon/requirements.txt
-python -m colon.examples.indentation --csv probe.csv
-python -m colon.examples.fold --output fold.gltf
+python -m endoluminal.verify
+python -m endoluminal.measurement
 ```
 
-### Does the tissue recover as soon as the probe lifts?
+To reproduce the mechanics examples, install NumPy in a virtual environment and run the following commands on a CPU.
 
-![Probe reaction at three relative thicknesses. At reference thickness the force drops from 81.23 to 64.51 mN at 1 mm of prescribed probe travel.](colon/figures/probe.jpg)
+```sh
+python -m pip install -r colon/requirements.txt -r endoluminal/requirements.txt
+python -m colon.examples.indentation
+python -m endoluminal.examples.replay_contact
+python -m endoluminal.examples.compression
+```
 
-With probe travel held at **1 mm**, the reaction force falls from 81.23 to 64.51 mN. At **0.75 s** the load is zero and a **0.085 mm** depression remains. [Repeat the thickness sweep](colon/notes/lab.md)
+| Experiment | A result to check |
+|---|---|
+| [Hold a probe at 1 mm](colon/notes/lab.md) | The reaction falls from 81.23 to 64.51 mN before unloading. |
+| [Change the attachment of a fold](colon/model/README.md) | Solve a tapered sheet and inspect the exported glTF mesh. |
+| [Reconstruct contact from pad geometry](endoluminal/notes/contact.md) | At frame 23, 149 and 303 loaded sites yield nearly equal total loads. |
+| [Change the compression rate](endoluminal/notes/compression.md) | At 60% compression, the tenth loading ramp reaches 37.62 or 228.56 kPa. |
+| [Trace a sightline through a mesh](endoluminal/reader/README.md) | A jaw can hide a point from one camera while the other still sees it. |
 
-### How does an attachment constrain a fold?
+## Research use
 
-![Computed equilibrium of a generated sheet with a fixed root and three lifted vertices. The wireframe underneath is the rest shape.](colon/figures/specimen.jpg)
+The open numerical software reproduces selected experiments and measurements. Producing the films also requires the full simulation scenes, native solvers and rendering assets. The anatomy and motions are synthetic. The results do not establish clinical accuracy or patient-specific tissue properties.
 
-The second experiment solves a static equilibrium on a tapered sheet. Open `fold.gltf` to inspect both faces, then change the attachment or fiber directions in the [shell model](colon/model/README.md).
+Cite [EndoForge](CITATION.cff), the study you used and its release or commit. Marked numerical source files use Apache-2.0. Inputs, figures, films and earlier components have [separate terms](RIGHTS.md).
 
-## Reuse the methods
-
-| Research question | Supply | Read out |
-|---|---|---|
-| [Where did a surface deform?](colon/notes/porting.md) | Corresponding meshes and a material site | Local displacement and connected area |
-| [How does a fold carry load?](colon/model/README.md) | Paired surfaces and prescribed constraints | Equilibrium shape and attachment reactions |
-| [How much does tissue slip at a jaw?](colon/interactions/README.md) | Contact IDs, normals, loads and relative motion | Tangential force and slip per contact |
-| [How does moisture affect reflection?](colon/optics/README.md) | Moving triangles and nodal loads | Film thickness and wet normals |
-
-In a [worked example with two independent sheets](colon/notes/porting.md), sliding one sheet **8 mm** leaves the measured deformation of the stationary sheet at zero. Lift the target sheet by **3 mm** and the method detects a **126.08 mm²** patch, whether or not the neighbor slides. You can apply the analysis to corresponding mesh states from another solver.
-
-[Measurement protocol](colon/validation/README.md) · [Independent C++20 contact check](colon/native/README.md) · [Contribute](colon/CONTRIBUTING.md)
-
----
-
-**Research scope.** The anatomy is synthetic. The fold represents a peritoneum-like structure between bowel loops. The measurements describe these simulations and do not establish clinical force accuracy or patient-specific behavior.
-
-**Rights.** The independently written numerical source files marked `Apache-2.0` use the [Apache License 2.0](colon/Apache-2.0.txt). Text, illustrations, films, measurements and pre-existing components retain their respective rights.
-
-[Cite EndoForge](CITATION.cff) · [Rights and dependencies](colon/THIRD_PARTY.md) · [Research archive](colon/notes/archive.md) · [Issues](https://github.com/avalon-lune/EndoForge/issues) · [Avalon](https://github.com/avalon-lune)
+[Releases](https://github.com/avalon-lune/EndoForge/releases) · [Contributing](CONTRIBUTING.md) · [Research archive](docs/README.md) · [Issues](https://github.com/avalon-lune/EndoForge/issues) · [Avalon](https://github.com/avalon-lune)
