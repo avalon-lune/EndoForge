@@ -31,3 +31,13 @@
 /Scripts/** -text !eol
 /Phase11/** -text !eol
 /docs/verification/phase11/*.csv -text !eol
+
+# Keep published reference values and their checksums byte-stable.
+/endoluminal/fixtures/** -text !eol
+/endoluminal/*.txt text eol=lf
+/.gitattributes text eol=lf
+*.cff text eol=lf
+*.yml text eol=lf
+*.webp binary
+*.mp4 binary
+/site/** -text !eol
