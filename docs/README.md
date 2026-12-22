@@ -1,4 +1,15 @@
-# EndoForge documentation
+# EndoForge research archive
+
+## Current studies
+
+- [Exterior colon](../colon/overview.md) · [Model history and matched studies](../colon/notes/archive.md)
+- [Endoluminal colon](../endoluminal/README.md) · [Methods and measurement definitions](../endoluminal/notes/protocol.md)
+- [Interactive films and measurements](https://avalon-lune.github.io/EndoForge/) · [Numerical releases](https://github.com/avalon-lune/EndoForge/releases)
+- [Platform overview](../README.md) · [Citation](../CITATION.cff) · [Component terms](../RIGHTS.md)
+
+## Earlier laparoscopic trainer
+
+The original trainer and its verification records remain available below.
 
 Start with the [Phase 11 technical guide](PHASE11.md) for the model, numerical method, weight definitions and evidence. The [source and build guide](../Phase11/README.md) identifies each part of the runnable trainer.
 

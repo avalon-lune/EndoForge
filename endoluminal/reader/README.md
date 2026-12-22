@@ -2,7 +2,7 @@
 
 # Reconstruct a material point from its triangle
 
-The optional geometry download supplies two synthetic exposures and their common
+The [two-frame geometry download](https://github.com/avalon-lune/EndoForge/releases/download/research-2026.12/EndoForge-stereo-geometry.zip) supplies two synthetic exposures and their common
 calibration. It lets you test the measurements independently of the example CSVs.
 The reader checks seven NumPy archives against pinned digests before loading
 them. It uses Python 3.10 or later and NumPy 2.x on a CPU.

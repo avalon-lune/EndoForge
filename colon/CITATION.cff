@@ -1,15 +1,19 @@
 cff-version: 1.2.0
-message: "Please cite EndoForge and identify the commit used in your study."
-title: "EndoForge — Numerical studies of contact and deformation in the exterior colon"
+message: "Please cite EndoForge, the study you used and the exact release or commit."
+title: "EndoForge — Surgical soft-tissue simulation"
 type: software
 authors:
   - name: "Avalon"
     website: "https://github.com/avalon-lune"
 repository-code: "https://github.com/avalon-lune/EndoForge"
+url: "https://avalon-lune.github.io/EndoForge/"
 keywords:
+  - surgical simulation
   - soft tissue
   - computational mechanics
-  - laparoscopy
-  - viscoelasticity
   - contact mechanics
-abstract: "Numerical experiments on supported bowel tissue, thickness-dependent indentation, grasper contact, fold deformation and wet-surface optics."
+  - laparoscopy
+  - endoscopy
+  - stereo vision
+  - viscoelasticity
+abstract: "Research software for the study of exterior and endoluminal colon mechanics, grasper contact, viscoelastic response, stereo visibility and deformation measurements on synthetic tissue."

@@ -1,4 +1,4 @@
-[EndoForge](../README.md) / Numerical studies
+[EndoForge](../README.md) / [Exterior colon](overview.md) / Numerical studies　 ·　 [Endoluminal experiments](../endoluminal/README.md)
 
 # Run the tissue experiments
 

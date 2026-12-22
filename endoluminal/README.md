@@ -1,4 +1,6 @@
-[EndoForge](../README.md) / Study 02 / Endoluminal colon
+[![Inside the fold. A synthetic endoscope records a single grasper pulling a mucosal fold.](figures/inside.jpg)](https://avalon-lune.github.io/EndoForge/#inside)
+
+[EndoForge](../README.md)　 ·　 **[Play the stereo film](https://avalon-lune.github.io/EndoForge/#inside)**　 ·　 [Track the fold](https://avalon-lune.github.io/EndoForge/#track)　 ·　 [Download the original MP4](https://github.com/avalon-lune/EndoForge/releases/download/research-2026.12/EndoForge-endoluminal-stereo.mp4)　 ·　 [Methods](notes/protocol.md)
 
 # What does a pixel follow?
 
@@ -10,6 +12,52 @@ seeing the grasper at frame 52.
 You can check the change in depth, replay individual contacts and solve a
 layered compression experiment on a CPU. The measurements come from a
 96-frame stereo sequence. The compression test uses an independent specimen.
+
+[![The axial depth of mucosal point 78778 diverges from the first surface seen through the original pixel.](figures/track.jpg)](https://avalon-lune.github.io/EndoForge/#track)
+
+At frame 52 the left ray hits jaw 203 at **19.577 mm**. Point 78778 is
+visible at **19.455 mm** at a different location in the image.
+
+## One wall, from mucosa to outer surface
+
+![The selected segment in the transverse colon and a cutaway of the volume mesh at the fold.](figures/wall.jpg)
+
+The full circumference of a **107.49 mm** segment is represented by 119,304
+nodes and 632,448 tetrahedra. Each of 13,256 material columns connects the
+inner and outer surfaces through eight numerical intervals. The grasper
+loads a continuous part of the wall near the crest of a semilunar fold.
+
+Gravity, luminal pressure and support contribute to the initial balance.
+The solver advances 553 reduced tissue coordinates and a spring-loaded grasper
+at 480 Hz. The two frictional pads allow slip. A fixed stereo pair records
+one exposure every 16 steps.
+
+## What the camera sees
+
+![Frame 72 in the left eye. Color, axial depth, object identity and tissue motion relative to frame 23.](figures/measurements.jpg)
+
+The four views share one exposure. Light colors in the depth map indicate
+nearer surfaces. In the identity map, teal marks tissue (110), blue the
+sheath (201), light grey the clevis (202), orange jaw 203 and coral jaw 204.
+In the displacement map, the grey instrument has no tissue
+value. The colored bins describe the magnitude of **3D** motion from frame 23.
+
+The midpoint between the jaw tips moves **1.830 mm** from frame 23 to 95.
+The initially loaded tissue lifts **1.494 mm** relative to its surroundings.
+Lift is the median over the final eight frames of the area-weighted median
+across 452 initially loaded sites, including hidden sites. The [measurement
+protocol](notes/protocol.md) gives the reference ring, sampling rules and limits.
+
+## One sightline can be blocked
+
+[![At frame 41 jaw 203 hides material point 84100 in the left eye. The right camera sees the tissue.](figures/stereo.jpg)](https://avalon-lune.github.io/EndoForge/#stereo)
+
+The left camera gains sight of point 84100 at frame 42. The right camera
+sees it throughout. Even when a point is visible, the neighboring pixel
+centers used for interpolation can fall on different triangles. The choice
+of visibility test changes which points enter a stereo evaluation.
+
+[Inspect both eyes](https://avalon-lune.github.io/EndoForge/#stereo) · [Download two geometry frames](https://github.com/avalon-lune/EndoForge/releases/download/research-2026.12/EndoForge-stereo-geometry.zip)
 
 ## Start with the measurements
 
@@ -24,7 +72,7 @@ python -m endoluminal.measurement
 | Observation | How to check it |
 |---|---|
 | A fixed pixel changes surfaces | [Follow the left pixel and point 78778](measurement/README.md) through frame 52. |
-| Occlusion differs between eyes | Compare point 84100 at frames 41 and 42. The left camera gains sight of the point while the right camera keeps it in view. |
+| Occlusion differs between eyes | Run the measurement command with `--frame 41` and `--frame 42` to compare point 84100. |
 | A wall can hide itself | [Reconstruct a point from its triangle](reader/README.md). The optional two-frame extract also shows how two different faces of the same wall intersect one ray. |
 
 ## Run the mechanics examples
@@ -43,7 +91,8 @@ python -m unittest discover -s endoluminal/tests -v
 
 Both jaws press on the fold. Their integrated loads can be close even when
 the two contact patches differ considerably in area and number of samples.
-The example evaluates the rounded pad geometry at 860 recorded sites.
+The example evaluates 860 site observations across two frames. They come
+from 636 distinct material points.
 
 | Frame | Jaw 203 | Jaw 204 | Loaded sites |
 |---:|---:|---:|---:|
@@ -53,6 +102,8 @@ The example evaluates the rounded pad geometry at 860 recorded sites.
 [Reconstruct the contact loads](notes/contact.md) · [Read the contact law](mechanics/contact.py)
 
 ### What does loading speed change?
+
+![Tenth loading branch at two compression rates. At 60 percent, the fast ramp reaches 228.56 kPa and the slow ramp 37.62 kPa.](figures/compression.jpg)
 
 Compress the layered specimen to 40% of its initial thickness. At the end of
 the tenth loading ramp, the engineering stress reaches **37.62 kPa** at
@@ -72,4 +123,4 @@ The examples reproduce selected measurements and local constitutive responses.
 A new instrument path would require the scene solver and a new contact search.
 These are synthetic research results without clinical calibration.
 
-[Exterior experiments](../colon/README.md) · [Rights and provenance](../RIGHTS.md)
+[Full protocol](notes/protocol.md) · [Exterior study](../colon/overview.md) · [Cite EndoForge](../CITATION.cff) · [Rights and provenance](../RIGHTS.md)

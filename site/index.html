@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Follow a surgical grasp from tissue mechanics to stereo measurements. Explore two synthetic colon studies and run the CPU experiments.">
+  <meta property="og:title" content="EndoForge · Surgical soft-tissue simulation">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://avalon-lune.github.io/EndoForge/">
+  <meta property="og:image" content="https://avalon-lune.github.io/EndoForge/images/share.jpg">
+  <meta property="og:image:alt" content="Exterior and endoluminal views of synthetic colon tissue">
+  <meta property="og:description" content="Explore two simulated procedures. Follow one tissue point through 96 frames and inspect what each camera can see.">
+  <link rel="canonical" href="https://avalon-lune.github.io/EndoForge/">
+  <title>EndoForge · Surgical soft-tissue simulation</title>
+  <link rel="icon" type="image/svg+xml" href="images/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="study.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the studies</a>
+<header id="shell">
+  <nav aria-label="Sections" class="wrap">
+    <a class="wordmark" href="#top" aria-label="EndoForge home">EF</a>
+    <div class="menu">
+      <a href="#outside">Exterior</a><a href="#inside">Endoscopy</a>
+      <a href="#track">Tracking</a><a href="#stereo">Stereo</a><a href="#code">Code</a>
+    </div>
+    <div class="utility">
+      <button id="theme" hidden aria-label="Toggle color scheme" title="Switch between light and dark" aria-pressed="false">◐</button>
+      <a href="https://github.com/avalon-lune/EndoForge">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+</header>
+<main class="wrap" id="main">
+  <div id="top" class="intro">
+    <div class="cover">
+      <img fetchpriority="high" src="images/endoforge.jpg" width="2000" height="906" alt="EndoForge. Laparoscopy and endoscopy. Where does tissue move?">
+      <a href="#outside" aria-label="Explore the exterior study"></a>
+      <a href="#inside" aria-label="Explore the endoluminal study"></a>
+      <a href="#track" aria-label="Explore the measurements"></a>
+    </div>
+    <div class="opening">
+      <h1>Surgical soft-tissue simulation</h1>
+      <p>How far does a pull travel through tissue? What can a camera actually see?
+        Follow a grasp from outside the colon and a different one from inside. Then inspect what the cameras record.</p>
+    </div>
+    <div class="jump"><a class="primary" href="#track">Track a tissue point <span>↓</span></a>
+    <a href="#outside">Watch the films ↓</a><a href="https://github.com/avalon-lune/EndoForge/releases/tag/research-2026.12">Research downloads ↗</a></div>
+  </div>
+  <section id="outside">
+    <header class="sectionHead"><span class="sectionNo">01</span><div><span class="k">Exterior colon　 /　 Laparoscopy</span>
+    <h2>How far does a pull travel?</h2></div><span class="stamp">47.07 s　 /　 15 fps</span></header>
+    <div class="outsideLayout">
+      <div>
+        <div class="movie">
+        <video id="external" width="1920" height="1080" controls playsinline preload="none" muted poster="images/exterior.webp" aria-label="Simulated exterior colon and grasper, four shots" aria-describedby="outdesc">
+          <source src="media/exterior.mp4" type="video/mp4">
+          <track default kind="captions" label="English" srclang="en" src="exterior.vtt">
+        </video>
+        <button hidden class="filmStart" data-start="external"><span>▶　Play exterior film</span></button>
+        </div>
+        <div class="spec"><span><span class="filmInfo">47.07 s · 15 fps</span>Four shots · 1920 × 1080</span><a href="media/exterior.mp4" download>Original MP4 ↓</a></div>
+      </div>
+      <div class="reading" id="outdesc">
+        <p>A thin fold bends between the jaws. The bowel underneath moves too. To isolate local deformation, the model tracks points on the tissue and subtracts the motion of the surrounding wall.</p>
+        <div class="chapters" aria-label="Film chapters">
+          <button disabled data-time="0"><span>00.00</span>Lift and return</button>
+          <button disabled data-time="14.066667"><span>14.07</span>First wall pull</button>
+          <button disabled data-time="24.066667"><span>24.07</span>Grasp and release</button>
+          <button disabled data-time="37.066667"><span>37.07</span>Oblique pull</button>
+        </div>
+        <a href="https://github.com/avalon-lune/EndoForge/blob/research-2026.12/colon/overview.md">See the mechanics ↗</a>
+      </div>
+    </div>
+  </section>
+  <section id="inside">
+    <header class="sectionHead"><span class="sectionNo">02</span><div><span class="k">Endoluminal colon　 /　 Endoscopy</span>
+    <h2>Inside the fold</h2></div><span class="stamp">3.20 s　 /　 30 fps</span></header>
+    <p class="lead">A grasper pulls a mucosal fold inside a synthetic transverse colon. These studies share a source geometry. Each has a different target, time course and camera.</p>
+    <div class="movie">
+    <video id="internal" width="3840" height="1080" controls playsinline preload="none" muted poster="images/pair-0.webp" aria-label="The complete 96-frame stereo pull, left and right eye, at original speed" aria-describedby="indesc">
+      <source src="media/stereo.mp4" type="video/mp4">
+      <track kind="captions" label="English" srclang="en" src="inside.vtt">
+    </video>
+    <button hidden class="filmStart" data-start="internal"><span>▶　Play stereo film</span></button>
+    </div>
+    <div class="spec"><span><span class="filmInfo">96 pairs · 30 fps · 3.20 s</span><span class="unit">1920 × 1080 per eye</span> · <span class="unit">5 mm baseline</span></span><a href="https://github.com/avalon-lune/EndoForge/releases/download/research-2026.12/EndoForge-endoluminal-stereo.mp4">Stereo MP4 ↓</a></div>
+    <div class="phases" id="indesc">
+      <div><span>Frames 00–23</span><b>Steady grip</b><p>Both pads already carry load.</p></div>
+      <div><span>Frames 24–71</span><b>Traction</b><p>The fold rises towards the cameras.</p></div>
+      <div><span>Frames 72–95</span><b>Hold</b><p>The instrument maintains its grip.</p></div>
+    </div>
+    <details class="foldout">
+      <summary>Look inside the wall model</summary>
+      <div class="explain"><img loading="lazy" src="images/wall.jpg" width="2000" height="1034" alt="Full circumference of a 107.49 mm transverse segment and a local cutaway of its volume mesh">
+      <div><h3>Eight intervals through the wall</h3><p>Each of 13,256 columns has nine nodes. The wall contains 632,448 tetrahedra. Its reduced model advances at 480 Hz, with 16 simulation steps between exposures.</p>
+      <p>Gravity, pressure and support enter the reference balance. Both jaws allow frictional slip.</p>
+      <a href="https://github.com/avalon-lune/EndoForge/blob/research-2026.12/endoluminal/notes/protocol.md">Method and sensitivity checks ↗</a></div></div>
+    </details>
+  </section>
+  <section id="track">
+    <header class="sectionHead"><span class="sectionNo">A</span><div><span class="k">Point 78778　 /　 Left camera</span><h2>One tissue point, one fixed pixel</h2></div></header>
+    <p class="lead">The green circle follows tissue. The gold square stays at pixel (1160, 584). Step from frame 51 to 52 to see the pixel switch from the mucosa to the grasper.</p>
+    <div id="staticTrack" class="still">
+      <img src="images/track.jpg" width="2000" height="898" loading="lazy" alt="At frame 52 the tissue point reaches 19.455 mm while the pixel sees the jaw at 19.577 mm">
+      <button class="loadMore" id="loadTrack" hidden>Load interactive images · 3.63 MB</button>
+      <p class="small">Point 78778 moves 1.342 mm closer between frames 23 and 95. At frame 52 the point is 19.455 mm deep while the pixel sees jaw 203 at 19.577 mm. <a href="https://github.com/avalon-lune/EndoForge/blob/research-2026.12/endoluminal/measurement/README.md">Read the observations ↗</a></p>
+      <p class="small">At frame 23, jaws 203 and 204 carry 33.678 and 33.680 mN across 149 and 303 sites. <a href="https://github.com/avalon-lune/EndoForge/blob/research-2026.12/endoluminal/notes/contact.md">Compare the contact loads ↗</a></p>
+    </div>
+    <div id="inspect" hidden>
+      <div class="panel motion">
+        <div class="imagePanel"><canvas width="1024" height="684" id="crop" aria-label="Left camera crop with a tissue marker and fixed pixel"></canvas>
+        <span class="label" id="frameNo">FRAME 52</span></div>
+        <div class="plot">
+          <div class="plotTitle"><strong>Left axial depth</strong><span>mm</span></div>
+          <canvas width="1200" height="570" tabindex="0" id="depthPlot" aria-label="Axial depth against frame number. Use arrow keys or select a position on the graph."></canvas>
+          <div class="read"><div><span class="point">Point 78778</span><b id="pointZ"></b></div><div><span class="pixel" id="pixelLabel">Pixel</span><b id="pixelZ"></b></div></div>
+        </div>
+      </div>
+      <div class="controls"><button class="primary" id="play">Play</button>
+        <input type="range" id="seek" min="0" max="95" step="1" value="52" aria-label="Frame">
+        <output id="clock" for="seek">1.73 s</output>
+        <div class="shortcuts" aria-label="Jump to a frame">
+          <button data-frame="23">23</button><button data-frame="51">51</button><button data-frame="52">52</button><button data-frame="72">72</button><button data-frame="95">95</button>
+        </div>
+      </div>
+      <p class="small">Select a point on either plot, drag the slider or use the arrow keys. Shading marks traction. Frames start at zero.</p>
+      <div class="result"><h3 id="event"></h3><p id="detail"></p></div>
+      <h3 class="loadTitle">Contact in the same frame <span id="loadStamp"></span></h3>
+      <div class="panel load">
+        <div class="plot">
+          <div class="plotTitle"><strong>Normal load per jaw</strong><span>mN</span></div>
+          <canvas width="1200" height="570" id="forcePlot" tabindex="0" aria-label="Normal loads by frame. Use arrow keys or select a position on this graph."></canvas>
+          <div class="read"><div><span class="point violet">Jaw 203</span><b id="j1"></b></div><div><span class="pixel coral">Jaw 204</span><b id="j2"></b></div></div>
+        </div>
+        <div class="loads">
+          <div><strong id="count"></strong><span>loaded sites</span></div><p id="split"></p>
+          <p>Each trace sums the normal load on one pad. The number of sites alone cannot tell us how much force the jaw carries.</p>
+          <details><summary>How the load is calculated</summary>
+          <p>For each active gap <i>d</i> between 0 and <i>d</i>₀ = 0.063 mm, the pressure is <i>k d</i>₀ (<i>d</i>₀ / <i>d</i> − 1), with <i>k</i> = 2.1 N/mm³. Multiply by each site’s unloaded area in mm². Sum the loads in N for one jaw and multiply by 1,000 to obtain mN.</p>
+          <a href="https://github.com/avalon-lune/EndoForge/blob/research-2026.12/endoluminal/notes/contact.md">Replay the two reference frames ↗</a></details>
+        </div>
+      </div>
+    </div>
+    <div class="small">The fixed pixel samples the first surface hit by the ray through its center. The tracked point uses fixed weights on a moving triangle. <a href="https://github.com/avalon-lune/EndoForge/blob/research-2026.12/endoluminal/measurement/README.md">Reproduce the measurement ↗</a></div>
+  </section>
+  <section id="stereo">
+    <header class="sectionHead"><span class="sectionNo">B</span><div><span class="k">Point 84100　 /　 Two cameras</span>
+    <h2>Can one eye lose a point?</h2></div></header>
+    <p class="lead">The right eye sees a second point for all 96 frames. In the left view, the upper jaw blocks it until frame 42. Compare the two sightlines as the edge passes.</p>
+    <img id="staticPair" class="still" loading="lazy" src="images/stereo.jpg" width="2000" height="924" alt="In frame 41 a jaw occludes the tissue point on the left. On the right the same point is visible.">
+    <div id="stereoEntry">
+      <button class="loadMore" id="loadPairs" hidden>Load stereo frames · 0.68 MB</button>
+      <p class="small">At frame 41 the left ray meets the jaw 0.973 mm in front of the point along the optical axis. In the next frame both eyes see the point.</p>
+    </div>
+    <div id="pairControl" hidden>
+      <div class="eyebar"><b id="pairHead">FRAME 41</b><div class="shortcuts"><button data-pair="23">23</button><button data-pair="41">41</button><button data-pair="42">42</button><button data-pair="72">72</button><button data-pair="95">95</button></div><button id="marker" aria-pressed="true">Hide markers</button></div>
+      <div class="eyes">
+        <figure><canvas id="eyeA" width="380" height="220" aria-label="Left eye, a dashed circle denotes an occluded point"></canvas><figcaption><b>Left eye</b><span id="seenA"></span></figcaption></figure>
+        <figure><canvas id="eyeB" width="380" height="220" aria-label="Right eye, a solid circle denotes a visible point"></canvas><figcaption><b>Right eye</b><span id="seenB"></span></figcaption></figure>
+      </div>
+      <p id="pairNote" aria-live="polite"></p>
+    </div>
+    <p class="small">The crops come directly from the two camera images and have different horizontal origins. A dashed ring marks a hidden point. A solid ring marks a visible one. Visibility comes from ray intersections on the simulated mesh.</p>
+    <details class="foldout"><summary>When can a visible point still be hard to measure?</summary>
+      <p>A point can be visible even though the neighboring pixels needed for interpolation hit other triangles. Of the 452 sites loaded at frame 23, eleven stay geometrically visible to both eyes through frame 95. None passes the stricter interpolation test throughout that interval.</p>
+      <a href="https://github.com/avalon-lune/EndoForge/blob/research-2026.12/endoluminal/notes/protocol.md">Inspect the sampling criteria ↗</a>
+    </details>
+  </section>
+  <section id="code">
+    <header class="sectionHead"><span class="sectionNo">C</span><div><span class="k">Source and measurements</span>
+    <h2>Repeat an experiment</h2></div></header>
+    <div class="codeGrid">
+      <div><p>Unpack the numerical examples, open their top-level directory and run these two commands with Python 3.10 or later. Both use only the standard library.</p>
+      <pre><code>python -m endoluminal.verify
+python -m endoluminal.measurement</code></pre>
+      <p class="small">The contact and compression experiments also require NumPy. The three-dimensional scene and renderer remain separate.</p></div>
+      <div class="resources"><a href="https://github.com/avalon-lune/EndoForge/releases/download/research-2026.12/EndoForge-numerical-experiments.zip">Numerical examples <span>ZIP ↓</span></a>
+      <a href="https://github.com/avalon-lune/EndoForge/releases/download/research-2026.12/EndoForge-stereo-geometry.zip">Two-frame geometry <span>ZIP ↓</span></a>
+      <a href="https://github.com/avalon-lune/EndoForge/blob/research-2026.12/endoluminal/notes/compression.md">Layered compression <span>↗</span></a>
+      <a href="https://github.com/avalon-lune/EndoForge/releases/tag/research-2026.12">Release, checksums and terms <span>↗</span></a></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+ <div><a href="#top" class="wordmark">EF</a> <b>EndoForge</b></div>
+ <p>Synthetic research simulations. The measurements do not establish clinical accuracy or safety.</p>
+ <nav aria-label="Repository links"><a href="https://github.com/avalon-lune/EndoForge/blob/research-2026.12/CITATION.cff">Cite</a><a href="https://github.com/avalon-lune/EndoForge/blob/research-2026.12/RIGHTS.md">Rights</a><a href="https://github.com/avalon-lune/EndoForge">GitHub ↗</a></nav>
+</footer>
+</body>
+</html>
