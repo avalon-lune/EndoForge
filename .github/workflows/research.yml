@@ -1,0 +1,54 @@
+name: Research checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  experiments:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.10'
+            numpy: '2.2.6'
+          - os: ubuntu-latest
+            python: '3.12'
+            numpy: '2.3.5'
+          - os: windows-latest
+            python: '3.12'
+            numpy: '2.3.5'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            colon
+            endoluminal
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify the bundled numerical files
+        run: python -S -m endoluminal.verify
+      - name: Read the stereo traces with the standard library
+        run: python -S -m endoluminal.measurement
+      - name: Install the numerical dependency
+        run: >-
+          python -m pip install --only-binary=:all: -r colon/requirements.txt -r endoluminal/requirements.txt "numpy==${{ matrix.numpy }}"
+      - name: Validate the exterior examples
+        run: python -m unittest discover -s colon/tests -v
+      - name: Verify the endoluminal experiments
+        run: python -m unittest discover -s endoluminal/tests -v
+      - name: Reproduce the recorded contact loads
+        run: python -m endoluminal.examples.replay_contact
+      - name: Check both rate curves
+        run: python -m endoluminal.examples.compression
